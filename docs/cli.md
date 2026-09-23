@@ -15,6 +15,7 @@ Command overview and commonly used options. From a PyPI install run commands dir
 | `clawbench-harbor-adapt` | Convert V2 into a Harbor dataset — see [`harbor.md`](harbor.md). |
 | `clawbench-edgebench-adapt`, `clawbench-edgebench-judge` | EdgeBench/SForge export — see [`edgebench.md`](edgebench.md). |
 | `clawbench-prorl-submit`, `clawbench-prorl-mock` | Submit RL rollouts or run an offline gateway mock — see [`prorl-rl-env.md`](prorl-rl-env.md). |
+| `clawbench-assistantbench-adapt`, `clawbench-assistantbench-score` | Import AssistantBench and score answers with its own metric — see [`assistantbench.md`](assistantbench.md). |
 
 `./run.sh` from a source checkout is a shortcut for the TUI.
 
