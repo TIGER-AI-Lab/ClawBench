@@ -1,0 +1,8 @@
+{
+  "instruction": "On ChEBI, find the specific enantiomer (R)-lactic acid (D-lactic acid, CHEBI:42111) and download its chemical structure Molfile. Unspecified lactic acid (CHEBI:24996), (S)-lactic acid / L-lactic acid (CHEBI:422), and deprotonated lactate anions do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ebi\\.ac\\.uk/chebi/backend/api/public/molfile/42111/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

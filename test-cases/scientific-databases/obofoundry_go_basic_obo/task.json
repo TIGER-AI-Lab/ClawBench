@@ -1,0 +1,8 @@
+{
+  "instruction": "On OBO Foundry, open the Gene Ontology (go) page and download the filtered acyclic basic OBO edition (go-basic.obo). The full unfiltered go.obo file, OWL editions (go.owl, go-base.owl, go-plus.owl), and JSON releases do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https?://purl\\.obolibrary\\.org/obo/go/go-basic\\.obo$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

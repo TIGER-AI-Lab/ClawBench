@@ -1,0 +1,8 @@
+{
+  "instruction": "On the LIPID MAPS Structure Database (LMSD), find 25-hydroxycholesterol (cholest-5-en-3beta,25-diol, LMST01010018) and download its structure in SDF format. Unmodified cholesterol (LMST01010001), regioisomers such as 24(S)- or 27-hydroxycholesterol, and MDL Molfile, CSV, or TSV exports do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?lipidmaps\\.org/databases/lmsd/LMST01010018\\?format=sdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
