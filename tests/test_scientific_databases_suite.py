@@ -215,7 +215,7 @@ def task_path(name: str) -> Path:
 
 
 def load(name: str) -> dict:
-    return json.loads(task_path(name).read_text())
+    return json.loads(task_path(name).read_text(encoding="utf-8"))
 
 
 def matches(task: dict, url: str, method: str = "GET") -> bool:
@@ -229,7 +229,7 @@ def test_every_task_has_cases() -> None:
 
 @pytest.mark.parametrize("name", sorted(CASES))
 def test_task_validates_against_schema(name: str) -> None:
-    validator = Draft202012Validator(json.loads(SCHEMA_PATH.read_text()))
+    validator = Draft202012Validator(json.loads(SCHEMA_PATH.read_text(encoding="utf-8")))
     task = load(name)
     errors = list(validator.iter_errors(task))
     assert not errors, [e.message for e in errors]
@@ -255,11 +255,12 @@ def test_rejects_near_misses_and_wrong_methods(name: str) -> None:
 
 
 def test_live_captures_match_and_hashes_are_current() -> None:
-    captures = json.loads(CAPTURES.read_text())
+    captures = json.loads(CAPTURES.read_text(encoding="utf-8"))
     assert sorted(captures) == sorted(CASES)
     for name, cap in captures.items():
         tpath = task_path(name)
-        expected_sha = hashlib.sha256(tpath.read_bytes()).hexdigest()
+        normalized_bytes = tpath.read_bytes().replace(b"\r\n", b"\n")
+        expected_sha = hashlib.sha256(normalized_bytes).hexdigest()
         assert cap["task_json_sha256"] == expected_sha, f"stale hash for {name}"
         assert cap["runs_verified"] >= 2, f"fewer than 2 runs for {name}"
         assert matches(load(name), cap["url"], cap["method"]), name
