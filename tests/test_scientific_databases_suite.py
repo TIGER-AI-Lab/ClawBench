@@ -229,7 +229,9 @@ def test_every_task_has_cases() -> None:
 
 @pytest.mark.parametrize("name", sorted(CASES))
 def test_task_validates_against_schema(name: str) -> None:
-    validator = Draft202012Validator(json.loads(SCHEMA_PATH.read_text(encoding="utf-8")))
+    validator = Draft202012Validator(
+        json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    )
     task = load(name)
     errors = list(validator.iter_errors(task))
     assert not errors, [e.message for e in errors]
