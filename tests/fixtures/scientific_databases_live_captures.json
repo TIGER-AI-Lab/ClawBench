@@ -1,0 +1,86 @@
+{
+  "chebi_enantiomer_molfile": {
+    "method": "GET",
+    "run_started_local": "20261202T011534",
+    "runs_verified": 2,
+    "task_json_sha256": "a61cbd14e0c30ceb022e85fab8450eb3a9aa4fc76184e4c9e1b9947f256eb29a",
+    "url": "https://www.ebi.ac.uk/chebi/backend/api/public/molfile/42111"
+  },
+  "ena_annotated_embl_flatfile": {
+    "method": "GET",
+    "run_started_local": "20261202T012629",
+    "runs_verified": 2,
+    "task_json_sha256": "20e45d4c021fd5d601ec85b6c97fa6e4383bccc74b108dd7e97c559cf61c726c",
+    "url": "https://www.ebi.ac.uk/ena/browser/api/embl/MN908947.3?download=true"
+  },
+  "jaspar_archived_motif_meme": {
+    "method": "GET",
+    "run_started_local": "20261202T011620",
+    "runs_verified": 2,
+    "task_json_sha256": "401783995a79930dcc15fc11480c1c12068f9bdba1f6d7990abded2bb1b7809a",
+    "url": "https://jaspar.elixir.no/api/v1/matrix/MA0139.1.meme"
+  },
+  "kegg_human_tca_kgml": {
+    "method": "GET",
+    "run_started_local": "20261202T011636",
+    "runs_verified": 2,
+    "task_json_sha256": "c62354580fe48bc2d76dc0dbeb2a32b3d7b8a613bedbad48bda18ade4063bae2",
+    "url": "https://www.kegg.jp/kegg-bin/download?entry=hsa00020&format=kgml"
+  },
+  "lipidmaps_oxysterol_sdf": {
+    "method": "GET",
+    "run_started_local": "20261202T011653",
+    "runs_verified": 2,
+    "task_json_sha256": "89efa28988de774a07ddd13410f9efe83a60b0666e6833e242ca8c2e25c31ef2",
+    "url": "https://lipidmaps.org/databases/lmsd/LMST01010018?format=sdf"
+  },
+  "nist_webbook_liquid_ir_jcamp": {
+    "method": "GET",
+    "run_started_local": "20261202T012642",
+    "runs_verified": 2,
+    "task_json_sha256": "d5c7eb066558557c9fa6b1cd6a57bfc99f7e16153df5d25c0b6900aacf83fa29",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?JCAMP=C71432&Index=28&Type=IR"
+  },
+  "obofoundry_go_basic_obo": {
+    "method": "GET",
+    "run_started_local": "20261202T011717",
+    "runs_verified": 2,
+    "task_json_sha256": "65a0960d4f4a4d2fb9a7174895d110e678fd36581d67e53a2d13dd2700b426a3",
+    "url": "https://purl.obolibrary.org/obo/go/go-basic.obo"
+  },
+  "physionet_mitbih_reference_annotations": {
+    "method": "GET",
+    "run_started_local": "20261202T011729",
+    "runs_verified": 2,
+    "task_json_sha256": "2c2d976390f0e221b0770b23a687621424c1197ac5c12592e1fa7c392085375d",
+    "url": "https://physionet.org/files/mitdb/1.0.0/100.atr?download"
+  },
+  "rcsb_pdb_biological_assembly_cif": {
+    "method": "GET",
+    "run_started_local": "20261202T011744",
+    "runs_verified": 2,
+    "task_json_sha256": "9fdc8f7efd1fd3c62156c57739b026b999e4ed212f1b21a4bfab375c3f8342b2",
+    "url": "https://files.rcsb.org/download/6LU7-assembly1.cif.gz"
+  },
+  "reactome_pathway_sbml_export": {
+    "method": "GET",
+    "run_started_local": "20261202T011755",
+    "runs_verified": 2,
+    "task_json_sha256": "0e874eac20f70d829ab90e24e36ae5a69ae17d193e9d33c1bc529472fa22ebcf",
+    "url": "https://reactome.org/ContentService/exporter/event/R-HSA-70171.sbml"
+  },
+  "rfam_riboswitch_covariance_model": {
+    "method": "GET",
+    "run_started_local": "20261202T011807",
+    "runs_verified": 2,
+    "task_json_sha256": "6961d0327a60ae2875cfcedfaaa63d7385fa21e166c31bf022d5be9fed2731d7",
+    "url": "https://rfam.org/family/RF00162/cm"
+  },
+  "ucsc_hg38_analysis_set_fasta": {
+    "method": "GET",
+    "run_started_local": "20261202T011817",
+    "runs_verified": 2,
+    "task_json_sha256": "ceb9640c713d8bf11c1ad22b5a997b80458b35f80051507d146a33ff1494bc9c",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/analysisSet/hg38.analysisSet.fa.gz"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On RCSB PDB, open the SARS-CoV-2 main protease crystal structure 6LU7 and download Biological Assembly 1 in gzipped PDBx/mmCIF format. The asymmetric unit coordinates, the legacy PDB biological assembly, structure factors, and validation reports do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://files\\.rcsb\\.org/download/6[Ll][Uu]7-assembly1\\.cif\\.gz$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

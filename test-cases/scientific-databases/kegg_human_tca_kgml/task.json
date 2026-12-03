@@ -1,0 +1,8 @@
+{
+  "instruction": "On KEGG Pathway, open the Homo sapiens (human) Citrate cycle (TCA cycle) pathway (hsa00020) and download its KGML pathway XML file. The organism-neutral reference map (map00020), KO map (ko00020), non-human organism pathways, flat entry text, and PNG pathway images do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.(?:kegg|genome)\\.jp/kegg-bin/download\\?(?:entry=hsa00020&format=kgml|format=kgml&entry=hsa00020)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
