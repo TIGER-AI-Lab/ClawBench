@@ -18,13 +18,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
+import sys
 import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
-import subprocess
-import sys
 from pathlib import Path
 from typing import Any
+
+from huggingface_hub import HfApi
+from huggingface_hub.errors import HfHubHTTPError
 
 # Published reference rows (from claw-bench.com / TIGER-Lab/ClawBenchV2Trace).
 # Each entry: model -> (intercept_pct, reward_lenient_pct, reward_strict_pct, n).
@@ -51,7 +54,7 @@ def slug(model: str) -> str:
     return model.replace("/", "_").replace(":", "-")
 
 
-def download(model: str, dest: Path) -> Path:
+def download(model: str, dest: Path, *, revision: str) -> Path:
     """Download model's trace subset from HF to dest. Return root path."""
     pattern = f"{REMOTE_PREFIX}/{slug(model)}/**"
     cmd = [
@@ -60,20 +63,24 @@ def download(model: str, dest: Path) -> Path:
         "--repo-type",
         "dataset",
         REPO_ID,
+        "--revision",
+        revision,
         "--include",
         pattern,
         "--local-dir",
         str(dest),
     ]
     print("  $", " ".join(cmd))
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if r.returncode != 0:
         print(r.stderr, file=sys.stderr)
         sys.exit(f"hf download failed: {r.returncode}")
     return dest / REMOTE_PREFIX / slug(model)
 
 
-def rescore(batch_dir: Path, judge_model: str, rubric: str) -> dict[str, Any]:
+def rescore(
+    batch_dir: Path, judge_model: str, rubric: str, *, revision: str
+) -> dict[str, Any]:
     """Invoke clawbench-rescore on the downloaded batch dir."""
     cmd = [
         sys.executable,
@@ -88,13 +95,20 @@ def rescore(batch_dir: Path, judge_model: str, rubric: str) -> dict[str, Any]:
         "--no-eval-results",
     ]
     print("  $", " ".join(cmd))
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, check=False)
     print(r.stdout)
     if r.returncode != 0:
         print(r.stderr, file=sys.stderr)
         sys.exit(f"rescore failed: {r.returncode}")
     summary_p = batch_dir / "rescore-summary.json"
-    return json.loads(summary_p.read_text())
+    summary = json.loads(summary_p.read_text())
+    summary["trace_dataset"] = {"repo_id": REPO_ID, "revision": revision}
+    pending = summary_p.with_suffix(".json.tmp")
+    pending.write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    pending.replace(summary_p)
+    return summary
 
 
 def verdict(
@@ -141,6 +155,11 @@ def main() -> int:
     )
     p.add_argument("--judge-model", default="deepseek-v4-pro")
     p.add_argument(
+        "--revision",
+        default="main",
+        help="HF trace dataset branch, tag, or commit (default: current main commit)",
+    )
+    p.add_argument(
         "--rubric",
         choices=["lenient", "strict", "both"],
         default="both",
@@ -173,13 +192,30 @@ def main() -> int:
         )
         return 2
 
+    try:
+        revision = (
+            HfApi().dataset_info(REPO_ID, revision=args.revision, expand=["sha"]).sha
+        )
+    except HfHubHTTPError as exc:
+        print(
+            f"ERROR: could not resolve {REPO_ID}@{args.revision}: {exc}",
+            file=sys.stderr,
+        )
+        return 1
+    if not revision:
+        print(
+            f"ERROR: Hugging Face returned no commit for {REPO_ID}@{args.revision}.",
+            file=sys.stderr,
+        )
+        return 1
+
     published = PUBLISHED_V2_HERMES[args.model]
     with download_cache(args.work_dir, args.keep_cache) as cache_dir:
         print(
             f"== Reproducing {args.model} (n={published[3]}, tolerance ±{args.tolerance}pp) ==\n"
         )
-        print("[1/3] Download trace subset from HF ...")
-        batch_dir = download(args.model, cache_dir)
+        print(f"[1/3] Download trace subset from {REPO_ID}@{revision} ...")
+        batch_dir = download(args.model, cache_dir, revision=revision)
 
         # Need a model batch root; HF subset puts task dirs under
         # batch-aligned-.../<model>/batch-.../<model>/ → walk down.
@@ -204,7 +240,7 @@ def main() -> int:
         print(f"  → batch root: {inner_batch}")
 
         print(f"\n[2/3] Re-judge with {args.judge_model} (rubric={args.rubric}) ...")
-        summary = rescore(inner_batch, args.judge_model, args.rubric)
+        summary = rescore(inner_batch, args.judge_model, args.rubric, revision=revision)
 
         n = summary["n_total"]
         observed_icpt = 100.0 * summary["n_intercepted"] / n if n else 0.0

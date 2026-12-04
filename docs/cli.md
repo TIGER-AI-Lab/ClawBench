@@ -129,6 +129,7 @@ clawbench-reproduce --model deepseek-v4-flash --tolerance 2.0
 | --- | --- | --- |
 | `--model <name>` | required | Published row to reproduce |
 | `--judge-model <model>` | `deepseek-v4-pro` | Judge to use |
+| `--revision <ref>` | `main` | Hugging Face trace dataset branch, tag, or commit. The download uses its resolved commit. |
 | `--rubric <lenient\|strict\|both>` | `both` | `both` computes both columns for a full diff |
 | `--tolerance <pp>` | 2.0 | Pass if each metric lands within ±tolerance percentage points |
 | `--work-dir <path>` | `./reproduce-cache` | Local download directory |
