@@ -280,6 +280,8 @@ def make_run_meta(
             host_port=host_port,
         ),
     }
+    if batch_job_id := getattr(args, "batch_job_id", None):
+        meta["batch_job_id"] = batch_job_id
     sanitized_judge_cfg = _sanitized_model_config(judge_cfg)
     if sanitized_judge_cfg is not None:
         meta["judge_config"] = sanitized_judge_cfg

@@ -105,6 +105,7 @@ def main():
         default=None,
         help="Directory to write output data to (default: <project>/test-output)",
     )
+    parser.add_argument("--batch-job-id", help=argparse.SUPPRESS)
     parser.add_argument(
         "--no-build",
         dest="no_build",
@@ -166,6 +167,10 @@ def main():
 
     if not args.human and args.model is None:
         parser.error("model is required for agent mode (or use --human)")
+    if args.batch_job_id is not None and not re.fullmatch(
+        r"[0-9a-f]{20}", args.batch_job_id
+    ):
+        parser.error("invalid batch job ID")
 
     # Even --no-build needs a container; reject missing engines before allocating
     # email or browser resources. Keep this after parsing so --help remains usable.
@@ -240,8 +245,11 @@ def main():
             print(f"ERROR: --judge {args.judge!r}: {e}")
             sys.exit(1)
 
-    container = f"clawbench-{harness_tag}-{case_name}-{safe_model}-{int(time.time())}"
-    run_dir_name = f"{harness_tag}-{case_name}-{safe_model}-{ts}"
+    run_label = f"{harness_tag}-{case_name}-{safe_model}"
+    if args.batch_job_id is not None:
+        run_label = f"{run_label}-{args.batch_job_id}"
+    container = f"clawbench-{run_label}-{int(time.time())}"
+    run_dir_name = f"{run_label}-{ts}"
 
     if args.output_dir is not None:
         output_dir = args.output_dir.resolve() / safe_model / run_dir_name

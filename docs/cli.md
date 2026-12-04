@@ -78,11 +78,13 @@ Execution:
 | `--max-concurrent <n>` | 2 local, 1 Kernel/Browserbase | Parallel jobs |
 | `--stagger-delay <s>` | 15 | Minimum seconds between consecutive container starts (rolling start) |
 | `--job-timeout <minutes>` | Task limit plus setup/collection allowance | Per-job wall-clock limit; `0` disables the bound |
-| `--resume <dir>` | — | Reuse a previous batch's output directory; skip jobs with an existing batch log, including failed or timed-out attempts |
+| `--resume <dir>` | — | Reuse a previous batch's output directory; skip jobs with a matching source-qualified batch log, including failed or timed-out attempts |
 | `--dry-run` | off | Print the job matrix without running anything |
 | `--output-dir <path>` | `test-output` | Base output directory |
 
-`--harness`, `--judge`, `--no-judge`, `--no-upload`, and the `--browser-*` flags behave as in `clawbench-run`. A `batch-summary.json` is written alongside the per-run directories.
+`--harness`, `--judge`, `--no-judge`, `--no-upload`, and the `--browser-*` flags behave as in `clawbench-run`. A `batch-summary.json` is written alongside the per-run directories. Each job includes `cases_dir`, `case_id`, and `job_id`. Directory aliases select one job per model; distinct suite directories remain separate even when their `task.json` files are linked.
+
+Legacy logs without a job ID are reused only when the log points to a run in that batch and its metadata identifies the exact case directory and model. Otherwise `--resume` leaves the old log untouched and runs the job again.
 
 ## `clawbench-rescore`
 
