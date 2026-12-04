@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import fnmatch
+import hashlib
 import itertools
 import json
 import os
@@ -181,7 +182,8 @@ def discover_cases(
             expanded = []
             pat_path = Path(pat)
             if pat_path.is_absolute():
-                expanded.extend(Path("/").glob(str(pat_path.relative_to("/"))))
+                anchor = Path(pat_path.anchor)
+                expanded.extend(anchor.glob(str(pat_path.relative_to(anchor))))
             else:
                 expanded.extend(WORKSPACE_ROOT.glob(pat))
                 expanded.extend(ASSET_ROOT.glob(pat))
@@ -200,7 +202,11 @@ def discover_cases(
         lo, hi = _parse_range(case_range)
         dirs = [d for d in dirs if (cid := _case_id(d)) is not None and lo <= cid <= hi]
 
-    dirs = sorted(set(dirs), key=_case_sort_key)
+    # Normalize directory aliases, not task.json links: two suite entries can
+    # share a task file but still resolve extra_info relative to their own dirs.
+    dirs = sorted(
+        {d.resolve() for d in dirs}, key=lambda d: (_case_sort_key(d), d.as_posix())
+    )
     if not dirs:
         print(
             "ERROR: no test-case paths matched "
@@ -232,6 +238,15 @@ def _parse_range(r: str) -> tuple[int, int]:
 # ---------------------------------------------------------------------------
 
 
+def _path_identity(path: Path) -> tuple[str, str]:
+    """Use portable paths for bundled/workspace cases; distinguish external roots."""
+    path = path.resolve()
+    for kind, root in (("workspace", WORKSPACE_ROOT), ("bundled", ASSET_ROOT)):
+        if path.is_relative_to(root.resolve()):
+            return kind, path.relative_to(root.resolve()).as_posix()
+    return "external", path.as_posix()
+
+
 @dataclass
 class Job:
     model: str
@@ -240,6 +255,134 @@ class Job:
     status: str = "pending"
     duration: float = 0.0
     proc: asyncio.subprocess.Process | None = field(default=None, repr=False)
+
+    @property
+    def case_id(self) -> str:
+        return _identity_token(_path_identity(self.case_dir))
+
+    @property
+    def cases_dir(self) -> str:
+        kind, path = _path_identity(self.case_dir.parent)
+        if kind == "external":
+            return self.case_dir.parent.name
+        return f"bundled:{path}" if kind == "bundled" else path
+
+    @property
+    def label(self) -> str:
+        return f"{self.cases_dir}/{self.case_name}"
+
+    @property
+    def job_id(self) -> str:
+        return _identity_token((self.case_id, self.model))
+
+    @property
+    def log_name(self) -> str:
+        safe_case = re.sub(r"[^a-zA-Z0-9_.-]", "-", self.case_name)
+        return f"{safe_case}-{self.safe_model}-{self.job_id}.log"
+
+    @property
+    def safe_model(self) -> str:
+        return re.sub(r"[/:]+", "--", self.model)
+
+
+def _identity_token(parts: tuple[str, ...]) -> str:
+    return hashlib.sha256(json.dumps(parts).encode()).hexdigest()[:20]
+
+
+def _legacy_log_matches(log_path: Path, base_output: Path, job: Job) -> bool:
+    """A basename-only log is reusable only with matching run provenance."""
+    kind, path = _path_identity(job.case_dir)
+    if kind == "external":
+        # Legacy metadata deliberately retained only the basename for externals.
+        return False
+    # Legacy metadata used the platform's spelling, not POSIX separators.
+    legacy_input = str(Path(path))
+    expected_input = f"bundled:{legacy_input}" if kind == "bundled" else legacy_input
+    try:
+        # Use the child's terminal status line, not paths mentioned elsewhere
+        # in stdout or unrelated runs with the same case/model in this batch.
+        with log_path.open("rb") as log:
+            log.seek(max(0, log.seek(0, os.SEEK_END) - 8192))
+            tail = log.read().decode("utf-8", errors="replace").splitlines()[-3:]
+        paths = {
+            match[1]
+            for line in tail
+            if (
+                match := re.fullmatch(
+                    r"(?:NOT INTERCEPTED|INTERCEPTED(?: \+ JUDGE MATCH| but JUDGE "
+                    r"(?:MISMATCH|INCONCLUSIVE))?) — results in (.+)",
+                    line,
+                )
+            )
+        }
+        if len(paths) != 1:
+            return False
+        recorded_dir = Path(paths.pop())
+        model_dir = base_output.resolve() / job.safe_model
+        if recorded_dir.parent != model_dir or not recorded_dir.is_absolute():
+            return False
+        run_dir = recorded_dir.resolve()
+        if run_dir != recorded_dir:
+            return False
+        meta = json.loads((run_dir / "run-meta.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError, RuntimeError):
+        return False
+    if not isinstance(meta, dict) or "batch_job_id" in meta:
+        return False
+    task = meta.get("task")
+    return (
+        meta.get("test_case") == job.case_name
+        and meta.get("model") == job.model
+        and isinstance(task, dict)
+        and task.get("input_path_kind") == kind
+        and task.get("input_path") == expected_input
+    )
+
+
+def _legacy_log_collisions(base_output: Path) -> set[str]:
+    """A prior summary can reveal a collision even if one run overwrote another."""
+    try:
+        summary = json.loads((base_output / "batch-summary.json").read_text())
+    except (OSError, ValueError):
+        return set()
+    if not isinstance(summary, dict) or not isinstance(
+        rows := summary.get("jobs"), list
+    ):
+        return set()
+    seen = set()
+    collisions = set()
+    for row in rows:
+        if not isinstance(row, dict) or "job_id" in row:
+            continue
+        case, model = row.get("case"), row.get("model")
+        if not isinstance(case, str) or not isinstance(model, str):
+            continue
+        name = f"{case}-{re.sub(r'[/:]+', '--', model)}.log"
+        if name in seen:
+            collisions.add(name)
+        seen.add(name)
+    return collisions
+
+
+def apply_resume(jobs: list[Job], base_output: Path) -> int:
+    log_dir = base_output / "batch-logs"
+    collisions = _legacy_log_collisions(base_output)
+    skipped = 0
+    for job in jobs:
+        if not (log_dir / job.log_name).is_file():
+            legacy_log = log_dir / f"{job.case_name}-{job.safe_model}.log"
+            if not legacy_log.is_file():
+                continue
+            if legacy_log.name in collisions or not _legacy_log_matches(
+                legacy_log, base_output, job
+            ):
+                print(
+                    f"[RESUME] Cannot attribute legacy log for {job.label} x {job.model}; rerunning."
+                )
+                continue
+        job.status = "skipped"
+        skipped += 1
+    return skipped
 
 
 def fmt_duration(s: float) -> str:
@@ -314,11 +457,10 @@ async def run_job(
                 return
 
             job.status = "running"
-            print(f"[{ts()}] [START] {job.case_name} x {job.model}")
+            print(f"[{ts()}] [START] {job.label} x {job.model}")
             print_progress(all_jobs, batch_start)
 
-            safe_model = re.sub(r"[/:]+", "--", job.model)
-            log_path = log_dir / f"{job.case_name}-{safe_model}.log"
+            log_path = log_dir / job.log_name
             start = time.monotonic()
 
             proc: asyncio.subprocess.Process | None = None
@@ -331,6 +473,8 @@ async def run_job(
                     job.model,
                     "--output-dir",
                     str(base_output),
+                    "--batch-job-id",
+                    job.job_id,
                     "--no-build",
                 ]
                 if no_upload:
@@ -375,7 +519,7 @@ async def run_job(
                     # this is not a SIGKILL.
                     host_timed_out = True
                     print(
-                        f"[{ts()}] HOST TIMEOUT {job.case_name} ({job.model}) "
+                        f"[{ts()}] HOST TIMEOUT {job.label} ({job.model}) "
                         f"after {int(bound or 0)}s — stopping"
                     )
                     stdout, killed_hard = await stop_wedged_job(proc)
@@ -441,7 +585,7 @@ async def run_job(
 
             tag = job.status.upper()
             print(
-                f"[{ts()}] [DONE] {job.case_name} x {job.model}: {tag} in {fmt_duration(job.duration)}"
+                f"[{ts()}] [DONE] {job.label} x {job.model}: {tag} in {fmt_duration(job.duration)}"
             )
             print_progress(all_jobs, batch_start)
 
@@ -485,14 +629,14 @@ def print_summary(
     print(f"{'=' * 60}")
 
     model_w = max((len(j.model) for j in jobs), default=5)
-    case_w = max((len(j.case_name) for j in jobs), default=4)
+    case_w = max((len(j.label) for j in jobs), default=4)
     header = f"{'Model':<{model_w}}  {'Case':<{case_w}}  Status  Duration"
     print(header)
     print("-" * len(header))
     for j in jobs:
         tag = j.status.upper()
         print(
-            f"{j.model:<{model_w}}  {j.case_name:<{case_w}}  {tag:<7}  {fmt_duration(j.duration)}"
+            f"{j.model:<{model_w}}  {j.label:<{case_w}}  {tag:<7}  {fmt_duration(j.duration)}"
         )
 
     totals = {}
@@ -658,6 +802,9 @@ def write_summary_json(
             {
                 "model": j.model,
                 "case": j.case_name,
+                "cases_dir": j.cases_dir,
+                "case_id": j.case_id,
+                "job_id": j.job_id,
                 "status": j.status,
                 "duration_seconds": round(j.duration),
             }
@@ -717,7 +864,7 @@ async def async_main(args: argparse.Namespace) -> int:
     )
     print(f"Browser runtime: {browser_runtime} (max_concurrent={args.max_concurrent})")
     for j in jobs:
-        print(f"  {j.case_name} x {j.model}")
+        print(f"  {j.label} x {j.model}")
 
     if args.dry_run:
         return 0
@@ -739,12 +886,7 @@ async def async_main(args: argparse.Namespace) -> int:
             print(f"ERROR: --resume directory does not exist: {base_output}")
             return 1
         log_dir = base_output / "batch-logs"
-        skipped = 0
-        for job in jobs:
-            safe_model = re.sub(r"[/:]+", "--", job.model)
-            if (log_dir / f"{job.case_name}-{safe_model}.log").exists():
-                job.status = "skipped"
-                skipped += 1
+        skipped = apply_resume(jobs, base_output)
         remaining = sum(1 for j in jobs if j.status == "pending")
         print(f"\n[RESUME] Reusing {base_output}")
         print(f"[RESUME] {skipped} job(s) already done, {remaining} remaining")
@@ -946,7 +1088,7 @@ def main() -> None:
         metavar="BATCH_DIR",
         help=(
             "Resume a previous batch run: reuse its output directory and skip "
-            "any (case x model) job whose batch-logs/<case>-<model>.log already exists."
+            "jobs with a matching source-qualified log (or an attributable legacy log)."
         ),
     )
     from clawbench.runner.run import DEFAULT_HARNESS, HARNESSES
