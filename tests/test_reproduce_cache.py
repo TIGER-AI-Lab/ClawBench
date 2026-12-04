@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pytest
+from huggingface_hub.hf_api import DatasetInfo
 
 from clawbench.eval import reproduce
 
@@ -23,7 +24,7 @@ def test_cli_preserves_user_files_and_cleans_only_its_cache(
     (previous_cache / "trace.json").write_text("previous run")
     destinations = []
 
-    def download(model: str, dest: Path) -> Path:
+    def download(model: str, dest: Path, *, revision: str) -> Path:
         destinations.append(dest)
         assert dest.parent == work_dir
         assert dest != previous_cache
@@ -34,7 +35,9 @@ def test_cli_preserves_user_files_and_cleans_only_its_cache(
         batch.mkdir()
         return batch
 
-    def rescore(batch_dir: Path, judge_model: str, rubric: str) -> dict:
+    def rescore(
+        batch_dir: Path, judge_model: str, rubric: str, *, revision: str
+    ) -> dict:
         if outcome == "judge_error":
             raise RuntimeError("judge failed")
         if outcome == "interrupt":
@@ -46,6 +49,11 @@ def test_cli_preserves_user_files_and_cleans_only_its_cache(
             "reward_pct_strict": 0,
         }
 
+    monkeypatch.setattr(
+        reproduce.HfApi,
+        "dataset_info",
+        lambda *_args, **_kwargs: DatasetInfo(id=reproduce.REPO_ID, sha="a" * 40),
+    )
     monkeypatch.setattr(reproduce, "download", download)
     monkeypatch.setattr(reproduce, "rescore", rescore)
     argv = [

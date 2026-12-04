@@ -30,6 +30,13 @@ One-shot equivalent of Path B for any model in the leaderboard:
 clawbench-reproduce --model deepseek-v4-flash --tolerance 2.0
 ```
 
+The command resolves the trace dataset's `main` branch to a commit before
+downloading. It prints the commit alongside the judge model and rubric, and
+`--keep-cache` retains it in the `trace_dataset` field of
+`rescore-summary.json`. Pass the recorded commit to `--revision` to use the
+same trace files in another run. If a published row specifies a dataset commit,
+pass that commit to use the trace snapshot cited for that row.
+
 ### Pass criterion
 
 For `deepseek-v4-flash:free × hermes × v2`, the published row is **Intercepted 3.1% / Reward-lenient 2.3% / Reward-strict 0.0% (3 / 129)**. Path A or B counts as **reproduced** when all three metrics land within ±2 pp. Larger gaps usually mean a different judge model, a different rubric prompt, or a harness configuration drift — diff your `eval_results/<batch>/summary.json` against the published row to localize the cause.
