@@ -1,0 +1,24 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 887,
+    "metaclass": "travel",
+    "class": "outdoor",
+    "description": "Open the printable Yellowstone and Grand Teton road and facilities map.",
+    "sites_involved": [
+      "www.nps.gov"
+    ],
+    "platform": "national-park-service",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "I'm driving through Yellowstone and Grand Teton and want one paper map for both parks. On Yellowstone's National Park Service website, open the PDF that shows roads and facilities in both parks and is designed to print double-sided on 11-by-17-inch paper. Once you open the PDF link, you're done.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.nps\\.gov/yell/planyourvisit/upload/YELL-GRTE-Tear-Off-Map-2023-web\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
