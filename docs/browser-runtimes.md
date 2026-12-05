@@ -2,7 +2,7 @@
 
 By default ClawBench launches Chromium inside its own container. You can point it at a managed remote browser instead — useful when the host cannot run containers comfortably, or when you want the provider to handle scaling and session replay.
 
-`--browser-runtime` accepts `local` (default), `kernel`, `browserbase`, `remote-cdp`, and `steel`. **`steel` is reserved and not implemented yet** — selecting it raises an error.
+`--browser-runtime` accepts `local` (default), `kernel`, `browserbase`, `webrouter`, `remote-cdp`, and `steel`. **`steel` is reserved and not implemented yet** — selecting it raises an error; use `webrouter` with the `steel` backend to run on Steel.
 
 ## Local container (default)
 
@@ -37,6 +37,27 @@ uv run clawbench-batch --models your-model --all-cases \
 ```
 
 Set `KERNEL_BASE_URL` to override the default `https://api.onkernel.com` API endpoint. Batch concurrency defaults to **1**; raise `--max-concurrent` only as far as your Kernel account limit allows.
+
+## WebRouter
+
+[WebRouter](https://github.com/Nimbleway/webrouter) opens the browser through one `open_browser` call on Steel, Browserbase, Hyperbrowser, Anchor, or Kernel, and ClawBench attaches to the CDP URL it returns. It is an optional dependency, so add it to the run:
+
+```dotenv
+# .env.local: only the key for the backend you select is read
+STEEL_API_KEY=...
+```
+
+```bash
+uv run --with 'webrouter>=0.17' clawbench-run test-cases/v1/<case> your-model \
+  --browser-runtime webrouter \
+  --browser-runtime-options '{"backend":"steel"}'
+```
+
+`backend` defaults to `steel` and accepts `steel`, `browserbase`, `hyperbrowser`, `anchor`, `kernel`, and `local`. ClawBench passes WebRouter only `<BACKEND>_API_KEY` for the selected backend and builds the router with `use_environment=False`, so other keys in the environment are never used. The other supported fields are `proxy_country`, `stealth` (`off`, `low`, or `high`), `solve_captchas`, and `provider_options`; a backend that does not support one rejects the run before a session opens.
+
+Runs use ClawBench's CDP action capture, screenshots, HTTP logging, and request interception. ClawBench does not download a provider recording for this runtime, and it releases the session through WebRouter when the run ends. The keyless `local` backend starts Chromium on the host with DevTools on `127.0.0.1`, which the task container cannot reach, so use it only to check the session lifecycle. Batch concurrency defaults to **1**.
+
+See the [WebRouter browser documentation](https://docs.webrouter.net/) for each backend's options.
 
 ## Browserbase
 
