@@ -306,6 +306,7 @@ def start_cdp_handler(
     session_to_target = {}  # sessionId -> targetId
     active_target = [None]  # mutable ref: currently active targetId
     pending_screenshots = {}  # CDP command id -> timestamp
+    pending_bodies = {}  # CDP command id -> (paused event, session)
     last_screenshot = [0.0]
     requests_log_file = open(REQUESTS_FILE, "a")
     actions_log_file = open(ACTIONS_FILE, "a")
@@ -334,6 +335,54 @@ def start_cdp_handler(
                 flush=True,
             )
 
+    def finish_request(params, session_id, body):
+        request = params["request"]
+        request_id = params["requestId"]
+        query_params = {
+            k: v[0] if len(v) == 1 else v
+            for k, v in parse_qs(urlparse(request["url"]).query).items()
+        }
+        if not _const_fields_match(match_body, body):
+            send("Fetch.continueRequest", {"requestId": request_id}, session_id)
+            return
+
+        request_obj = {
+            "url": request["url"],
+            "method": request["method"],
+            "params": query_params,
+            "body": body,
+        }
+        print(f"[interceptor] Blocked: {request['url'][:100]}", flush=True)
+        send(
+            "Fetch.failRequest",
+            {"requestId": request_id, "errorReason": "BlockedByClient"},
+            session_id,
+        )
+        if not INTERCEPTION_FILE.exists():
+            result = {
+                "intercepted": True,
+                "intercepted_at": time.time(),
+                "request": request_obj,
+                "schema": eval_schema,
+            }
+            INTERCEPTION_FILE.write_text(json.dumps(result, indent=2))
+        try:
+            urllib.request.urlopen(
+                urllib.request.Request("http://127.0.0.1:7878/api/stop", method="POST")
+            )
+        except Exception:
+            pass
+
+    def fail_unreadable_body(params, session_id, reason):
+        print(
+            f"[interceptor] Blocking request with unreadable body: {reason}", flush=True
+        )
+        send(
+            "Fetch.failRequest",
+            {"requestId": params["requestId"], "errorReason": "BlockedByClient"},
+            session_id,
+        )
+
     try:
         while True:
             try:
@@ -342,6 +391,28 @@ def start_cdp_handler(
                 break
             msg = json.loads(raw)
             session_id = msg.get("sessionId")
+
+            if msg.get("id") in pending_bodies:
+                params, request_session = pending_bodies.pop(msg["id"])
+                result = msg.get("result", {})
+                post_data = result.get("postData")
+                if "error" in msg or not isinstance(post_data, str):
+                    fail_unreadable_body(
+                        params, request_session, msg.get("error", "missing body")
+                    )
+                    continue
+                if result.get("base64Encoded"):
+                    try:
+                        post_data = base64.b64decode(post_data, validate=True).decode(
+                            "utf-8"
+                        )
+                    except (ValueError, UnicodeDecodeError):
+                        fail_unreadable_body(
+                            params, request_session, "invalid encoded body"
+                        )
+                        continue
+                finish_request(params, request_session, _parse_body(post_data))
+                continue
 
             if msg.get("id") in pending_screenshots:
                 ts = pending_screenshots.pop(msg["id"])
@@ -392,6 +463,7 @@ def start_cdp_handler(
                             flush=True,
                         )
                     if child_session not in fetch_sessions:
+                        send("Network.enable", {}, child_session)
                         send(
                             "Fetch.enable",
                             {
@@ -459,53 +531,39 @@ def start_cdp_handler(
                 send("Fetch.continueRequest", {"requestId": request_id}, session_id)
                 continue
 
-            # Parse request data for body/params matching
+            # Check query parameters before fetching a potentially large body.
             parsed = urlparse(request_url)
             query_params = {
                 k: v[0] if len(v) == 1 else v for k, v in parse_qs(parsed.query).items()
             }
-            body = _parse_body(params["request"].get("postData"))
-
-            if not _const_fields_match(match_body, body):
-                send("Fetch.continueRequest", {"requestId": request_id}, session_id)
-                continue
-
             if not _const_fields_match(match_params, query_params):
                 send("Fetch.continueRequest", {"requestId": request_id}, session_id)
                 continue
 
-            # All filters matched — block the request
-            request_obj = {
-                "url": request_url,
-                "method": params["request"]["method"],
-                "params": query_params,
-                "body": body,
-            }
-
-            print(f"[interceptor] Blocked: {request_url[:100]}", flush=True)
-
-            send(
-                "Fetch.failRequest",
-                {"requestId": request_id, "errorReason": "BlockedByClient"},
-                session_id,
-            )
-
-            if not INTERCEPTION_FILE.exists():
-                result = {
-                    "intercepted": True,
-                    "intercepted_at": time.time(),
-                    "request": request_obj,
-                    "schema": eval_schema,
-                }
-                INTERCEPTION_FILE.write_text(json.dumps(result, indent=2))
-            try:
-                urllib.request.urlopen(
-                    urllib.request.Request(
-                        "http://127.0.0.1:7878/api/stop", method="POST"
-                    )
+            request = params["request"]
+            if match_body and (
+                request.get("hasPostData")
+                or "postData" in request
+                or request.get("postDataEntries")
+            ):
+                network_id = params.get("networkId")
+                headers = request.get("headers", {})
+                content_type = next(
+                    (str(v) for k, v in headers.items() if k.lower() == "content-type"),
+                    "",
                 )
-            except Exception:
-                pass
+                # CDP explicitly omits file contents from multipart bodies.
+                if not network_id or content_type.lower().startswith("multipart/"):
+                    fail_unreadable_body(
+                        params, session_id, "missing network ID or multipart body"
+                    )
+                    continue
+                command_id = send(
+                    "Network.getRequestPostData", {"requestId": network_id}, session_id
+                )
+                pending_bodies[command_id] = (params, session_id)
+                continue
+            finish_request(params, session_id, _parse_body(request.get("postData")))
     finally:
         requests_log_file.close()
         actions_log_file.close()
