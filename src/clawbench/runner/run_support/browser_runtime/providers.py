@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import os
 import socket
@@ -14,7 +15,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
-BROWSER_RUNTIME_CHOICES = ("local", "remote-cdp", "steel", "browserbase", "kernel")
+BROWSER_RUNTIME_CHOICES = (
+    "local",
+    "remote-cdp",
+    "steel",
+    "browserbase",
+    "kernel",
+    "webrouter",
+)
 _BROWSERBASE_API_URL = "https://api.browserbase.com/v1"
 _BROWSERBASE_ALLOWED_OPTIONS = {
     "browserSettings",
@@ -30,6 +38,21 @@ _KERNEL_ALLOWED_OPTIONS = {
     "region",
     "stealth",
     "tags",
+}
+_WEBROUTER_BACKENDS = {
+    "anchor",
+    "browserbase",
+    "hyperbrowser",
+    "kernel",
+    "local",
+    "steel",
+}
+_WEBROUTER_ALLOWED_OPTIONS = {
+    "backend",
+    "provider_options",
+    "proxy_country",
+    "solve_captchas",
+    "stealth",
 }
 DEFAULT_BROWSER_CDP_URL = os.environ.get(
     "CLAWBENCH_BROWSER_CDP_URL",
@@ -752,6 +775,148 @@ class KernelRuntimeProvider:
             raise BrowserRuntimeError(str(e)) from None
 
 
+class WebRouterRuntimeProvider:
+    """Open the browser through WebRouter's ``open_browser`` on any backend it supports.
+
+    Only the selected backend's ``<BACKEND>_API_KEY`` is passed to WebRouter;
+    the router is built with ``use_environment=False`` so it never picks up
+    other keys from the process environment.
+    """
+
+    name = "webrouter"
+    default_recording_mode = "disabled"
+
+    def __init__(self, *, options: dict[str, Any], api_key: str | None) -> None:
+        unknown = sorted(set(options) - _WEBROUTER_ALLOWED_OPTIONS)
+        if unknown:
+            allowed = ", ".join(sorted(_WEBROUTER_ALLOWED_OPTIONS))
+            raise BrowserRuntimeError(
+                "webrouter runtime options contain unsupported field(s): "
+                f"{', '.join(unknown)}; allowed fields: {allowed}"
+            )
+        backend = options.get("backend", "steel")
+        if backend not in _WEBROUTER_BACKENDS:
+            raise BrowserRuntimeError(
+                "webrouter backend option must be one of: "
+                f"{', '.join(sorted(_WEBROUTER_BACKENDS))}"
+            )
+        stealth = options.get("stealth")
+        if stealth is not None and stealth not in {"off", "low", "high"}:
+            raise BrowserRuntimeError(
+                "webrouter stealth option must be 'off', 'low', or 'high'"
+            )
+        proxy_country = options.get("proxy_country")
+        if proxy_country is not None and not isinstance(proxy_country, str):
+            raise BrowserRuntimeError("webrouter proxy_country option must be a string")
+        solve_captchas = options.get("solve_captchas")
+        if solve_captchas is not None and not isinstance(solve_captchas, bool):
+            raise BrowserRuntimeError(
+                "webrouter solve_captchas option must be a boolean"
+            )
+        provider_options = options.get("provider_options")
+        if provider_options is not None and not isinstance(provider_options, dict):
+            raise BrowserRuntimeError(
+                "webrouter provider_options option must be a JSON object"
+            )
+        self.backend: str = backend
+        self.api_key = api_key
+        self.options = options
+        self._handles: dict[str, tuple[Any, Any]] = {}
+
+    def _router(self) -> Any:
+        try:
+            web_router = importlib.import_module("web_router")
+        except ImportError:
+            raise BrowserRuntimeError(
+                "webrouter browser runtime requires the webrouter package "
+                "(for example: uv run --with 'webrouter>=0.17' clawbench-run ...)"
+            ) from None
+        provider_config = (
+            {self.backend: {"api_key": self.api_key}} if self.api_key else None
+        )
+        return web_router.WebRouter(
+            use_environment=False,
+            provider_config=provider_config,
+        )
+
+    def start(self, task: dict[str, Any], time_limit_s: int) -> BrowserSession:
+        if self.backend != "local" and not self.api_key:
+            raise BrowserRuntimeError(
+                f"webrouter {self.backend} backend requires "
+                f"{self.backend.upper()}_API_KEY"
+            )
+        router = self._router()
+        try:
+            browser_provider = router.get_browser_provider(self.backend)
+            kwargs = {
+                key: self.options[key]
+                for key in (
+                    "proxy_country",
+                    "provider_options",
+                    "solve_captchas",
+                    "stealth",
+                )
+                if self.options.get(key) is not None
+            }
+            if "timeout" in browser_provider.supported_parameters:
+                kwargs["timeout"] = float(max(60, time_limit_s + 120))
+            handle = router.open_browser(self.backend, **kwargs)
+        except Exception as e:
+            router.close()
+            raise BrowserRuntimeError(
+                f"WebRouter could not open a {self.backend} browser: {type(e).__name__}"
+            ) from None
+
+        cdp_url = handle.cdp_url
+        if not isinstance(cdp_url, str) or not cdp_url.startswith(
+            ("ws://", "wss://", "http://", "https://")
+        ):
+            self._close(handle, router)
+            raise BrowserRuntimeError(
+                "WebRouter browser session did not include a valid CDP URL"
+            )
+        live_view_url = handle.live_view_url
+        expires_at = handle.session.expires_at
+        self._handles[handle.session_id] = (handle, router)
+        return BrowserSession(
+            provider=self.name,
+            mode="remote",
+            session_id=handle.session_id,
+            cdp_url=cdp_url,
+            viewer_url=live_view_url if isinstance(live_view_url, str) else None,
+            metadata={
+                "backend": handle.provider,
+                "expires_at": expires_at.isoformat() if expires_at else None,
+            },
+            recording_mode="disabled",
+        )
+
+    @staticmethod
+    def _close(handle: Any, router: Any) -> None:
+        try:
+            handle.release()
+        finally:
+            router.close()
+
+    def finalize(self, session: BrowserSession, output_dir: Path) -> None:
+        pass
+
+    def cleanup(self, session: BrowserSession) -> None:
+        entry = self._handles.pop(session.session_id or "", None)
+        if entry is None:
+            session.cleanup_status = "not_required"
+            return
+        handle, router = entry
+        try:
+            self._close(handle, router)
+        except Exception as e:
+            raise BrowserRuntimeError(
+                f"WebRouter could not release the {self.backend} browser: "
+                f"{type(e).__name__}"
+            ) from None
+        session.cleanup_status = "released"
+
+
 def make_browser_runtime_provider(
     args: argparse.Namespace,
     env: dict[str, str],
@@ -800,6 +965,16 @@ def make_browser_runtime_provider(
             options=options,
             api_url=_env_value(env, "KERNEL_BASE_URL") or _KERNEL_API_URL,
         )
+    if runtime == "webrouter":
+        provider = WebRouterRuntimeProvider(options=options, api_key=None)
+        if provider.backend != "local":
+            key_name = f"{provider.backend.upper()}_API_KEY"
+            provider.api_key = _env_value(env, key_name)
+            if not provider.api_key:
+                raise BrowserRuntimeError(
+                    f"webrouter {provider.backend} backend requires {key_name}"
+                )
+        return provider
     raise BrowserRuntimeError(
         f"unknown browser runtime {runtime!r}; expected one of {BROWSER_RUNTIME_CHOICES}"
     )

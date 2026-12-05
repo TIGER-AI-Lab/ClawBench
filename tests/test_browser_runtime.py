@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
+import types
 import urllib.error
 import urllib.request
 from email.message import Message
@@ -21,6 +23,7 @@ from clawbench.runner.run_support.browser_runtime.providers import (
     KernelRuntimeProvider,
     RemoteCdpBrowserRuntimeProvider,
     SteelBrowserRuntimeProvider,
+    WebRouterRuntimeProvider,
     redact_cdp_url,
 )
 
@@ -71,6 +74,8 @@ def _clear_browser_runtime_env(monkeypatch: pytest.MonkeyPatch) -> None:
         "BROWSERBASE_API_KEY",
         "KERNEL_API_KEY",
         "KERNEL_BASE_URL",
+        "HYPERBROWSER_API_KEY",
+        "ANCHOR_API_KEY",
     ):
         monkeypatch.delenv(key, raising=False)
 
@@ -478,3 +483,208 @@ def test_redact_cdp_url_masks_common_secret_query_params() -> None:
         "wss://example.test/devtools?apiKey=%5BREDACTED%5D&"
         "jwt=%5BREDACTED%5D&token=%5BREDACTED%5D&x=ok"
     )
+
+
+class _FakeWebRouterSession:
+    def __init__(self) -> None:
+        self.expires_at = None
+
+
+class _FakeWebRouterHandle:
+    def __init__(self, backend: str, cdp_url: str) -> None:
+        self.provider = backend
+        self.session_id = "wr-session-1"
+        self.cdp_url = cdp_url
+        self.live_view_url = "https://live.example.test/wr-session-1"
+        self.session = _FakeWebRouterSession()
+        self.released = 0
+
+    def release(self) -> None:
+        self.released += 1
+
+
+class _FakeWebRouterBackend:
+    def __init__(self, supported: set[str]) -> None:
+        self.supported_parameters = frozenset(supported)
+
+
+def _install_fake_web_router(
+    monkeypatch: pytest.MonkeyPatch,
+    *,
+    supported: set[str] | None = None,
+    cdp_url: str = "wss://connect.example.test/?apiKey=secret-steel-key",
+    open_error: Exception | None = None,
+) -> dict[str, object]:
+    calls: dict[str, object] = {"closed": 0}
+
+    class FakeWebRouter:
+        def __init__(self, **kwargs: object) -> None:
+            calls["init"] = kwargs
+
+        def get_browser_provider(self, backend: str) -> _FakeWebRouterBackend:
+            calls["backend"] = backend
+            return _FakeWebRouterBackend(
+                supported if supported is not None else {"timeout", "proxy_country"}
+            )
+
+        def open_browser(self, backend: str, **kwargs: object) -> _FakeWebRouterHandle:
+            calls["open"] = (backend, kwargs)
+            if open_error is not None:
+                raise open_error
+            handle = _FakeWebRouterHandle(backend, cdp_url)
+            calls["handle"] = handle
+            return handle
+
+        def close(self) -> None:
+            calls["closed"] = int(calls["closed"]) + 1  # type: ignore[call-overload]
+
+    module = types.ModuleType("web_router")
+    module.WebRouter = FakeWebRouter  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "web_router", module)
+    return calls
+
+
+def test_webrouter_requires_selected_backend_key() -> None:
+    with pytest.raises(BrowserRuntimeError, match="STEEL_API_KEY"):
+        make_browser_runtime_provider(_args(browser_runtime="webrouter"), {})
+    with pytest.raises(BrowserRuntimeError, match="HYPERBROWSER_API_KEY"):
+        make_browser_runtime_provider(
+            _args(
+                browser_runtime="webrouter",
+                browser_runtime_options='{"backend":"hyperbrowser"}',
+            ),
+            {"STEEL_API_KEY": "steel-key"},
+        )
+
+
+def test_webrouter_reads_only_the_selected_backend_key() -> None:
+    provider = make_browser_runtime_provider(
+        _args(
+            browser_runtime="webrouter",
+            browser_runtime_options='{"backend":"browserbase"}',
+        ),
+        {"STEEL_API_KEY": "steel-key", "BROWSERBASE_API_KEY": "bb-key"},
+    )
+
+    assert isinstance(provider, WebRouterRuntimeProvider)
+    assert provider.backend == "browserbase"
+    assert provider.api_key == "bb-key"
+
+
+def test_webrouter_local_backend_needs_no_key() -> None:
+    provider = make_browser_runtime_provider(
+        _args(
+            browser_runtime="webrouter",
+            browser_runtime_options='{"backend":"local"}',
+        ),
+        {"STEEL_API_KEY": "steel-key"},
+    )
+
+    assert isinstance(provider, WebRouterRuntimeProvider)
+    assert provider.api_key is None
+
+
+@pytest.mark.parametrize(
+    ("options", "message"),
+    [
+        ({"timeout": 30}, "unsupported field"),
+        ({"backend": "auto"}, "backend option"),
+        ({"stealth": True}, "stealth option"),
+        ({"solve_captchas": "yes"}, "solve_captchas option"),
+        ({"provider_options": []}, "provider_options option"),
+    ],
+)
+def test_webrouter_rejects_invalid_options(
+    options: dict[str, object], message: str
+) -> None:
+    with pytest.raises(BrowserRuntimeError, match=message):
+        WebRouterRuntimeProvider(options=options, api_key="key")
+
+
+def test_webrouter_session_and_cleanup(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = _install_fake_web_router(monkeypatch)
+    provider = WebRouterRuntimeProvider(
+        options={"backend": "steel", "proxy_country": "US"},
+        api_key="secret-steel-key",
+    )
+
+    session = provider.start({}, 600)
+
+    assert calls["init"] == {
+        "use_environment": False,
+        "provider_config": {"steel": {"api_key": "secret-steel-key"}},
+    }
+    assert calls["open"] == ("steel", {"proxy_country": "US", "timeout": 720.0})
+    assert session.provider == "webrouter"
+    assert session.mode == "remote"
+    assert session.session_id == "wr-session-1"
+    assert session.recording_mode == "disabled"
+    assert session.viewer_url == "https://live.example.test/wr-session-1"
+    assert session.metadata == {"backend": "steel", "expires_at": None}
+    assert "secret-steel-key" not in json.dumps(session.to_metadata())
+
+    provider.cleanup(session)
+    handle = calls["handle"]
+    assert isinstance(handle, _FakeWebRouterHandle)
+    assert handle.released == 1
+    assert calls["closed"] == 1
+    assert session.cleanup_status == "released"
+
+    provider.cleanup(session)
+    assert handle.released == 1
+    assert session.cleanup_status == "not_required"
+
+
+def test_webrouter_omits_timeout_when_backend_has_none(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls = _install_fake_web_router(monkeypatch, supported={"stealth"})
+    provider = WebRouterRuntimeProvider(
+        options={"backend": "kernel", "stealth": "high"},
+        api_key="kernel-key",
+    )
+
+    provider.start({}, 600)
+
+    assert calls["open"] == ("kernel", {"stealth": "high"})
+
+
+def test_webrouter_open_failure_closes_router_without_secret(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls = _install_fake_web_router(
+        monkeypatch,
+        open_error=RuntimeError("bad key secret-steel-key"),
+    )
+    provider = WebRouterRuntimeProvider(options={}, api_key="secret-steel-key")
+
+    with pytest.raises(BrowserRuntimeError) as excinfo:
+        provider.start({}, 60)
+
+    assert "secret-steel-key" not in str(excinfo.value)
+    assert calls["closed"] == 1
+
+
+def test_webrouter_invalid_cdp_url_releases_session(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls = _install_fake_web_router(monkeypatch, cdp_url="")
+    provider = WebRouterRuntimeProvider(options={}, api_key="key")
+
+    with pytest.raises(BrowserRuntimeError, match="CDP URL"):
+        provider.start({}, 60)
+
+    handle = calls["handle"]
+    assert isinstance(handle, _FakeWebRouterHandle)
+    assert handle.released == 1
+    assert calls["closed"] == 1
+
+
+def test_webrouter_missing_package_is_explained(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setitem(sys.modules, "web_router", None)
+    provider = WebRouterRuntimeProvider(options={}, api_key="key")
+
+    with pytest.raises(BrowserRuntimeError, match="requires the webrouter package"):
+        provider.start({}, 60)
