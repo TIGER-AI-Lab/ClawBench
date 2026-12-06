@@ -24,7 +24,7 @@
 
 ClawBench is an open-source benchmark, published in Findings of EMNLP 2026, that evaluates AI browser agents on everyday online tasks — booking travel, ordering food, applying for jobs, managing email — across live websites. It records five layers of evidence and supports request-based scoring and trajectory evaluation against human references. In the historical V1 paper evaluation, the strongest evaluated agent completed about 1 in 3 tasks.
 
-**V1:** 152 tasks · 143 live sites &nbsp;|&nbsp; **V2:** 129 tasks · 63 live sites &nbsp;|&nbsp; **281** tasks across **163** live websites · **15** life categories
+**V1:** 153 tasks · 144 live sites &nbsp;|&nbsp; **V2:** 129 tasks · 63 live sites &nbsp;|&nbsp; **282** tasks across **164** live websites · **15** life categories
 
 <sub>Built by NAIL Group · Sister project: [WebsiteBench](https://github.com/TIGER-AI-Lab/WebsiteBench) — Evaluation of agents' ability in reverse-engineering websites · Runs on any Chrome.</sub>
 
@@ -312,7 +312,7 @@ uv run clawbench-batch --models <model> --cases-suite v2 --all-cases       # a w
 Command overview and commonly used flags: **[CLI reference](docs/cli.md)**.
 Run any command with `--help` for its complete option list.
 
-V1 tasks are in [`test-cases/v1/`](test-cases/v1/) (152 tasks), V2 in `test-cases/v2/` (129), Lite in `test-cases/v1-lite/` (20), and converted Claw-Eval tasks in `test-cases/claw-eval/` (19). All suites use [`test-cases/task.schema.json`](test-cases/task.schema.json). For test case authoring, see [CONTRIBUTING.md](CONTRIBUTING.md); for output structure and evaluation guidance, see [`eval/README.md`](eval/README.md).
+V1 tasks are in [`test-cases/v1/`](test-cases/v1/) (153 tasks), V2 in `test-cases/v2/` (129), Lite in `test-cases/v1-lite/` (20), and converted Claw-Eval tasks in `test-cases/claw-eval/` (19). All suites use [`test-cases/task.schema.json`](test-cases/task.schema.json). For test case authoring, see [CONTRIBUTING.md](CONTRIBUTING.md); for output structure and evaluation guidance, see [`eval/README.md`](eval/README.md).
 
 <a id="how-clawbench-compares"></a>
 

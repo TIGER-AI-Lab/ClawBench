@@ -27,9 +27,10 @@ its DoorDash terms appeared after opening “Offer Details.” A separate local
 Chrome smoke test submitted a sample answer through the runtime's actual form
 and confirmed that the resulting request body was intercepted. A human-mode
 run also captured a researched answer, using a process-local dummy-mailbox
-workaround because the configured PurelyMail token was rejected. The elapsed
-run was approximately 14 minutes and included time spent troubleshooting
-clipboard use; it is not a controlled timing study. One GPT-6 Luna agent run
+workaround because the configured PurelyMail token was rejected. The human
+tester reported completing the task in under one minute; the approximately
+14-minute elapsed run included clipboard troubleshooting and is not a
+controlled timing study. One GPT-6 Luna agent run
 also submitted an answer, using process-local mailbox and API-preflight
 workarounds. Its original judge passed the answer, but manual review found
 that it attributed the DashPass activation deadline to the quarterly discount

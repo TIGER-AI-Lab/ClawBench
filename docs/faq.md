@@ -11,7 +11,7 @@ agent actually did. See [V1 vs. V2](v1-vs-v2.md) for how the task suites differ.
 
 ## Which suite should I use?
 
-V1 contains 152 tasks across 143 websites; V2 contains 129 tasks. The
+V1 contains 153 tasks across 144 websites; V2 contains 129 tasks. The
 [20-task Lite subset](../test-cases/v1-lite/) supports smaller V1 experiments.
 Select a suite based on the workflow and scoring method you want to evaluate;
 the [CLI reference](cli.md#task-suites) lists all available suites.
