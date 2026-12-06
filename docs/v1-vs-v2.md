@@ -8,7 +8,7 @@ The short version: **V2 is intercept-only, judge-LLM-only, and self-contained â€
 
 ## 1. Task corpus
 
-> **Note.** The counts in this document are as of the paper (V1 153 / V2 130, 144 / 64 sites). Two ASPCA-related tasks were removed afterwards, so the shipping corpus is **V1 152 / V2 129** (143 / 63 sites). Ratios below are unchanged from the original analysis.
+> **Note.** The counts in this document are as of the paper (V1 153 / V2 130, 144 / 64 sites). Two ASPCA-related tasks were removed afterwards, and a new V1 task was added later. The shipping corpus is **V1 153 / V2 129** (144 / 63 sites); the current V1 differs from the paper despite having the same count. Ratios below are unchanged from the original analysis.
 
 | Axis | V1 | V2 | Î” |
 |---|---:|---:|---|

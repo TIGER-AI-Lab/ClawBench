@@ -40,7 +40,7 @@
 
 ---
 
-**V1：152** 个日常任务 &middot; **143** 个真实站点 &nbsp;&nbsp;|&nbsp;&nbsp; **V2：129** 个任务 &middot; **63** 个真实站点 &nbsp;&nbsp;|&nbsp;&nbsp; 合计 **281** 个任务，覆盖 **163** 个真实网站 &middot; **15** 个生活类别
+**V1：153** 个日常任务 &middot; **144** 个真实站点 &nbsp;&nbsp;|&nbsp;&nbsp; **V2：129** 个任务 &middot; **63** 个真实站点 &nbsp;&nbsp;|&nbsp;&nbsp; 合计 **282** 个任务，覆盖 **164** 个真实网站 &middot; **15** 个生活类别
 
 <sub><i>由 NAIL Group 出品 &nbsp;·&nbsp; 姊妹项目：<a href="https://github.com/reacher-z/HarnessBench">HarnessBench</a> —— 固定模型、比较 harness &nbsp;·&nbsp; 任意 Chrome 上即可运行。</i></sub>
 
@@ -70,7 +70,7 @@
 </td>
 <td width="25%" align="center" valign="top">
 
-<img src="../assets/icons/globe.svg" width="16" height="16" alt=""> **浏览 281 个任务**<br/>
+<img src="../assets/icons/globe.svg" width="16" height="16" alt=""> **浏览任务**<br/>
 [任务浏览器](https://claw-bench.com/tasks)<br/>
 <sub>搜索 · 筛选 · 分类</sub>
 
@@ -472,7 +472,7 @@ V1 通过率来自论文原始 rubric（Claude Code agentic-eval 子代理按 `e
 </details>
 
 <details>
-<summary><b>任务类别</b> &nbsp;·&nbsp; V1：15 个类别，152 个任务</summary>
+<summary><b>任务类别</b> &nbsp;·&nbsp; V1：15 个类别，153 个任务</summary>
 
 | 类别 | 数量 | 示例平台 |
 |----------|:-----:|-------------------|
@@ -490,7 +490,7 @@ V1 通过率来自论文原始 rubric（Claude Code agentic-eval 子代理按 `e
 | 购物与电商 | 6 | Amazon, eBay, Etsy, Target |
 | 非营利与慈善 | 6 | GoFundMe, DonorsChoose |
 | 学术与研究 | 5 | Google Scholar, Semantic Scholar, OpenReview |
-| 金融与投资 | 4 | Robinhood, Fidelity, Coinbase |
+| 金融与投资 | 5 | Robinhood, Fidelity, Coinbase, Chase |
 | 其他 | 15 | 自动化、开发与技术、政府、家居服务、汽车 |
 
 </details>
@@ -616,7 +616,7 @@ uv run clawbench-batch --models <model> --cases-suite v2 --all-cases       # 整
 
 全部命令与参数见 **[`docs/cli.md`](cli.md)**。
 
-V1 任务在 [`test-cases/v1/`](../test-cases/v1/)（152 个），V2 在 `test-cases/v2/`（129 个），Lite 在 `test-cases/v1-lite/`（20 个），转换后的 Claw-Eval 在 `test-cases/claw-eval/`（19 个）。所有 suite 都遵循 [`test-cases/task.schema.json`](../test-cases/task.schema.json)。测试用例写法见 [CONTRIBUTING.md](../CONTRIBUTING.md)；输出结构和测评指引见 [`eval/README.md`](../eval/README.md)。
+V1 任务在 [`test-cases/v1/`](../test-cases/v1/)（153 个），V2 在 `test-cases/v2/`（129 个），Lite 在 `test-cases/v1-lite/`（20 个），转换后的 Claw-Eval 在 `test-cases/claw-eval/`（19 个）。所有 suite 都遵循 [`test-cases/task.schema.json`](../test-cases/task.schema.json)。测试用例写法见 [CONTRIBUTING.md](../CONTRIBUTING.md)；输出结构和测评指引见 [`eval/README.md`](../eval/README.md)。
 
 <a id="clawbench-与相关工作对比"></a>
 
@@ -629,9 +629,9 @@ V1 任务在 [`test-cases/v1/`](../test-cases/v1/)（152 个），V2 在 `test-c
 | [SWE-bench](https://www.swebench.com) | 软件工程 | GitHub 仓库 | 2,294 | 非代码；日常消费者工作流 |
 | [BrowserGym](https://github.com/ServiceNow/BrowserGym) | Web 智能体 | 无头沙箱 | — | 云端对齐；记录真实用户旅程 |
 | [Mind2Web](https://github.com/OSU-NLP-Group/Mind2Web) | Web 导航 | 静态轨迹 | 2,350 | 动态真实网站，而非回放轨迹 |
-| [Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web) | 真实 web 导航 | 真实网站 | 300 | 规模相当（V1+V2：281 vs 300），但每次运行都有完整五层录制 |
+| [Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web) | 真实 web 导航 | 真实网站 | 300 | 规模相当（V1+V2：282 vs 300），但每次运行都有完整五层录制 |
 | [VisualWebArena](https://jykoh.com/vwa) | 视觉 web 任务 | 自建（3 个站点） | 910 | 真实网站 + 完整视觉层（对比 3 个托管应用） |
-| [WebVoyager](https://github.com/MinorJerry/WebVoyager) | 真实网站导航 | 真实网站（15 个） | 643 | 拦截判定 vs 仅 LLM judge，覆盖 143 个站点 |
+| [WebVoyager](https://github.com/MinorJerry/WebVoyager) | 真实网站导航 | 真实网站（15 个） | 643 | 拦截判定 vs 仅 LLM judge，V1 覆盖 144 个站点 |
 | [TheAgentCompany](https://the-agent-company.com) | 办公工作流 | 自建（6 个平台） | 175 | 消费者日常任务，而非企业沙箱 |
 
 ClawBench 的定位：**真实消费级网站、日常任务、端到端录制**。如果你需要受控沙箱或回放轨迹，上面这些项目都很优秀；如果你想知道你的智能体*今天*能不能真的点一份外卖、订一张机票，那就用这个。
@@ -648,7 +648,7 @@ ClawBench 的定位：**真实消费级网站、日常任务、端到端录制**
 <details>
 <summary><b>ClawBench 是什么？</b></summary>
 
-一个开源的 AI browser agent 基准 —— 即那些驱动真实浏览器去完成用户任务的系统（基于 GPT、Claude 或开源模型）。V1 衡量 agent 是否真的完成了 152 项日常在线任务、覆盖 143 个真实网站；V2 在 `test-cases/v2/` 中新增 129 项任务。它衡量的是端到端完成情况，而不是 agent 产生的文本看起来是否对。
+一个开源的 AI browser agent 基准 —— 即那些驱动真实浏览器去完成用户任务的系统（基于 GPT、Claude 或开源模型）。V1 衡量 agent 是否真的完成了 153 项日常在线任务、覆盖 144 个真实网站；V2 在 `test-cases/v2/` 中新增 129 项任务。它衡量的是端到端完成情况，而不是 agent 产生的文本看起来是否对。
 
 </details>
 
@@ -662,7 +662,7 @@ ClawBench 的定位：**真实消费级网站、日常任务、端到端录制**
 <details>
 <summary><b>约 150 个任务够评测吗？</b></summary>
 
-够作为 V1 的 benchmark 信号：这些任务覆盖 143 个真实网站和 15 个生活类别，而且完整跑一遍成本很高 —— 每次运行都要启动隔离容器、访问真实网站、记录五层数据，并在运行后对照人工参考轨迹评判。V2 又补充了 129 项任务。想低成本试跑，可以先用 20 题精选子集 [`test-cases/v1-lite/`](../test-cases/v1-lite/)。
+够作为 V1 的 benchmark 信号：这些任务覆盖 144 个真实网站和 15 个生活类别，而且完整跑一遍成本很高 —— 每次运行都要启动隔离容器、访问真实网站、记录五层数据，并在运行后对照人工参考轨迹评判。V2 又补充了 129 项任务。想低成本试跑，可以先用 20 题精选子集 [`test-cases/v1-lite/`](../test-cases/v1-lite/)。
 
 </details>
 

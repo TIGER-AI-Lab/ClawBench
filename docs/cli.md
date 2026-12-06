@@ -22,7 +22,7 @@ Command overview and commonly used options. From a PyPI install run commands dir
 
 | Suite | Path | Tasks | Selector |
 | --- | --- | ---: | --- |
-| V1 | [`test-cases/v1/`](../test-cases/v1/) | 152 | `--cases-suite v1` |
+| V1 | [`test-cases/v1/`](../test-cases/v1/) | 153 | `--cases-suite v1` |
 | V2 | [`test-cases/v2/`](../test-cases/v2/) | 129 | `--cases-suite v2` *(default)* |
 | Lite | [`test-cases/v1-lite/`](../test-cases/v1-lite/) | 20 | `--cases-suite v1-lite` |
 | Claw-Eval | [`test-cases/claw-eval/`](../test-cases/claw-eval/) | 19 | `--cases-suite claw-eval` |

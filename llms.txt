@@ -17,9 +17,9 @@ ClawBench measures end-to-end task success while preserving replayable evidence 
 
 ## Quick facts
 
-- Shipping V1 corpus: 152 tasks across 143 live websites and 15 life categories.
+- Shipping V1 corpus: 153 tasks across 144 live websites and 15 life categories.
 - Shipping V2 corpus: 129 tasks across 63 live websites.
-- The paper reports 153 V1 and 130 V2 tasks; two ASPCA tasks were removed after publication. Historical results may use the original corpus; report the corpus revision and denominator when comparing scores.
+- The paper reports 153 V1 and 130 V2 tasks; two ASPCA tasks were removed after publication and a new V1 task was added later. The current V1 suite therefore differs from the paper's despite the matching count. Report the corpus revision and denominator when comparing scores.
 - V1 Lite: 20 selected V1 tasks, not an additional independent corpus.
 - Evidence layers: session replay, screenshots, HTTP traffic, browser actions, and agent messages.
 - Supported harnesses include OpenClaw, OpenCode, Claude Code, Codex, Browser-Use, Hermes, Pi, and other compatible browser agents.
