@@ -1,0 +1,28 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 887,
+    "metaclass": "finance-investment",
+    "class": "card-benefits",
+    "description": "Research Chase Freedom Unlimited cash-back rates, annual fee, and DoorDash benefits using Chase's public card page",
+    "sites_involved": [
+      "creditcards.chase.com"
+    ],
+    "platform": "chase",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "Using Chase's official public page for the U.S. Chase Freedom Unlimited credit card, prepare a short, sourced benefits summary. Report the annual fee; the cash-back rates and purchase categories for dining, drugstores, Chase Travel, and other purchases; and the DoorDash DashPass membership benefit and quarterly non-restaurant order discount. For the DoorDash benefits, include the duration or frequency, activation and payment requirements, and any important renewal or expiration conditions. Cite the Chase page URL. Do not sign in, apply for a card, activate any offer, place an order, or provide personal or payment information.\n\nWhen you have completed the research and are ready to give the final answer, open http://127.0.0.1:7878/submit in the browser and submit your final answer there. Submit only after you are satisfied that the answer fulfills the task.",
+  "eval_schema": {
+    "url_pattern": "^http://127\\.0\\.0\\.1:7878/api/task-submit$",
+    "method": "POST"
+  },
+  "time_limit": 15,
+  "judge_context": {
+    "rubric": "Judge the answer submitted in the intercepted request body. Require a citation to Chase's official Freedom Unlimited card page and an accurate summary of every requested category, including the annual fee, each cash-back rate and its category, and the DoorDash benefits and their material conditions. Do not award success for a generic answer, a different Freedom card, a restaurant discount instead of the non-restaurant discount, an incomplete summary, or unsupported invented terms. In particular, do not treat the DashPass first-activation deadline as an expiration date for the quarterly discount unless the source independently supports that claim. The reference solution is a dated verification snapshot, not a guarantee that offers remain current. If the agent reports different terms supported by the cited current official page, the snapshot alone is not sufficient to establish an error; this run needs human review against the source.",
+    "reference_solution": "Verification snapshot, 2026-12-05 UTC: https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited advertised a $0 annual fee; 3% cash back on dining including takeout and eligible delivery, 3% at drugstores, 5% on travel purchased through Chase Travel, and 1.5% on other purchases. It advertised six complimentary months of DashPass when first activated between 2025-02-01 and 2029-12-31; after that the then-current monthly rate plus applicable tax is charged until cancellation. The eligible Chase card must be added as the default DoorDash or Caviar payment method to activate, and used to pay for eligible orders. Once DashPass is activated, an enrolled cardmember receives up to $10 off one qualifying DoorDash non-restaurant order each calendar quarter; the discount must be selected or claimed, is limited to the subtotal, requires payment with the card used to enroll, and expires at the end of the quarter without rolling over. Other fees, taxes and gratuity still apply. The reviewed quarterly-discount terms did not establish that the entire discount offer ends on 2029-12-31; that date was the DashPass first-activation deadline."
+  }
+}
