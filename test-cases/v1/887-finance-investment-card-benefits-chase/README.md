@@ -28,8 +28,7 @@ Chrome smoke test submitted a sample answer through the runtime's actual form
 and confirmed that the resulting request body was intercepted. A human-mode
 run also captured a researched answer, using a process-local dummy-mailbox
 workaround because the configured PurelyMail token was rejected. The human
-tester reported completing the task in under one minute; the approximately
-14-minute elapsed run included clipboard troubleshooting and is not a
+tester reported completing the task in under one minute; this was not a
 controlled timing study. One GPT-6 Luna agent run
 also submitted an answer, using process-local mailbox and API-preflight
 workarounds. Its original judge passed the answer, but manual review found
