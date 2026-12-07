@@ -33,38 +33,52 @@ authors:
     given-names: Junwen
   - family-names: Lu
     given-names: Xuan
-  - family-names: Xu
-    given-names: Wendong
-  - family-names: Hao
-    given-names: Yunzhuo
-  - family-names: Cai
-    given-names: Songcheng
-  - family-names: Wang
-    given-names: Xiaochen
-  - family-names: Zhang
-    given-names: Huaisong
+  - family-names: Li
+    given-names: Zhuofeng
+  - family-names: Qu
+    given-names: Xingwei
+  - family-names: Guo
+    given-names: Zhengkang
+  - family-names: Shen
+    given-names: Yuanzhe
+  - family-names: Song
+    given-names: Dingjie
+  - family-names: Zhou
+    given-names: Han
+  - family-names: Zheng
+    given-names: Tuney
   - family-names: Wu
     given-names: Xian
+  - family-names: Yu
+    given-names: Hao
+  - family-names: Cai
+    given-names: Songcheng
   - family-names: Lu
     given-names: Yi
+  - family-names: Hao
+    given-names: Yunzhuo
   - family-names: Lei
     given-names: Minyi
+  - family-names: Chen
+    given-names: Liang
   - family-names: Zou
     given-names: Kai
   - family-names: Yin
     given-names: Huifeng
-  - family-names: Nie
-    given-names: Ping
-  - family-names: Chen
-    given-names: Liang
+  - family-names: Xu
+    given-names: Wendong
   - family-names: Jiang
     given-names: Dongfu
+  - family-names: Nie
+    given-names: Ping
+  - family-names: Liu
+    given-names: Jiaheng
   - family-names: Chen
     given-names: Wenhu
   - family-names: Allen
     given-names: Kelsey R.
 preferred-citation:
-  type: article
+  type: conference-paper
   title: "ClawBench: Can AI Agents Complete Everyday Online Tasks?"
   authors:
     - family-names: Zhang
@@ -79,37 +93,55 @@ preferred-citation:
       given-names: Junwen
     - family-names: Lu
       given-names: Xuan
-    - family-names: Xu
-      given-names: Wendong
-    - family-names: Hao
-      given-names: Yunzhuo
-    - family-names: Cai
-      given-names: Songcheng
-    - family-names: Wang
-      given-names: Xiaochen
-    - family-names: Zhang
-      given-names: Huaisong
+    - family-names: Li
+      given-names: Zhuofeng
+    - family-names: Qu
+      given-names: Xingwei
+    - family-names: Guo
+      given-names: Zhengkang
+    - family-names: Shen
+      given-names: Yuanzhe
+    - family-names: Song
+      given-names: Dingjie
+    - family-names: Zhou
+      given-names: Han
+    - family-names: Zheng
+      given-names: Tuney
     - family-names: Wu
       given-names: Xian
+    - family-names: Yu
+      given-names: Hao
+    - family-names: Cai
+      given-names: Songcheng
     - family-names: Lu
       given-names: Yi
+    - family-names: Hao
+      given-names: Yunzhuo
     - family-names: Lei
       given-names: Minyi
+    - family-names: Chen
+      given-names: Liang
     - family-names: Zou
       given-names: Kai
     - family-names: Yin
       given-names: Huifeng
-    - family-names: Nie
-      given-names: Ping
-    - family-names: Chen
-      given-names: Liang
+    - family-names: Xu
+      given-names: Wendong
     - family-names: Jiang
       given-names: Dongfu
+    - family-names: Nie
+      given-names: Ping
+    - family-names: Liu
+      given-names: Jiaheng
     - family-names: Chen
       given-names: Wenhu
     - family-names: Allen
       given-names: Kelsey R.
-  journal: "arXiv preprint arXiv:2604.08523"
+  collection-title: "Findings of the Association for Computational Linguistics: EMNLP 2026"
+  conference:
+    name: "EMNLP 2026"
+  start: 9386
+  end: 9408
   year: 2026
   url: "https://arxiv.org/abs/2604.08523"
   identifiers:
