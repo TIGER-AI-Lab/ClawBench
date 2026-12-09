@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e
+source /agent-status.sh
 
 # Run-time harness script for the opencode agent.
 /setup-opencode.sh
@@ -108,6 +109,7 @@ if [ -z "$STOP_REASON" ]; then
   fi
 fi
 
+record_agent_status "$AGENT_PID"
 echo "$STOP_REASON" > /data/.stop-reason
 
 # Kill opencode and any MCP child processes

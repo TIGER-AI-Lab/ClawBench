@@ -8,5 +8,12 @@ set -e
 /setup-random-click.sh
 mkdir -p /data
 : > /data/agent-messages.jsonl
-python3 /random_clicker.py || true
+AGENT_STATUS=0
+python3 /random_clicker.py || AGENT_STATUS=$?
+printf '%s\n' "$AGENT_STATUS" > /data/agent-exit-code.json
+if [ "$AGENT_STATUS" -ne 0 ]; then
+  echo "agent_failed" > /data/.stop-reason
+else
+  echo "agent_exited" > /data/.stop-reason
+fi
 exit 0

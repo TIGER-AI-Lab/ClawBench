@@ -194,12 +194,13 @@ def test_run_metadata_redacts_model_and_judge_secrets(
         "adjusted_eligible": True,
         "infra_flags": [],
         "metrics": {
+            "agent_exit_code": 0,
             "usage": {
                 "status": "estimated",
                 "total_tokens": 123,
                 "estimated_cost_usd": 0.0042,
                 "matched_openrouter_model_id": "provider/model",
-            }
+            },
         },
     }
     model_cfg = {
@@ -258,6 +259,7 @@ def test_run_metadata_redacts_model_and_judge_secrets(
     assert meta["browser_runtime"]["cleanup_status"] == "released"
     assert meta["usage"]["estimated_cost_usd"] == 0.0042
     assert meta["run_metrics"]["usage"]["total_tokens"] == 123
+    assert meta["agent_exit_code"] == 0
 
     provenance = meta["provenance"]
     assert provenance["harness"]["name"] == "openclaw"

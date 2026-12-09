@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e
+source /agent-status.sh
 
 # Runtime harness for Claude Code CLI + Claude in Chrome extension.
 #
@@ -484,6 +485,7 @@ if [ -z "$STOP_REASON" ]; then
   fi
 fi
 
+record_agent_status "$AGENT_PID"
 echo "$STOP_REASON" > /data/.stop-reason
 
 # --- Cleanup ----------------------------------------------------------------
