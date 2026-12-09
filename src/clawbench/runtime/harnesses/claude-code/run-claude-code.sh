@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e
+source /agent-status.sh
 
 # Run-time harness script for the Claude Code agent.
 /setup-claude-code.sh
@@ -133,6 +134,7 @@ if [ -z "$STOP_REASON" ]; then
   fi
 fi
 
+record_agent_status "$AGENT_PID"
 echo "$STOP_REASON" > /data/.stop-reason
 
 # Kill Claude Code, MCP, and proxy processes

@@ -247,6 +247,7 @@ def make_run_meta(
         "time_limit_minutes": task.get("time_limit"),
         "duration_seconds": round(duration),
         "intercepted": intercepted,
+        "agent_exit_code": classification["metrics"].get("agent_exit_code"),
         "result_category": classification["result_category"],
         "failure_category": classification["failure_category"],
         "infra_failure": classification["infra_failure"],

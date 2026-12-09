@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e
+source /agent-status.sh
 
 /setup-webbrain.sh
 mkdir -p /data
@@ -59,21 +60,16 @@ while kill -0 "$AGENT_PID" 2>/dev/null && [ "$ELAPSED" -lt "$MAX_WAIT" ]; do
   LAST_SIZE=$CURRENT_SIZE
 done
 
-AGENT_STATUS=0
 if [ -z "$STOP_REASON" ]; then
   if kill -0 "$AGENT_PID" 2>/dev/null; then
     echo "Time limit (${MAX_WAIT}s) exceeded, stopping WebBrain."
     STOP_REASON="time_limit_exceeded"
   else
-    wait "$AGENT_PID" || AGENT_STATUS=$?
-    if [ "$AGENT_STATUS" -eq 0 ]; then
-      STOP_REASON="agent_exited"
-    else
-      STOP_REASON="webbrain_failed"
-      echo "WebBrain driver exited with status ${AGENT_STATUS}; see captured agent messages."
-    fi
+    STOP_REASON="agent_exited"
   fi
 fi
+
+record_agent_status "$AGENT_PID" "webbrain_failed"
 
 CAPTURE_INTERRUPTED=0
 if kill -0 "$AGENT_PID" 2>/dev/null; then

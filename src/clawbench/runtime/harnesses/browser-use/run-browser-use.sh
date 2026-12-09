@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e
+source /agent-status.sh
 
 # Run-time harness script for the browser-use Python framework.
 /setup-browser-use.sh
@@ -115,6 +116,7 @@ if [ -z "$STOP_REASON" ]; then
   fi
 fi
 
+record_agent_status "$AGENT_PID"
 echo "$STOP_REASON" > /data/.stop-reason
 
 # Kill browser-use agent, LiteLLM proxy, and any Playwright stragglers

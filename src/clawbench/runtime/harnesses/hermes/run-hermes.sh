@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e
+source /agent-status.sh
 
 # Run-time harness script for Hermes Agent.
 /setup-hermes.sh
@@ -264,11 +265,6 @@ python3 /usage-emitter.py --harness hermes --input /tmp/hermes-live-agent-messag
 USAGE_PID=$!
 sleep 3
 
-if ! kill -0 $AGENT_PID 2>/dev/null; then
-  echo "Hermes process died on startup."
-  echo "hermes_failed" > /data/.stop-reason
-fi
-
 # Watchdog: detect agent no action for 300s.
 IDLE_THRESHOLD=300
 MAX_WAIT=${TIME_LIMIT_S:-1800}
@@ -321,6 +317,7 @@ if [ -z "$STOP_REASON" ]; then
   fi
 fi
 
+record_agent_status "$AGENT_PID" "hermes_failed"
 echo "$STOP_REASON" > /data/.stop-reason
 
 # Terminate Hermes first so it can flush its session, then clean up the native

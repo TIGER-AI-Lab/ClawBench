@@ -10,6 +10,7 @@ from clawbench.runner.run_support.usage import (
 )
 
 INFRA_STOP_REASONS = {
+    "agent_failed",
     "chrome_cdp_timeout",
     "gateway_failed",
     "opencode_failed",
@@ -113,6 +114,7 @@ def collect_run_metrics(
         ),
         "api_calls": 0,
         "stop_reason": None,
+        "agent_exit_code": None,
         "missing_files": [],
         "api_or_credit_evidence": None,
     }
@@ -133,6 +135,10 @@ def collect_run_metrics(
     interception = _read_json(interception_file)
     if isinstance(interception, dict):
         metrics["stop_reason"] = interception.get("stop_reason")
+
+    exit_code = _read_json(data_dir / "agent-exit-code.json")
+    if type(exit_code) is int and 0 <= exit_code <= 255:
+        metrics["agent_exit_code"] = exit_code
 
     explicit_api_calls: int | None = None
     derived_api_call_keys: set[str] = set()
@@ -268,7 +274,10 @@ def classify_run(
     elif metrics["api_or_credit_evidence"]:
         category = "api_or_credit"
         result_category = category
-    elif metrics["stop_reason"] in INFRA_STOP_REASONS:
+    elif (
+        metrics["agent_exit_code"] not in (None, 0)
+        or metrics["stop_reason"] in INFRA_STOP_REASONS
+    ):
         category = "infra_failure"
         result_category = category
     elif (
@@ -310,6 +319,7 @@ def ensure_interception(output_dir: Path):
         "time_limit_exceeded": "Session stopped: time limit exceeded before the interceptor was triggered.",
         "agent_idle": "Session stopped: agent went idle (300s no actions) before triggering the interceptor.",
         "agent_exited": "Session stopped: agent process exited before triggering the interceptor.",
+        "agent_failed": "Session stopped: agent process exited with an error before triggering the interceptor.",
         "vnc_disconnected": "Session stopped: human disconnected from VNC without triggering the interceptor.",
         "chrome_cdp_timeout": "Session stopped: Chrome CDP was not ready after 30s (browser failed to start).",
         "gateway_failed": "Session stopped: OpenClaw gateway died on startup.",

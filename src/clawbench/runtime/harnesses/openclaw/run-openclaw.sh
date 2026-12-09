@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e
+source /agent-status.sh
 
 # Run-time harness script for the openclaw agent.
 # Invoked by /entrypoint.sh (base image) after the shared infra (Xvfb,
@@ -117,6 +118,7 @@ if [ -z "$STOP_REASON" ]; then
   fi
 fi
 
+record_agent_status "$AGENT_PID"
 echo "$STOP_REASON" > /data/.stop-reason
 
 # Kill all openclaw processes

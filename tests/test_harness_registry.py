@@ -122,6 +122,7 @@ def test_harness_registry_matches_current_harness_contract() -> None:
 
     assert HARNESS_REGISTRY.base_dockerfile.is_file()
     assert HARNESS_REGISTRY.base_entrypoint_script.is_file()
+    assert all(path.is_file() for path in HARNESS_REGISTRY.base_extra_files)
     for harness in EXPECTED_HARNESSES:
         assert HARNESS_REGISTRY.harness_images[harness] == f"clawbench-{harness}"
         assert HARNESS_REGISTRY.harness_dockerfiles[harness].is_file()
@@ -178,6 +179,7 @@ def test_harness_registry_tracks_all_dockerfile_harness_copies() -> None:
     copied_sources = {
         HARNESS_REGISTRY.base_dockerfile: {
             HARNESS_REGISTRY.base_entrypoint_script,
+            *HARNESS_REGISTRY.base_extra_files,
         }
     }
     for harness in EXPECTED_HARNESSES:
@@ -281,7 +283,10 @@ harnesses:
         load_harness_registry(registry_path)
 
 
-def test_load_harness_registry_validates_extra_files_exist(tmp_path: Path) -> None:
+@pytest.mark.parametrize("section", ["base", "harness"])
+def test_load_harness_registry_validates_extra_files_exist(
+    tmp_path: Path, section: str
+) -> None:
     registry_path = _write_registry_fixture(
         tmp_path,
         """
@@ -301,6 +306,11 @@ harnesses:
       - alpha/missing-helper.py
 """,
     )
+
+    if section == "base":
+        registry = yaml.safe_load(registry_path.read_text())
+        registry["base"]["extra_files"] = registry["harnesses"][0].pop("extra_files")
+        registry_path.write_text(yaml.safe_dump(registry))
 
     with pytest.raises(ValueError, match="extra_files does not exist"):
         load_harness_registry(registry_path)
