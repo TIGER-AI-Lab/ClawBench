@@ -7,6 +7,31 @@ name = "clawbench-eval"
 version = "0.11.0"
 description = "Benchmarking framework for evaluating AI web agents on real-world online tasks"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    { name = "ClawBench Authors (TIGER-AI-Lab & NAIL Group)" },
+]
+keywords = [
+    "ai-agents",
+    "browser-agents",
+    "computer-use",
+    "web-automation",
+    "benchmark",
+    "evaluation",
+    "llm-evaluation",
+    "emnlp-2026",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 requires-python = ">=3.11"
 dependencies = [
     "fpdf2>=2.8",
@@ -19,8 +44,13 @@ dependencies = [
 [project.urls]
 Homepage = "https://claw-bench.com"
 Repository = "https://github.com/TIGER-AI-Lab/ClawBench"
+Documentation = "https://github.com/TIGER-AI-Lab/ClawBench/tree/main/docs"
+Changelog = "https://github.com/TIGER-AI-Lab/ClawBench/blob/main/CHANGELOG.md"
 Issues = "https://github.com/TIGER-AI-Lab/ClawBench/issues"
 Paper = "https://arxiv.org/abs/2604.08523"
+Proceedings = "https://aclanthology.org/2026.findings-emnlp.447/"
+Dataset = "https://huggingface.co/datasets/NAIL-Group/ClawBench"
+Leaderboard = "https://huggingface.co/spaces/TIGER-Lab/ClawBench"
 
 [project.scripts]
 clawbench = "clawbench.tui:main"
