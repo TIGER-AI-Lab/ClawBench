@@ -143,7 +143,8 @@ preferred-citation:
   start: 9386
   end: 9408
   year: 2026
-  url: "https://arxiv.org/abs/2604.08523"
+  doi: "10.18653/2026.findings-emnlp.447"
+  url: "https://aclanthology.org/2026.findings-emnlp.447/"
   identifiers:
     - type: other
       value: "arXiv:2604.08523"
