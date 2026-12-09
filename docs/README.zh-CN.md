@@ -907,11 +907,13 @@ Pi 的 `agent.log`、`proxy.log` 等 harness 诊断日志不会复制到最终�
 
 ```bibtex
 @inproceedings{zhang2026clawbench,
-  title={Clawbench: Can ai agents complete everyday online tasks?},
-  author={Zhang, Yuxuan and Wang, Yubo and Zhu, Yipeng and Du, Penghui and Miao, Junwen and Lu, Xuan and Li, Zhuofeng and Qu, Xingwei and Guo, Zhengkang and Shen, Yuanzhe and others},
+  title={ClawBench: Can AI Agents Complete Everyday Online Tasks?},
+  author={Zhang, Yuxuan and Wang, Yubo and Zhu, Yipeng and Du, Penghui and Miao, Junwen and Lu, Xuan and Li, Zhuofeng and Qu, Xingwei and Guo, Zhengkang and Shen, Yuanzhe and Song, Dingjie and Zhou, Han and Zheng, Tuney and Wu, Xian and Yu, Hao and Cai, Songcheng and Lu, Yi and Hao, Yunzhuo and Lei, Minyi and Chen, Liang and Zou, Kai and Yin, Huifeng and Xu, Wendong and Jiang, Dongfu and Nie, Ping and Liu, Jiaheng and Chen, Wenhu and Allen, Kelsey R.},
   booktitle={Findings of the Association for Computational Linguistics: EMNLP 2026},
   pages={9386--9408},
-  year={2026}
+  year={2026},
+  doi={10.18653/2026.findings-emnlp.447},
+  url={https://aclanthology.org/2026.findings-emnlp.447/}
 }
 ```
 
