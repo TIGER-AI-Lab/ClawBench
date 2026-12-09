@@ -722,17 +722,6 @@ async def async_main(args: argparse.Namespace) -> int:
     if args.dry_run:
         return 0
 
-    # Build image once — reuse run.py's spinner/progress helper so first-time
-    # builds show a clear banner and live step counter instead of a wall of
-    # apt/npm output.
-    resolved_engine = detect_engine()
-    # Ensure child run.py processes (and the imported helper below) use the
-    # same engine as we just detected.
-    os.environ["CONTAINER_ENGINE"] = resolved_engine
-    from clawbench.runner import run as _run_mod
-
-    _run_mod.docker_build(args.harness)
-
     if args.resume:
         base_output = Path(args.resume).resolve()
         if not base_output.exists():
@@ -755,6 +744,18 @@ async def async_main(args: argparse.Namespace) -> int:
         batch_ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
         base_output = Path(args.output_dir).resolve() / f"batch-{batch_ts}"
         log_dir = base_output / "batch-logs"
+
+    # Build image once — reuse run.py's spinner/progress helper so first-time
+    # builds show a clear banner and live step counter instead of a wall of
+    # apt/npm output.
+    resolved_engine = detect_engine()
+    # Ensure child run.py processes (and the imported helper below) use the
+    # same engine as we just detected.
+    os.environ["CONTAINER_ENGINE"] = resolved_engine
+    from clawbench.runner import run as _run_mod
+
+    _run_mod.docker_build(args.harness)
+
     log_dir.mkdir(parents=True, exist_ok=True)
 
     sem = asyncio.Semaphore(args.max_concurrent)

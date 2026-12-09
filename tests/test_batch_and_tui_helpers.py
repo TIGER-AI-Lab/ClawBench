@@ -195,3 +195,50 @@ def test_tui_lists_kernel_for_remote_capable_harness(
 
     assert selected == "kernel"
     assert captured_values == ["local", "kernel", "browserbase"]
+
+
+def test_resume_of_finished_batch_skips_container_runtime(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    monkeypatch.setattr(
+        batch,
+        "load_models_yaml",
+        lambda: {
+            "model-a": {
+                "base_url": "https://api.example.test",
+                "api_type": "openai-completions",
+                "api_key": "secret",
+            }
+        },
+    )
+
+    def fail(*_args: Any) -> None:
+        raise AssertionError("finished resume must not touch the container engine")
+
+    monkeypatch.setattr(batch, "detect_engine", fail)
+    case = "001-daily-life-food-uber-eats"
+    log_dir = tmp_path / "batch-logs"
+    log_dir.mkdir()
+    (log_dir / f"{case}-model-a.log").write_text("done\n")
+    args = argparse.Namespace(
+        models=["model-a"],
+        all_models=False,
+        cases=[f"test-cases/v1/{case}"],
+        all_cases=False,
+        case_range=None,
+        cases_dir=batch.CASE_SUITES["v1"],
+        dry_run=False,
+        output_dir=str(tmp_path),
+        max_concurrent=2,
+        stagger_delay=0,
+        resume=str(tmp_path),
+        no_upload=True,
+        harness="openclaw",
+        judge="judge-model",
+        no_judge=True,
+    )
+
+    rc = asyncio.run(batch.async_main(args))
+
+    assert rc == 0, "a fully completed resume should exit cleanly"
