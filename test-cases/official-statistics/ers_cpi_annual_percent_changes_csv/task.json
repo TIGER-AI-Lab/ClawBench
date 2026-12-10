@@ -1,0 +1,8 @@
+{
+  "instruction": "On the USDA Economic Research Service Food Price Outlook page, download the CSV of annual percent changes in selected Consumer Price Indexes, 1974 through 2025. The XLSX version, the producer price index tables, the 2024-through-2027 forecast tables, and the historical forecast series do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ers\\.usda\\.gov/media/\\d+/annual-percent-changes-in-selected-consumer-price-indexes-1974-through-2025\\.csv(?:\\?.*)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

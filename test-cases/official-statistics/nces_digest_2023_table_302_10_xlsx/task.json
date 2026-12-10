@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NCES Digest of Education Statistics, open the 2023 edition of Table 302.10 (number of recent high school completers and percent enrolled in college, by sex and level of institution) and download its Excel file. The same table number from other Digest editions (for example the 2022 edition), neighboring tables such as 302.20, and the HTML table page do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://nces\\.ed\\.gov/programs/digest/d23/tables/xls/tabn302\\.10\\.xlsx$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

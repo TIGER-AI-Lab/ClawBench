@@ -1,0 +1,86 @@
+{
+  "acs_pums_2023_1yr_ma_person_csv": {
+    "method": "GET",
+    "run_started_local": "20261210T181737",
+    "runs_verified": 2,
+    "task_json_sha256": "65235652fae3cfd65ca25eec9eeac5b0011e0e79a86a147cc351d04d0e4bec75",
+    "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2023/1-Year/csv_pma.zip"
+  },
+  "census_popest_state_alldata_csv": {
+    "method": "GET",
+    "run_started_local": "20261210T181540",
+    "runs_verified": 2,
+    "task_json_sha256": "c3c2b8bda02cad0e9e83cb56bd4c6a89f02acc6e026d30441584f5059e46f05a",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv"
+  },
+  "eia_weekly_regular_gasoline_xls": {
+    "method": "GET",
+    "run_started_local": "20261210T181439",
+    "runs_verified": 2,
+    "task_json_sha256": "3ceb7940a2371bff5d233cb80b992ab5cdcf0cf8e1871901f75f3dc5f7acdb1d",
+    "url": "https://www.eia.gov/dnav/pet/hist_xls/EMM_EPMR_PTE_NUS_DPGw.xls"
+  },
+  "ers_cpi_annual_percent_changes_csv": {
+    "method": "GET",
+    "run_started_local": "20261210T182238",
+    "runs_verified": 2,
+    "task_json_sha256": "ee48a0feb684f1f60701b8e77ac8121e38d812563b27248fa64b5183135fbf6c",
+    "url": "https://www.ers.usda.gov/media/6462/annual-percent-changes-in-selected-consumer-price-indexes-1974-through-2025.csv?v=98030"
+  },
+  "fred_cpi_yoy_annual_csv": {
+    "method": "GET",
+    "run_started_local": "20261210T180850",
+    "runs_verified": 2,
+    "task_json_sha256": "533b9e846608f1b6bd8f777c3b785235cd61f71581857bafe7e040618c540b60",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?bgcolor=%23ebf3fb&chart_type=line&drp=0&fo=open%20sans&graph_bgcolor=%23ffffff&height=450&mode=fred&recession_bars=on&txtcolor=%23444444&ts=12&tts=12&width=792&nt=0&thu=0&trc=0&show_legend=yes&show_axis_titles=yes&show_tooltip=yes&id=CPIAUCSL&scale=left&cosd=1947-01-01&coed=2026-11-01&line_color=%230073e6&link_values=false&line_style=solid&mark_type=none&mw=3&lw=3&ost=-99999&oet=99999&mma=0&fml=a&fq=Annual&fam=avg&fgst=lin&fgsnd=2020-02-01&line_index=1&transformation=pc1&vintage_date=2026-12-10&revision_date=2026-12-10&nd=1947-01-01"
+  },
+  "imf_weo_oct2026_entire_dataset_xlsx": {
+    "method": "GET",
+    "run_started_local": "20261210T181942",
+    "runs_verified": 2,
+    "task_json_sha256": "8f7929aa5d0aa18a476cf6f585177ae7d8768a13739c0c1bffd119f929669a7a",
+    "url": "https://data.imf.org/-/media/iData/External-Storage/Documents/0FA3DC49A04D446E9D69DBEB29979E1C/en/WEOOct2026all.xlsx"
+  },
+  "nces_digest_2023_table_302_10_xlsx": {
+    "method": "GET",
+    "run_started_local": "20261210T181134",
+    "runs_verified": 2,
+    "task_json_sha256": "28f6bb426fbc7aad4d0b002f640906446188c04713fa7c918177f9946086f08b",
+    "url": "https://nces.ed.gov/programs/digest/d23/tables/xls/tabn302.10.xlsx"
+  },
+  "nchs_natality_2024_us_data_zip": {
+    "method": "GET",
+    "run_started_local": "20261210T182337",
+    "runs_verified": 2,
+    "task_json_sha256": "e8db3c16db792c3b732c2c172cb58963bbdac98395be3e2f94599d1a432019d8",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/DVS/natality/Nat2024us.zip"
+  },
+  "nhanes_2017_2018_demographics_xpt": {
+    "method": "GET",
+    "run_started_local": "20261210T181231",
+    "runs_verified": 2,
+    "task_json_sha256": "38832b4cb508ec3cc0b644a7c998075a4dfa706f9b712d806fa02ab0265d720e",
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.xpt"
+  },
+  "nsf_sed_2023_tables_excel_zip": {
+    "method": "GET",
+    "run_started_local": "20261210T181831",
+    "runs_verified": 2,
+    "task_json_sha256": "de9debb51f0af99d18ec2814f57f14a57e1119f5b82846fb235276b3cd728b0b",
+    "url": "https://ncses.nsf.gov/pubs/nsf24336/assets/technical-tables/nsf24336-technical-tables-tables-excels.zip"
+  },
+  "ons_cpih_annual_rate_csv": {
+    "method": "GET",
+    "run_started_local": "20261210T181038",
+    "runs_verified": 2,
+    "task_json_sha256": "6c7b5336da5018b9c7aad432a73ad0f22b5742b4f3524253ac8172ca7165c8bf",
+    "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/l55o/mm23"
+  },
+  "owid_life_expectancy_full_data": {
+    "method": "GET",
+    "run_started_local": "20261210T181328",
+    "runs_verified": 2,
+    "task_json_sha256": "47d3ba862e365829823c8945cb5915c82927a1552cb83b8f1783f35341356aad",
+    "url": "https://ourworldindata.org/grapher/life-expectancy.zip?v=1&csvType=full&useColumnShortNames=false"
+  }
+}

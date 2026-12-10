@@ -1,0 +1,8 @@
+{
+  "instruction": "On the CDC NCHS Vital Statistics Online data access page, download the 2024 natality (births) public-use data file for the United States. The U.S. territories file, the user guide, other years, and the mortality or fetal death files do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://ftp\\.cdc\\.gov/pub/Health_Statistics/NCHS/Datasets/DVS/natality/Nat2024us\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

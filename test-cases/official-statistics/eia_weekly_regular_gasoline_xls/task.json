@@ -1,0 +1,8 @@
+{
+  "instruction": "On the U.S. Energy Information Administration website, open the Weekly U.S. Regular All Formulations Retail Gasoline Prices (dollars per gallon) series and download its data as an XLS file. Monthly or annual versions of the series, midgrade or premium gasoline, all-grades prices, diesel prices, and regional series do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.eia\\.gov/dnav/pet/hist_xls/EMM_EPMR_PTE_NUS_DPGw\\.xls$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

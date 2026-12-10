@@ -1,0 +1,8 @@
+{
+  "instruction": "On the CDC NHANES website, download the Demographic Variables and Sample Weights data file (DEMO_J) for the 2017-2018 survey cycle in SAS transport (XPT) format. The 2015-2016 file (DEMO_I), the combined 2017-March 2020 pre-pandemic file (P_DEMO), the 2021-2023 file, and the documentation page do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "(?i)^https://wwwn\\.cdc\\.gov/nchs/data/nhanes/public/2017/datafiles/demo_j\\.xpt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

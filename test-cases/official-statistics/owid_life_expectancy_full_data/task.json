@@ -1,0 +1,8 @@
+{
+  "instruction": "On Our World in Data, open the Life expectancy chart (grapher/life-expectancy) and download the full data that includes all entities and time points. The displayed-data download that includes only the entities and time range currently shown, other charts, and image downloads do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://ourworldindata\\.org/grapher/life-expectancy\\.(?:zip|csv)\\?(?=(?:.*&)?csvType=full(?:&|$)).*$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

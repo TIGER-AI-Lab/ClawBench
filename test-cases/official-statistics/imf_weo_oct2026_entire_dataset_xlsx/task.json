@@ -1,0 +1,8 @@
+{
+  "instruction": "On the IMF Data portal page for the World Economic Outlook (WEO) dataset, download the October 2026 WEO entire dataset as an Excel file. Earlier WEO releases (such as April 2026), the WEO historical forecasts database, the database appendix, the transition guide, and the Excel add-in do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://data\\.imf\\.org/-/media/iData/External-Storage/Documents/[0-9A-Fa-f]{32}/en/WEOOct2026all\\.xlsx$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
