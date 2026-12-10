@@ -305,7 +305,13 @@ def _network_flags() -> list[str]:
 
 
 def _proxy_env_flags() -> list[str]:
-    """Forward host proxy env vars into the container."""
+    """Forward host proxy env vars into the container.
+
+    Loopback hosts in proxy URLs point at the host, so they are rewritten to
+    the host gateway. The bypass list is not rewritten: inside the container
+    ``localhost`` and ``127.0.0.1`` are the runtime's own ports and must keep
+    skipping the proxy.
+    """
     host_gw = (
         "host.containers.internal" if engine() == "podman" else "host.docker.internal"
     )
@@ -318,19 +324,27 @@ def _proxy_env_flags() -> list[str]:
         "https_proxy",
         "ALL_PROXY",
         "all_proxy",
-        "NO_PROXY",
-        "no_proxy",
     ):
         val = os.environ.get(var, "")
         if not val:
             continue
-        if var not in ("NO_PROXY", "no_proxy"):
-            has_proxy = True
+        has_proxy = True
         val = val.replace("127.0.0.1", host_gw).replace("localhost", host_gw)
         flags += ["-e", f"{var}={val}"]
-    if has_proxy and not os.environ.get("NO_PROXY") and not os.environ.get("no_proxy"):
-        flags += ["-e", "NO_PROXY=localhost,127.0.0.1"]
-        flags += ["-e", "no_proxy=localhost,127.0.0.1"]
+
+    bypass: list[str] = []
+    for var in ("NO_PROXY", "no_proxy"):
+        for entry in os.environ.get(var, "").split(","):
+            entry = entry.strip()
+            if entry and entry not in bypass:
+                bypass.append(entry)
+    if has_proxy:
+        for entry in ("localhost", "127.0.0.1", host_gw):
+            if entry not in bypass:
+                bypass.append(entry)
+    if bypass:
+        no_proxy = ",".join(bypass)
+        flags += ["-e", f"NO_PROXY={no_proxy}", "-e", f"no_proxy={no_proxy}"]
     return flags
 
 
