@@ -135,7 +135,7 @@ def test_docker_run_builds_agent_container_command_with_mock_runtime(
     assert f"{schema_path.resolve()}:/eval-schema.json:ro" in cmd
     assert f"{personal_info_dir.resolve()}:/my-info:ro" in cmd
     assert "HTTPS_PROXY=http://host.docker.internal:8080" in cmd
-    assert "NO_PROXY=localhost,127.0.0.1" in cmd
+    assert "NO_PROXY=localhost,127.0.0.1,host.docker.internal" in cmd
     assert "MODEL_NAME=provider/model" in cmd
     assert "CLAWBENCH_BROWSER_CDP_URL=http://127.0.0.1:9222" in cmd
     assert "CLAWBENCH_BROWSER_MODE=local" in cmd
@@ -246,6 +246,86 @@ def test_docker_run_human_uses_podman_network_flags_with_mock_runtime(
     assert "CLAWBENCH_RECORDING_MODE=x11" in cmd
     assert "6091:6080" in cmd
     assert cmd[-1] == "clawbench-base"
+
+
+_PROXY_VARS = (
+    "HTTP_PROXY",
+    "HTTPS_PROXY",
+    "http_proxy",
+    "https_proxy",
+    "ALL_PROXY",
+    "all_proxy",
+    "NO_PROXY",
+    "no_proxy",
+)
+
+
+def _container_env(cmd: list[str]) -> dict[str, str]:
+    env: dict[str, str] = {}
+    for flag, value in zip(cmd, cmd[1:]):
+        if flag == "-e":
+            key, _, val = value.partition("=")
+            env[key] = val
+    return env
+
+
+@pytest.mark.parametrize(
+    ("engine", "host_gw"),
+    [("docker", "host.docker.internal"), ("podman", "host.containers.internal")],
+)
+def test_proxy_bypass_list_keeps_container_loopback(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    engine: str,
+    host_gw: str,
+) -> None:
+    docker = _import_docker_helpers(monkeypatch, engine=engine)
+    commands: list[list[str]] = []
+    schema_path = tmp_path / "eval-schema.json"
+    personal_info_dir = tmp_path / "my-info"
+    schema_path.write_text("{}")
+    personal_info_dir.mkdir()
+    for var in _PROXY_VARS:
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("HTTP_PROXY", "http://127.0.0.1:3128")
+    monkeypatch.setenv("NO_PROXY", "localhost,127.0.0.1")
+    monkeypatch.setenv("no_proxy", "example.internal")
+    monkeypatch.setattr(docker, "run", lambda cmd: commands.append(cmd))
+
+    docker.docker_run_human(
+        "human-container", "Manual task", schema_path, personal_info_dir
+    )
+
+    env = _container_env(commands[0])
+    assert env["HTTP_PROXY"] == f"http://{host_gw}:3128"
+    expected = f"localhost,127.0.0.1,example.internal,{host_gw}"
+    assert env["NO_PROXY"] == expected
+    assert env["no_proxy"] == expected
+
+
+def test_proxy_bypass_list_is_forwarded_unchanged_without_proxy(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    docker = _import_docker_helpers(monkeypatch)
+    commands: list[list[str]] = []
+    schema_path = tmp_path / "eval-schema.json"
+    personal_info_dir = tmp_path / "my-info"
+    schema_path.write_text("{}")
+    personal_info_dir.mkdir()
+    for var in _PROXY_VARS:
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("NO_PROXY", "localhost")
+    monkeypatch.setattr(docker, "run", lambda cmd: commands.append(cmd))
+
+    docker.docker_run_human(
+        "human-container", "Manual task", schema_path, personal_info_dir
+    )
+
+    env = _container_env(commands[0])
+    assert env["NO_PROXY"] == "localhost"
+    assert env["no_proxy"] == "localhost"
+    assert not any(var in env for var in _PROXY_VARS[:6])
 
 
 def test_docker_copy_uses_mock_runtime_and_removes_stop_marker(
