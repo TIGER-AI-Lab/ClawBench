@@ -1,0 +1,8 @@
+{
+  "instruction": "From the U.S. Census Bureau's American Community Survey Public Use Microdata Sample (PUMS) files, download the 2023 ACS 1-year person-level records for Massachusetts in CSV format. The housing-unit records, the 5-year files, other years, other states, the national files, and the SAS versions do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www2\\.census\\.gov/programs-surveys/acs/data/pums/2023/1-Year/csv_pma\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

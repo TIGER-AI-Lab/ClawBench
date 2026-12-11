@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NSF NCSES page for the 2023 Survey of Earned Doctorates (SED), download all of the survey's data tables as the Excel-only ZIP archive. The all-formats ZIP, the PDF ZIP, the single PDF of data tables, individual tables, the survey description, and other survey years do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://ncses\\.nsf\\.gov/pubs/nsf24336/assets/technical-tables/nsf24336-technical-tables-tables-excels\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

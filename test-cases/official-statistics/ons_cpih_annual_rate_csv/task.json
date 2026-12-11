@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Office for National Statistics website, open the time series CPIH ANNUAL RATE 00: ALL ITEMS 2015=100 (series ID L55O in the MM23 consumer price inflation dataset) and download it as CSV. The CPIH index level (L522), the CPI annual rate (D7G7), the CPIH monthly rate, other datasets, and the .xls download do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ons\\.gov\\.uk/generator\\?(?=(?:.*&)?format=csv(?:&|$))(?=(?:.*&)?uri=/economy/inflationandpriceindices/timeseries/l55o/mm23(?:&|$)).*$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 ### Added
+- Add an isolated `official-statistics` proposal: 12 public statistical-portal request-initiation workflows across FRED, ONS, NCES, CDC NHANES, Our World in Data, EIA, Census Population Estimates, USDA ERS, ACS PUMS, NSF NCSES, the IMF World Economic Outlook and CDC NCHS Vital Statistics, whose near-misses are statistical (seasonal adjustment, units and frequency, survey cycle, person versus housing records, 1-year versus 5-year estimates, full versus displayed data, table edition), with offline schema/near-miss tests and live CDP interception captures.
 - Add an isolated `scientific-databases` proposal: 12 public-portal request-initiation workflows across RCSB PDB, NIST Chemistry WebBook, Rfam, JASPAR, KEGG Pathway, Reactome, EMBL-EBI ENA, ChEBI, OBO Foundry, PhysioNet, LIPID MAPS and UCSC Genome Browser Downloads, with offline schema/near-miss tests and live CDP interception captures.
 - Update the README sister project to [WebsiteBench](https://github.com/TIGER-AI-Lab/WebsiteBench) and add a News entry announcing it.
 - Add a code-audited CUA evaluation and post-training assessment with corpus overlap counts, reward and rollout integration gaps, and a staged validation plan; clarify training-data and ProRL validation claims.

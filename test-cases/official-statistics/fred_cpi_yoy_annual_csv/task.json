@@ -1,0 +1,8 @@
+{
+  "instruction": "On FRED, open the Consumer Price Index for All Urban Consumers: All Items in U.S. City Average series (CPIAUCSL, seasonally adjusted), use Edit Graph to change the units to Percent Change from Year Ago and the frequency to Annual with the Average aggregation method, then download the data as CSV. The not seasonally adjusted series (CPIAUCNS), the index level, Percent Change (month over month), monthly or quarterly frequency, End of Period aggregation, and the Excel download do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://fred\\.stlouisfed\\.org/graph/fredgraph\\.csv\\?(?=(?:.*&)?id=CPIAUCSL(?:&|$))(?=(?:.*&)?transformation=pc1(?:&|$))(?=(?:.*&)?fq=Annual(?:&|$))(?=(?:.*&)?fam=avg(?:&|$)).*$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

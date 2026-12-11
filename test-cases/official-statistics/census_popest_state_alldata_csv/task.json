@@ -1,0 +1,8 @@
+{
+  "instruction": "On census.gov, open the Vintage 2025 State Population Totals and Components of Change (2020-2025) page and download the dataset with annual population estimates, estimated components of resident population change, and rates of the components for states (NST-EST2025-ALLDATA) as CSV. The resident population table (NST-EST2025-POP), the cumulative change tables, the population change dataset (NST-EST2025-POPCHG), earlier vintages, and the file index do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www2\\.census\\.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA\\.csv$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
