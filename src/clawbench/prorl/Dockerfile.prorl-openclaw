@@ -16,7 +16,7 @@ RUN find /usr/local/lib/node_modules/openclaw/dist -name '*.js' -exec \
 
 COPY runtime/harnesses/openclaw/setup-openclaw.sh /setup-openclaw.sh
 COPY runtime/harnesses/openclaw/run-openclaw.sh /run-harness.sh
-COPY runtime/harnesses/openclaw/usage-emitter.py /usage-emitter.py
+COPY runtime/harnesses/usage_emitter.py /usage-emitter.py
 COPY runner/run_support/resume_template.json /app/src/harbor/resume_template.json
 COPY prorl/run-prorl.sh /run-prorl.sh
 RUN chmod +x /setup-openclaw.sh /run-harness.sh /usage-emitter.py /run-prorl.sh

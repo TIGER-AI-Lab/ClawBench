@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from clawbench.runner.run_support.harness_registry import HARNESS_REGISTRY
 from clawbench.runner.run_support.usage import (
     format_usage_status,
     resolve_openrouter_model,
@@ -53,12 +54,7 @@ EMITTER_HARNESSES = (
 
 
 def _load_usage_emitter(harness: str):
-    path = (
-        Path(__file__).parents[1]
-        / "src/clawbench/runtime/harnesses"
-        / harness
-        / "usage-emitter.py"
-    )
+    path = HARNESS_REGISTRY.harness_usage_emitters[harness]
     spec = importlib.util.spec_from_file_location(
         f"{harness.replace('-', '_')}_usage_emitter",
         path,
@@ -313,4 +309,24 @@ def test_harness_usage_emitter_writes_contract_rows(
     assert [row["total_tokens"] for row in rows] == [13, 30, 35, 120]
     assert rows[-1]["cache_read_tokens"] == 11
     assert rows[-1]["reasoning_tokens"] == 2
+    assert rows[-1]["reasoning_included_in_output"] is False
     assert all(row["type"] == "usage" for row in rows)
+
+
+@pytest.mark.parametrize("field", ["completion_tokens", "output_tokens"])
+@pytest.mark.parametrize(
+    "model,expected_cost", [("test-model", 0.24), ("other-model", 2.0)]
+)
+def test_reasoning_in_output_is_priced_once(field, model, expected_cost):
+    emitter = _load_usage_emitter("codex")
+    raw = {field: 100, field + "_details": {"reasoning_tokens": 40}}
+    row = emitter._row_from_event(
+        {}, raw, {}, harness="codex", default_model=model, pricing_models=PRICING
+    )
+    assert row["total_tokens"] == 100
+    assert row["output_tokens"] == 60
+    assert row["reasoning_tokens"] == 40
+    assert row["reasoning_included_in_output"] is True
+    assert row["estimated_cost_usd"] == expected_cost
+    summary = summarize_usage_lines([_line(row)])
+    assert summary["total_tokens"] == 100

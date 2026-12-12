@@ -57,7 +57,12 @@ EXPECTED_EXTRA_FILES = {
 }
 
 EXPECTED_USAGE_EMITTERS = {
-    harness: f"{harness}/usage-emitter.py" for harness in EXPECTED_HARNESSES
+    harness: (
+        f"{harness}/usage-emitter.py"
+        if harness in {"null", "webbrain", "random-click"}
+        else "usage_emitter.py"
+    )
+    for harness in EXPECTED_HARNESSES
 }
 
 EXPECTED_AGENT_MESSAGE_SOURCES = {
