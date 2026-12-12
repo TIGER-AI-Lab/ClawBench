@@ -1,0 +1,11 @@
+{
+  "instruction": "On the Common CA Database (CCADB) Resources page (https://www.ccadb.org/resources), initiate the download of the Mozilla TLS Server Authentication CSV report (MozillaTLSServerAuthenticationCSV). Combined all-store TLS Server Authentication reports, Apple/Chrome/Microsoft TLS reports, Mozilla S/MIME reports, Client Authentication reports, and PEM certificate bundles do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://ccadb\\.my\\.salesforce-sites\\.com/ccadb/Report\\?Name=MozillaTLSServerAuthenticationCSV$",
+    "method": "GET",
+    "params": {
+      "Name": "MozillaTLSServerAuthenticationCSV"
+    }
+  },
+  "time_limit": 10
+}

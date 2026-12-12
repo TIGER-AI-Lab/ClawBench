@@ -1,0 +1,8 @@
+{
+  "instruction": "Starting from the OASIS Universal Business Language (UBL) standards index (https://docs.oasis-open.org/ubl/), open the official UBL 2.1 OASIS Standard directory (os-UBL-2.1) and initiate the download of the complete UBL 2.1 OASIS Standard ZIP package (UBL-2.1.zip). Single-file prose editions (UBL-2.1.pdf, UBL-2.1.html, UBL-2.1.xml), the manifest text file, individual XSD subdirectories, committee specification drafts, and other UBL versions (such as 2.0, 2.2, or 2.3) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://docs\\.oasis-open\\.org/ubl/os-UBL-2\\.1/UBL-2\\.1\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

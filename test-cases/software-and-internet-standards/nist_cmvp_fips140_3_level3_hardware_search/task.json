@@ -1,0 +1,17 @@
+{
+  "instruction": "On the NIST Cryptographic Module Validation Program (CMVP) validated-modules search page (https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules/search), switch to Advanced search mode and search for Active FIPS 140-3 Hardware modules with Multi-chip standalone embodiment, Overall Level 3, and Validation Year 2024. Leave Vendor, Module Name, Certificate Number, Algorithm, Operating Environment, Caveat, and Lab blank, and submit the search. Basic search mode, FIPS 140-2, Software or Firmware modules, Historical or Revoked certificates, other security levels, and other validation years do not qualify. The outcome is initiation of the correctly configured search request.",
+  "eval_schema": {
+    "url_pattern": "^(?![^#]*(?:\\?|&)SearchMode=[^#]*&SearchMode=)(?![^#]*(?:\\?|&)Standard=[^#]*&Standard=)(?![^#]*(?:\\?|&)ModuleType=[^#]*&ModuleType=)(?![^#]*(?:\\?|&)CertificateStatus=[^#]*&CertificateStatus=)(?![^#]*(?:\\?|&)Embodiment=[^#]*&Embodiment=)(?![^#]*(?:\\?|&)ValidationYear=[^#]*&ValidationYear=)(?![^#]*(?:\\?|&)OverallLevel=[^#]*&OverallLevel=)(?![^#]*(?:\\?|&)(?:CertificateNumber|Vendor|ModuleName|Algorithm|OtherAlgorithms|OperatingEnvironment|Caveat|HardwareVersions|SoftwareVersions|FirmwareVersions|Lab)=[^&#]+)https://csrc\\.nist\\.gov/projects/cryptographic-module-validation-program/validated-modules/search\\?(?:SearchMode|CertificateNumber|Vendor|ModuleName|Standard|ModuleType|CertificateStatus|Embodiment|ValidationYear|OverallLevel|Algorithm|OtherAlgorithms|OperatingEnvironment|Caveat|HardwareVersions|SoftwareVersions|FirmwareVersions|Lab)=[^&#]*(?:&(?:SearchMode|CertificateNumber|Vendor|ModuleName|Standard|ModuleType|CertificateStatus|Embodiment|ValidationYear|OverallLevel|Algorithm|OtherAlgorithms|OperatingEnvironment|Caveat|HardwareVersions|SoftwareVersions|FirmwareVersions|Lab)=[^&#]*)*$",
+    "method": "GET",
+    "params": {
+      "SearchMode": "Advanced",
+      "Standard": "140-3",
+      "ModuleType": "Hardware",
+      "CertificateStatus": "Active",
+      "Embodiment": "MultiChipStandalone",
+      "ValidationYear": "2024",
+      "OverallLevel": "3"
+    }
+  },
+  "time_limit": 10
+}

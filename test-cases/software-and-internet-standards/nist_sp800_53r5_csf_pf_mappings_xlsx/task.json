@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NIST CSRC publication page for SP 800-53 Rev. 5 (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final), locate the supplemental mappings spreadsheets and initiate the download of the Cybersecurity Framework and Privacy Framework to SP 800-53 Rev. 5 mappings Excel workbook (csf-pf-to-sp800-53r5-mappings.xlsx). The main SP 800-53 Rev. 5 PDF, Rev. 4 to Rev. 5 comparison workbooks, Appendix J comparison workbooks, collaboration index templates, and potential-updates spreadsheets do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://csrc\\.nist\\.gov/(?:files/pubs/sp/800/53/r5/upd1/final/docs|CSRC/media/Publications/sp/800-53/rev-5/final/documents)/csf-pf-to-sp800-53r5-mappings\\.xlsx$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

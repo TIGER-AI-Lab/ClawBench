@@ -1,0 +1,8 @@
+{
+  "instruction": "On the IANA Transport Layer Security (TLS) Parameters registry (https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml), locate the TLS Cipher Suites sub-registry and initiate the download of its CSV file (tls-parameters-4.csv). The full XML registry, other TLS sub-registry CSV files (such as ClientCertificateType, ContentType, ExtensionType, or Supported Groups), and HTML views do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.iana\\.org/assignments/tls-parameters/tls-parameters-4\\.csv$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

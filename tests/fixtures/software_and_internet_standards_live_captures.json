@@ -1,0 +1,86 @@
+{
+  "ccadb_mozilla_tls_server_auth_csv": {
+    "method": "GET",
+    "run_started_local": "20261213T004932",
+    "runs_verified": 2,
+    "task_json_sha256": "66e1b52db938a7bce960de3887a841731c9808ba9ee3f77b5254f247f4cb7bce",
+    "url": "https://ccadb.my.salesforce-sites.com/ccadb/Report?Name=MozillaTLSServerAuthenticationCSV"
+  },
+  "github_advisories_reviewed_pip_critical": {
+    "method": "GET",
+    "run_started_local": "20261213T004924",
+    "runs_verified": 2,
+    "task_json_sha256": "f86cf3ce8362eb9fe905da5f904558580cbb9bb52f94384f269953bf3191ee5d",
+    "url": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip+severity%3Acritical"
+  },
+  "iana_tls_cipher_suites_csv": {
+    "method": "GET",
+    "run_started_local": "20261213T004737",
+    "runs_verified": 2,
+    "task_json_sha256": "61168b5acc52da3805299cb3a80aa6889d289ec321a35ecaccb331a74ce4ed9e",
+    "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters-4.csv"
+  },
+  "ietf_datatracker_tls_rfc_search": {
+    "method": "GET",
+    "run_started_local": "20261213T004908",
+    "runs_verified": 2,
+    "task_json_sha256": "cf0804e17e3afc7bfaeea74e1371d687097a294b00d67167927061a2473ffdd5",
+    "url": "https://datatracker.ietf.org/doc/search?name=TLS+1.3&sort=&rfcs=on&by=group&group=tls"
+  },
+  "mitre_capec_view3000_domains_xml": {
+    "method": "GET",
+    "run_started_local": "20261213T004756",
+    "runs_verified": 2,
+    "task_json_sha256": "ad3dac5e1dd08e14db16f3233e4079fdc322120297f57b1cd114f1809e9154b4",
+    "url": "https://capec.mitre.org/data/xml/views/3000.xml.zip"
+  },
+  "mitre_cwe_view1000_research_concepts_csv": {
+    "method": "GET",
+    "run_started_local": "20261213T004745",
+    "runs_verified": 2,
+    "task_json_sha256": "8f091bc5469d94661fc1407358ce463af4b111f81a126c5cfea0809bce985720",
+    "url": "https://cwe.mitre.org/data/csv/1000.csv.zip"
+  },
+  "nist_cmvp_fips140_3_level3_hardware_search": {
+    "method": "GET",
+    "run_started_local": "20261213T003945",
+    "runs_verified": 2,
+    "task_json_sha256": "edb05f8e9a25a630d659812074768cac8870eb1b96d926012cdc29735f5a10eb",
+    "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules/search?SearchMode=Advanced&CertificateNumber=&Vendor=&ModuleName=&Standard=140-3&ModuleType=Hardware&CertificateStatus=Active&Embodiment=MultiChipStandalone&ValidationYear=2024&OverallLevel=3&Algorithm=&OtherAlgorithms=&OperatingEnvironment=&Caveat=&HardwareVersions=&SoftwareVersions=&FirmwareVersions=&Lab="
+  },
+  "nist_sp800_53r5_csf_pf_mappings_xlsx": {
+    "method": "GET",
+    "run_started_local": "20261213T004729",
+    "runs_verified": 2,
+    "task_json_sha256": "fddf2e6dee8d01f027ae76d6c2b0ae10d7bfb675dcb76d7a28c7de7aa8cee43c",
+    "url": "https://csrc.nist.gov/CSRC/media/Publications/sp/800-53/rev-5/final/documents/csf-pf-to-sp800-53r5-mappings.xlsx"
+  },
+  "nvd_advanced_cisa_kev_openssl_search": {
+    "method": "GET",
+    "run_started_local": "20261213T004002",
+    "runs_verified": 2,
+    "task_json_sha256": "e546a1c26273978e3810010ff798d452178333ede5ec32673035a67be83cf4c6",
+    "url": "https://nvd.nist.gov/public/service/rest/json/nvd/cve/search/results?cisaKev=true&sortOrder=6&sortDirection=2&keyword=openssl&resultType=records"
+  },
+  "oasis_ubl_2_1_standard_zip": {
+    "method": "GET",
+    "run_started_local": "20261213T004807",
+    "runs_verified": 2,
+    "task_json_sha256": "bf2fd1b1dc31d9a991fb3b0b910a655d33f3789ac4fafd9ff06b21f18bf09186",
+    "url": "https://docs.oasis-open.org/ubl/os-UBL-2.1/UBL-2.1.zip"
+  },
+  "osv_pypi_cryptography_search": {
+    "method": "GET",
+    "run_started_local": "20261213T004915",
+    "runs_verified": 2,
+    "task_json_sha256": "ffcabc52bfbf987dd4d9c861163899cdcbd8117c3b47d36fa4deb686ffc43301",
+    "url": "https://osv.dev/list?q=cryptography&ecosystem=PyPI"
+  },
+  "unicode_15_1_extracted_bidi_class_txt": {
+    "method": "GET",
+    "run_started_local": "20261213T004815",
+    "runs_verified": 2,
+    "task_json_sha256": "93d375f831715c8c3291444570bfc0867d33f287d050b1bb724ee1c19bede16b",
+    "url": "https://www.unicode.org/Public/15.1.0/ucd/extracted/DerivedBidiClass.txt"
+  }
+}
