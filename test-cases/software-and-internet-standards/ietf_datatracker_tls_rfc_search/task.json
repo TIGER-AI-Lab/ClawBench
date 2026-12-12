@@ -1,0 +1,14 @@
+{
+  "instruction": "On the IETF Datatracker document search page (https://datatracker.ietf.org/doc/search), search for documents matching \"TLS 1.3\" that are published RFCs only (check RFCs and leave Active Internet-Drafts and Expired/Replaced/Withdrawn Internet-Drafts unchecked), and restrict the search by Group to the \"tls\" working group. Searches that leave Active Internet-Drafts checked, omit the tls group filter, or filter by Area/Author instead of Group do not qualify. The outcome is initiation of the correctly configured document search request.",
+  "eval_schema": {
+    "url_pattern": "^(?![^#]*(?:\\?|&)name=[^#]*&name=)(?![^#]*(?:\\?|&)rfcs=[^#]*&rfcs=)(?![^#]*(?:\\?|&)by=[^#]*&by=)(?![^#]*(?:\\?|&)group=[^#]*&group=)(?![^#]*(?:\\?|&)(?:activedrafts|olddrafts|doctypes|author|area|ad|state|substate|stream)=[^&#]+)https://datatracker\\.ietf\\.org/doc/search/?\\?(?:name|sort|rfcs|by|group|activedrafts|olddrafts|author|area|ad|state|substate|stream)=[^&#]*(?:&(?:name|sort|rfcs|by|group|activedrafts|olddrafts|author|area|ad|state|substate|stream)=[^&#]*)*$",
+    "method": "GET",
+    "params": {
+      "name": "TLS 1.3",
+      "rfcs": "on",
+      "by": "group",
+      "group": "tls"
+    }
+  },
+  "time_limit": 10
+}

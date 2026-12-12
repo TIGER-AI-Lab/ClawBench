@@ -1,0 +1,8 @@
+{
+  "instruction": "On the MITRE CWE Downloads page (https://cwe.mitre.org/data/downloads.html), locate View 1000 (Research Concepts) and initiate the download of its zipped CSV file (1000.csv.zip). The View 1000 XML download, View 699 (Software Development) or View 1194 (Hardware Design) downloads, the full CWE XML archive (cwec_latest.xml.zip), and the XSD schema do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://cwe\\.mitre\\.org/data/csv/1000\\.csv\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

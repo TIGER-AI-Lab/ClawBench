@@ -1,0 +1,8 @@
+{
+  "instruction": "On the MITRE CAPEC Downloads page (https://capec.mitre.org/data/downloads.html), locate View 3000 (Domains of Attack) and initiate the download of its zipped XML file (3000.xml.zip). The View 3000 CSV file, View 1000 (Mechanisms of Attack) XML or CSV files, the complete CAPEC list (capec_latest.xml or capec_latest.zip), and other views do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://capec\\.mitre\\.org/data/xml/views/3000\\.xml\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

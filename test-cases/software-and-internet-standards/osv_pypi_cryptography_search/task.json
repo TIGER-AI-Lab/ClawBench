@@ -1,0 +1,12 @@
+{
+  "instruction": "On the OSV Vulnerability Database list page (https://osv.dev/list), filter specifically to the PyPI ecosystem and search for vulnerabilities matching the package query \"cryptography\". Unfiltered searches across all ecosystems, searches in npm/Go/Maven/crates.io, and empty queries do not qualify. The outcome is initiation of the correctly configured filtered list request.",
+  "eval_schema": {
+    "url_pattern": "^(?![^#]*(?:\\?|&)ecosystem=[^#]*&ecosystem=)(?![^#]*(?:\\?|&)q=[^#]*&q=)https://osv\\.dev/list/?\\?(?:ecosystem|q|page)=[^&#]+(?:&(?:ecosystem|q|page)=[^&#]+)*$",
+    "method": "GET",
+    "params": {
+      "ecosystem": "PyPI",
+      "q": "cryptography"
+    }
+  },
+  "time_limit": 10
+}

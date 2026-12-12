@@ -1,0 +1,13 @@
+{
+  "instruction": "On the NIST National Vulnerability Database (NVD) search page (https://nvd.nist.gov/vuln/search), open the Advanced search controls, enter the lowercase keyword \"openssl\", set the CISA KEV filter to Yes (only vulnerabilities in CISA's Known Exploited Vulnerabilities catalog), keep Results Type set to Vulnerability Records (not Statistics), leave additional status and severity filters unset, and submit the search. Basic searches without the CISA KEV filter, CISA KEV set to No or Any, and Statistics-only queries do not qualify. The outcome is initiation of the correctly configured search results request.",
+  "eval_schema": {
+    "url_pattern": "^(?![^#]*(?:\\?|&)keyword=[^#]*&keyword=)(?![^#]*(?:\\?|&)cisaKev=[^#]*&cisaKev=)(?![^#]*(?:\\?|&)resultType=[^#]*&resultType=)https://nvd\\.nist\\.gov/public/service/rest/json/nvd/cve/search/results\\?(?:cisaKev|keyword|resultType|sortOrder|sortDirection|startIndex|resultsPerPage)=[^&#]+(?:&(?:cisaKev|keyword|resultType|sortOrder|sortDirection|startIndex|resultsPerPage)=[^&#]+)*$",
+    "method": "GET",
+    "params": {
+      "cisaKev": "true",
+      "keyword": "openssl",
+      "resultType": "records"
+    }
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On the GitHub Advisory Database (https://github.com/advisories), filter specifically for GitHub-reviewed advisories (type:reviewed) affecting the Python pip ecosystem (ecosystem:pip) with Critical severity (severity:critical), with no other search keywords or filters. Unreviewed advisories, malware-only advisories, High/Moderate/Low severities, and other ecosystems such as npm, Go, or Maven do not qualify. The outcome is initiation of the correctly filtered advisories request.",
+  "eval_schema": {
+    "url_pattern": "^https://github\\.com/advisories\\?query=(?=(?:[^&#]*(?:[+]|%20))?type(?::|%3[Aa])reviewed(?:[+]|%20|$))(?=(?:[^&#]*(?:[+]|%20))?ecosystem(?::|%3[Aa])pip(?:[+]|%20|$))(?=(?:[^&#]*(?:[+]|%20))?severity(?::|%3[Aa])critical(?:[+]|%20|$))(?:[+]|%20)*(?:type(?::|%3[Aa])reviewed|ecosystem(?::|%3[Aa])pip|severity(?::|%3[Aa])critical)(?:(?:[+]|%20)+(?:type(?::|%3[Aa])reviewed|ecosystem(?::|%3[Aa])pip|severity(?::|%3[Aa])critical)){2}(?:[+]|%20)*$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

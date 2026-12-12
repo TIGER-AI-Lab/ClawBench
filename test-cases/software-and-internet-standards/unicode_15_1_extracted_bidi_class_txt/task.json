@@ -1,0 +1,8 @@
+{
+  "instruction": "Starting from the Unicode Consortium Public archive (https://www.unicode.org/Public/), navigate into archived release 15.1.0, open the ucd/extracted/ directory, and initiate the download of DerivedBidiClass.txt. Latest or other Unicode releases (such as 15.0.0 or 16.0.0), top-level UnicodeData.txt, UCD.zip bundles, and neighboring extracted tables (such as DerivedGeneralCategory.txt, DerivedLineBreak.txt, or DerivedEastAsianWidth.txt) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?unicode\\.org/Public/15\\.1\\.0/ucd/extracted/DerivedBidiClass\\.txt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
