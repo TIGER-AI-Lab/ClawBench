@@ -32,7 +32,7 @@ RUN PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install -g agent-browser@0.26.0
 COPY runtime/harnesses/hermes/setup-hermes.sh /setup-hermes.sh
 COPY runtime/harnesses/hermes/run-hermes.sh /run-harness.sh
 COPY runtime/harnesses/hermes/hermes-capture.py /hermes-capture.py
-COPY runtime/harnesses/hermes/usage-emitter.py /usage-emitter.py
+COPY runtime/harnesses/usage_emitter.py /usage-emitter.py
 # prepare-task.py reads /app/src/harbor/resume_template.json to render the
 # persona resume PDF. It lives in runner/run_support and is normally injected
 # into the task package by the harbor adapter's copy_environment, so the bare

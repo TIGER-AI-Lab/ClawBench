@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Harness-local usage emitter.
+"""Shared usage emitter for harness containers and the host runner.
 
 Each harness runs this inside its own container to translate that harness's
 native transcript stream into /data/usage.jsonl. The host runner consumes only
@@ -56,6 +56,8 @@ def _first_int(data: dict[str, Any], keys: Iterable[str]) -> int:
 def _normalize_usage(raw: dict[str, Any]) -> dict[str, int]:
     input_details = raw.get("input_tokens_details")
     output_details = raw.get("output_tokens_details")
+    if not isinstance(output_details, dict):
+        output_details = raw.get("completion_tokens_details")
     cache_details = raw.get("cache")
     if not isinstance(input_details, dict):
         input_details = {}
@@ -121,6 +123,14 @@ def _normalize_usage(raw: dict[str, Any]) -> dict[str, int]:
             usage["input_tokens"] - nested_input_cache_read,
             0,
         )
+    # A nested breakdown describes a subset of output. Flat counts (e.g.
+    # OpenCode) are separate. Keep the priced buckets disjoint in both cases.
+    included = "reasoning_tokens" in output_details
+    usage["reasoning_included_in_output"] = included
+    if included:
+        usage["output_tokens"] = max(
+            usage["output_tokens"] - usage["reasoning_tokens"], 0
+        )
     usage["total_tokens"] = (
         usage["input_tokens"]
         + usage["output_tokens"]
@@ -173,13 +183,15 @@ def _pricing_rates(model_row: dict[str, Any] | None) -> dict[str, Decimal | None
     if not isinstance(pricing, dict):
         pricing = {}
     completion_rate = _to_decimal(pricing.get("completion"))
+    reasoning_rate = _to_decimal(pricing.get("internal_reasoning"))
     return {
         "input_tokens": _to_decimal(pricing.get("prompt")),
         "output_tokens": completion_rate,
         "cache_read_tokens": _to_decimal(pricing.get("input_cache_read")),
         "cache_write_tokens": _to_decimal(pricing.get("input_cache_write")),
-        "reasoning_tokens": _to_decimal(pricing.get("internal_reasoning"))
-        or completion_rate,
+        "reasoning_tokens": reasoning_rate
+        if reasoning_rate is not None
+        else completion_rate,
     }
 
 
@@ -300,6 +312,7 @@ def _row_from_event(
         "cache_read_tokens": usage["cache_read_tokens"],
         "cache_write_tokens": usage["cache_write_tokens"],
         "reasoning_tokens": usage["reasoning_tokens"],
+        "reasoning_included_in_output": usage["reasoning_included_in_output"],
         "total_tokens": usage["total_tokens"],
         "estimated_cost_usd": round(cost, 6) if cost is not None else None,
         "cost_status": status,

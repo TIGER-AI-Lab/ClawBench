@@ -6,137 +6,20 @@ import json
 import time
 import urllib.error
 import urllib.request
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, Iterable
 
-OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models"
+from clawbench.runtime.harnesses.usage_emitter import (
+    OPENROUTER_MODELS_URL,
+    _normalize_usage,
+    _pricing_rates,
+    _to_decimal,
+    _to_int,
+)
+
 _CACHE_TTL_S = 300
 _MODELS_CACHE: tuple[float, dict[str, dict[str, Any]]] | None = None
-
-
-def _to_int(value: Any) -> int:
-    if isinstance(value, bool) or value is None:
-        return 0
-    if isinstance(value, int):
-        return max(value, 0)
-    if isinstance(value, float):
-        return max(int(value), 0)
-    if isinstance(value, str):
-        try:
-            return max(int(float(value)), 0)
-        except ValueError:
-            return 0
-    return 0
-
-
-def _to_decimal(value: Any) -> Decimal | None:
-    if value is None:
-        return None
-    try:
-        return Decimal(str(value))
-    except (InvalidOperation, ValueError):
-        return None
-
-
-def _first_int(data: dict[str, Any], keys: Iterable[str]) -> int:
-    for key in keys:
-        value = _to_int(data.get(key))
-        if value:
-            return value
-    return 0
-
-
-def _normalize_usage(raw: dict[str, Any]) -> dict[str, int]:
-    input_details = raw.get("input_tokens_details")
-    output_details = raw.get("output_tokens_details")
-    cache_details = raw.get("cache")
-    if not isinstance(input_details, dict):
-        input_details = {}
-    if not isinstance(output_details, dict):
-        output_details = {}
-    if not isinstance(cache_details, dict):
-        cache_details = {}
-
-    explicit_cache_read = _first_int(
-        raw,
-        (
-            "cacheRead",
-            "cache_read",
-            "cache_read_tokens",
-            "cache_read_input_tokens",
-        ),
-    )
-    nested_input_cache_read = _first_int(
-        input_details, ("cached_tokens", "cache_read_tokens")
-    )
-    nested_cache_read = nested_input_cache_read or _first_int(
-        cache_details,
-        ("read", "cache_read_tokens"),
-    )
-
-    usage = {
-        "input_tokens": _first_int(
-            raw,
-            (
-                "input",
-                "prompt",
-                "prompt_tokens",
-                "input_tokens",
-            ),
-        ),
-        "output_tokens": _first_int(
-            raw,
-            (
-                "output",
-                "completion",
-                "completion_tokens",
-                "output_tokens",
-            ),
-        ),
-        "cache_read_tokens": explicit_cache_read or nested_cache_read,
-        "cache_write_tokens": _first_int(
-            raw,
-            (
-                "cacheWrite",
-                "cache_write",
-                "cache_write_tokens",
-                "cache_creation_input_tokens",
-            ),
-        )
-        or _first_int(cache_details, ("write", "cache_write_tokens")),
-        "reasoning_tokens": _first_int(
-            raw,
-            (
-                "reasoning",
-                "reasoning_tokens",
-                "internal_reasoning",
-                "internal_reasoning_tokens",
-            ),
-        )
-        or _first_int(output_details, ("reasoning_tokens",)),
-        "reported_total_tokens": _first_int(
-            raw,
-            (
-                "totalTokens",
-                "total_tokens",
-                "total",
-            ),
-        ),
-    }
-    if nested_input_cache_read and not explicit_cache_read:
-        usage["input_tokens"] = max(
-            usage["input_tokens"] - nested_input_cache_read,
-            0,
-        )
-    usage["total_tokens"] = (
-        usage["input_tokens"]
-        + usage["output_tokens"]
-        + usage["cache_read_tokens"]
-        + usage["cache_write_tokens"]
-        + usage["reasoning_tokens"]
-    ) or usage["reported_total_tokens"]
-    return usage
 
 
 def _merge_usage(total: dict[str, int], usage: dict[str, int]) -> None:
@@ -202,21 +85,6 @@ def resolve_openrouter_model(
         if len(matches) == 1:
             return matches[0]
     return None
-
-
-def _pricing_rates(model_row: dict[str, Any] | None) -> dict[str, Decimal | None]:
-    pricing = model_row.get("pricing") if isinstance(model_row, dict) else None
-    if not isinstance(pricing, dict):
-        pricing = {}
-    completion_rate = _to_decimal(pricing.get("completion"))
-    return {
-        "input_tokens": _to_decimal(pricing.get("prompt")),
-        "output_tokens": completion_rate,
-        "cache_read_tokens": _to_decimal(pricing.get("input_cache_read")),
-        "cache_write_tokens": _to_decimal(pricing.get("input_cache_write")),
-        "reasoning_tokens": _to_decimal(pricing.get("internal_reasoning"))
-        or completion_rate,
-    }
 
 
 def _estimate_cost_usd(
@@ -300,23 +168,14 @@ def _extract_usage_events(
         if usage_key:
             seen_keys.add(usage_key)
 
-        normalized = {
-            "input_tokens": _to_int(event.get("input_tokens")),
-            "output_tokens": _to_int(event.get("output_tokens")),
-            "cache_read_tokens": _to_int(event.get("cache_read_tokens")),
-            "cache_write_tokens": _to_int(event.get("cache_write_tokens")),
-            "reasoning_tokens": _to_int(event.get("reasoning_tokens")),
-            "reported_total_tokens": _to_int(event.get("reported_total_tokens")),
-            "total_tokens": _to_int(event.get("total_tokens")),
-        }
-        if normalized["total_tokens"] == 0:
-            normalized["total_tokens"] = (
-                normalized["input_tokens"]
-                + normalized["output_tokens"]
-                + normalized["cache_read_tokens"]
-                + normalized["cache_write_tokens"]
-                + normalized["reasoning_tokens"]
-            ) or normalized["reported_total_tokens"]
+        normalized = _normalize_usage(event)
+        # An emitter row already has disjoint buckets and an authoritative total.
+        normalized["reported_total_tokens"] = _to_int(
+            event.get("reported_total_tokens")
+        )
+        normalized["total_tokens"] = (
+            _to_int(event.get("total_tokens")) or normalized["total_tokens"]
+        )
         if normalized["total_tokens"]:
             api_calls += 1
             _merge_usage(totals, normalized)
