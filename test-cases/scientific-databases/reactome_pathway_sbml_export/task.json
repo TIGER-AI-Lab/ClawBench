@@ -1,0 +1,8 @@
+{
+  "instruction": "On Reactome, open the human Glycolysis pathway (R-HSA-70171) and export the pathway event in SBML format. BioPAX (Level 2 or Level 3), SBGN, PDF document reports, diagram exports (SVG, PNG, PPTX), and neighboring pathways such as Gluconeogenesis do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?reactome\\.org/ContentService/exporter/event/R-HSA-70171\\.sbml$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

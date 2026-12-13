@@ -1,0 +1,8 @@
+{
+  "instruction": "On UCSC Genome Browser Downloads, navigate to the human GRCh38/hg38 sequence downloads (bigZips/analysisSet) and initiate the download of the short-read aligner analysis-set FASTA archive (hg38.analysisSet.fa.gz). The unfiltered top-level hg38.fa.gz, hg38.2bit, hg38.chrom.sizes, patch-specific archives, and hg19 files do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://hgdownload(?:-euro)?\\.soe\\.ucsc\\.edu/goldenPath/hg38/bigZips/analysisSet/hg38\\.analysisSet\\.fa\\.gz$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

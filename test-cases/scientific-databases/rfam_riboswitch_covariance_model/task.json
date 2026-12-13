@@ -1,0 +1,8 @@
+{
+  "instruction": "On Rfam, find the SAM riboswitch (S box leader) RNA family (RF00162) and download its Infernal covariance model (.cm) file. Seed alignments (Stockholm, FASTA, or Pfam format), unaligned sequence archives, phylogenetic trees, and other SAM riboswitch families do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?rfam\\.org/family/RF00162/cm/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

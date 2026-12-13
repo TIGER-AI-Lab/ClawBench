@@ -1,46 +1,20 @@
-# Historical result snapshots
+# Results archive
 
-[← ClawBench](../README.md) · [中文](results.zh-CN.md)
+The README shows the current V2 leaderboard under the Hermes harness and the overall paper results. This page keeps the other published tables: V2 under OpenClaw, V1 under the Hermes harness, the per-category breakdown of the paper results, and the V1 task categories. The [live leaderboard](https://claw-bench.com/leaderboard) has the newest runs.
 
-These tables are preserved from the README at revision `23ff392`. They describe different corpora, harnesses, and rubrics; denominators reflect the corpus at run time. For current results, use the [live leaderboard](https://huggingface.co/spaces/TIGER-Lab/ClawBench).
+Compare scores only within the same corpus revision, harness, and rubric. The scoring formula is in [`eval/scoring.md`](../eval/scoring.md).
 
-## <img src="../assets/icons/chart-bar.svg" width="20" height="20"> Results
+## V2 · OpenClaw harness
 
-<div align="center">
-
-**ClawBench leaderboard** &nbsp;&middot;&nbsp; by corpus × harness &nbsp;&middot;&nbsp; live at [claw-bench.com](https://claw-bench.com/)
-
-</div>
-
-<details open>
-<summary><b>V2 (Hermes)</b> &nbsp;·&nbsp; 8 models &nbsp;·&nbsp; ds-v4-pro judge, lenient + strict</summary>
-
-| Rank  | Model                  | Harness | Intercepted | Reward (lenient) | Reward (strict) | Pass / Total |
-| :---: | ---------------------- | ------- | ----------: | ---------------: | --------------: | -----------: |
-|   1   | **claude-opus-4-7**    | hermes  |   **54.6%** |        **44.6%** |           24.6% |     58 / 130 |
-|   2   | gpt-5.5                | hermes  |       45.4% |            35.4% |           18.5% |     46 / 130 |
-|   3   | glm-5.1                | hermes  |       48.5% |            34.6% |           17.7% |     45 / 130 |
-|   4   | deepseek-v4-pro        | hermes  |       43.9% |            33.9% |           12.3% |     44 / 130 |
-|   5   | openrouter-owl-alpha   | hermes  |       14.6% |             0.0% |            0.0% |      0 / 130 |
-|   6   | z-ai/glm-4.5-air:free  | hermes  |        4.6% |             2.3% |            0.8% |      3 / 130 |
-|   7   | deepseek-v4-flash:free | hermes  |        3.1% |             2.3% |            0.0% |      3 / 129 |
-|   8   | minimax-m2.5:free      | hermes  |        2.3% |             1.5% |            0.0% |      2 / 130 |
-
-**Intercepted** = final HTTP request matched the task's URL/method (Stage 1, deterministic). **Reward (lenient)** = additionally judged by `deepseek/deepseek-v4-pro` to fulfill the instruction under the "no contradiction → match" rubric (Stage 2). **Reward (strict)** = same judge, strict rubric ("ambiguous → mismatch"). Ranked by Intercepted; Reward as tiebreak. Totals reflect the corpus size at run time.
-
-</details>
-
-<details>
-<summary><b>V2 (OpenClaw)</b> &nbsp;·&nbsp; 1 model</summary>
+One model.
 
 | Rank  | Model   | Harness  | Intercepted | Reward (lenient) | Reward (strict) | Pass / Total |
 | :---: | ------- | -------- | ----------: | ---------------: | --------------: | -----------: |
 |   1   | glm-5.1 | openclaw |        0.0% |             0.0% |            0.0% |      0 / 130 |
 
-</details>
+## V1 · Hermes harness
 
-<details>
-<summary><b>V1 (Hermes)</b> &nbsp;·&nbsp; 6 frontier models, original paper rubric</summary>
+Six frontier models under the original paper rubric.
 
 | Rank  | Model                     | Harness | Pass Rate | Pass / Total |
 | :---: | ------------------------- | ------- | --------: | -----------: |
@@ -53,10 +27,9 @@ These tables are preserved from the README at revision `23ff392`. They describe 
 
 V1 Pass Rate is from the original paper rubric (Claude Code agentic-eval subagent comparing each run against human reference trajectories under `eval/agentic_eval.md`). The two-stage Reward (interception + `deepseek/deepseek-v4-pro` lenient judge) for V1 will appear here once V1 trace bundles are re-judged.
 
-</details>
+### V1 per-category breakdown
 
-<details>
-<summary>V1 per-category breakdown (Sonnet 4.6 vs 6-model comparison)</summary>
+Claude Sonnet 4.6 and five other models, by category.
 
 | Rank  | Model                 | Overall  |  Daily   | Finance  |   Work   |   Dev    | Academic |  Travel  |  Social  |   Pets   |
 | :---: | --------------------- | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: |
@@ -67,10 +40,9 @@ V1 Pass Rate is from the original paper rubric (Claude Code agentic-eval subagen
 |   5   | GPT-5.4               |   6.5    |   9.6    |   0.0    |   0.0    |   11.1   |   7.1    |   7.7    |   0.0    |   9.1    |
 |   6   | Gemini 3.1 Flash Lite |   3.3    |   1.9    |   0.0    |   0.0    |   5.6    |   14.3   |   0.0    |   0.0    |   9.1    |
 
-</details>
+## V1 task categories
 
-<details>
-<summary><b>Task categories</b> &nbsp;·&nbsp; V1: 15 categories, 152 tasks</summary>
+15 categories, 152 tasks.
 
 | Category                  | Tasks | Example Platforms                                             |
 | ------------------------- | :---: | ------------------------------------------------------------- |
@@ -91,6 +63,4 @@ V1 Pass Rate is from the original paper rubric (Claude Code agentic-eval subagen
 | Finance & Investment      |   4   | Robinhood, Fidelity, Coinbase                                 |
 | Others                    |  15   | Automation, Dev & Tech, Government, Home Services, Automotive |
 
-</details>
-
-<sub>For newer runs and additional harnesses, consult the [live leaderboard](https://huggingface.co/spaces/TIGER-Lab/ClawBench).</sub>
+Codex and Claude Code runs on V2, and the V1 OpenClaw aggregate, are still in flight — they land on the [live leaderboard](https://claw-bench.com/leaderboard) first.

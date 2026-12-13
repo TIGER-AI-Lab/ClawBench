@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NIST Chemistry WebBook, look up Benzene (CAS 71-43-2, not deuterated Benzene-d6) and open its infrared spectra. Download the liquid-phase Bruker Tensor 27 FTIR spectrum (~0.48 cm^-1 resolution, compiled by Myers et al. / PNNL) in JCAMP-DX format. Gas-phase and solution-phase IR spectra, mass spectra, UV/Vis spectra, and MOL structure files do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^(?![^#]*(?:\\?|&)JCAMP=[^#]*&JCAMP=)(?![^#]*(?:\\?|&)Index=[^#]*&Index=)(?![^#]*(?:\\?|&)Type=[^#]*&Type=)https://webbook\\.nist\\.gov/cgi/cbook\\.cgi(?=[^#]*(?:\\?|&)JCAMP=C71432(?:&|$))(?=[^#]*(?:\\?|&)Index=28(?:&|$))(?=[^#]*(?:\\?|&)Type=IR(?:&|$))\\?(?:JCAMP|Index|Type|Units)=[^&#]+(?:&(?:JCAMP|Index|Type|Units)=[^&#]+)*$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

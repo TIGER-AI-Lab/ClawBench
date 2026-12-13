@@ -1,0 +1,8 @@
+{
+  "instruction": "On the European Nucleotide Archive (ENA) browser, open the Wuhan-Hu-1 SARS-CoV-2 complete genome record (MN908947 / MN908947.3) and initiate the download of its full annotated EMBL flatfile. The truncated inline preview (lineLimit=1000), FASTA sequence downloads, and XML metadata records do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ebi\\.ac\\.uk/ena/browser/api/embl/MN908947(?:\\.3)?\\?download=true$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

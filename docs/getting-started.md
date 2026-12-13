@@ -1,20 +1,13 @@
 # Getting started
 
-[← ClawBench](../README.md) · [中文](getting-started.zh-CN.md)
+[Documentation index](README.md) · [CLI reference](cli.md)
 
-## <img src="../assets/icons/rocket.svg" width="24" height="24"> Quick start
+## Prerequisites
 
-### Install
-
-```bash
-uv tool install clawbench-eval
-```
-
-`pipx install clawbench-eval` and `python -m pip install clawbench-eval` work too. This installs the interactive `clawbench` launcher and the runner, scoring, and analysis commands; see the [CLI reference](cli.md).
-
-Contributors can use the [source checkout instructions](getting-started.md#develop-from-source) below. **Driving a coding agent?** Point it at [`AGENTS.md`](../AGENTS.md).
-
-**Prerequisites:** [Python 3.11+](https://python.org), [uv](https://docs.astral.sh/uv/), and a container engine — [Docker](https://www.docker.com/) **or** [Podman](https://podman.io/). ClawBench auto-detects whichever is installed; force one with `export CONTAINER_ENGINE=docker` or `export CONTAINER_ENGINE=podman`.
+Use Python 3.11+, [uv](https://docs.astral.sh/uv/), and a running Docker or
+Podman engine. ClawBench checks for Docker first, then Podman; set
+`CONTAINER_ENGINE=docker` or `CONTAINER_ENGINE=podman` to choose explicitly.
+Even with a remote browser, the native runner needs a container for the agent.
 
 <details>
 <summary><b>Install Docker or Podman</b> (macOS / Linux / Windows)</summary>
@@ -64,85 +57,130 @@ podman machine start
 
 </details>
 
-### 1. Configure models
+## Install
 
-One-time setup. If you installed from PyPI, run `clawbench` from the directory where you want results and editable config to live — on first launch it creates local templates under `models/`:
+Choose one workflow. Commands in the rest of this guide use the installed
+package; in a source checkout, prefix them with `uv run`.
+
+### Installed package
 
 ```bash
+uv tool install clawbench-eval
 clawbench
-$EDITOR models/models.yaml
 ```
 
-From a source checkout:
+`pipx install clawbench-eval` and `python -m pip install clawbench-eval` also
+work. Run `clawbench` in the directory where you want your configuration and
+results. The TUI guides you through model configuration and task selection.
+It requires an interactive terminal.
+
+### Source checkout
 
 ```bash
+git clone https://github.com/TIGER-AI-Lab/ClawBench.git
+cd ClawBench
 cp models/models.example.yaml models/models.yaml
-$EDITOR models/models.yaml
+# Edit models/models.yaml with your model and judge API settings.
+uv run clawbench
 ```
 
-Scoring needs a judge. Add an API key for `deepseek-v4-pro` — the judge used for every published leaderboard row — before running any judged batch:
+`./run.sh` also launches the TUI. For development checks and the source map,
+see [Contributing](../CONTRIBUTING.md#code-changes) and
+[Source layout](../src/README.md). Runtime files are copied into container
+images; rebuild after changing them instead of running with `--no-build`.
+
+## Configure models
+
+The TUI's **Configure models** menu edits `models/models.yaml`. To configure
+an installed package without a TTY, initialize its templates and copy the
+example yourself:
+
+```bash
+clawbench-run --help
+cp models/models.example.yaml models/models.yaml
+# Edit models/models.yaml before running a task.
+```
+
+Only copy the example when creating a new configuration; keep an existing
+`models/models.yaml`. Each top-level key must be a model ID accepted by your
+provider, because the runner sends that key as the model name:
 
 ```yaml
-deepseek-v4-pro:
-  api_key: "sk-..."
-  base_url: <api_base_url>
+your-provider-model-id:
+  api_key: "your-api-key"
+  base_url: https://your-provider.example/v1
   api_type: openai-completions
 ```
 
-PurelyMail credentials for disposable run emails are provided in the committed `.env`. You only need to edit `.env` to use your own PurelyMail account or to enable optional HuggingFace upload.
+Replace all placeholders. The [example configuration](../models/models.example.yaml)
+and [model schema](../models/model.schema.json) describe supported API types
+and optional settings.
 
-> [!NOTE]
-> **First run builds a container image** (Chromium + ffmpeg + noVNC + the selected agent harness dependencies). You'll see a live progress spinner with the current build step. Subsequent runs reuse the cached layers and finish in seconds.
+The default request judge is `deepseek-v4-pro`. Configure that entry too,
+select another configured model with `--judge <model-id>`, or use `--no-judge`
+to collect trajectories with interception-only results. Model and judge
+configuration are separate; selecting an agent model does not configure the judge.
 
-### 2. Run your first task
+PurelyMail credentials for disposable run emails are bundled with ClawBench.
+Workspace `.env` values can override them. Set both `HF_TOKEN` and `HF_REPO_ID`
+to enable automatic output uploads, or pass `--no-upload` to keep runs local.
+See the [environment reference](cli.md#environment-variables).
 
-> [!TIP]
-> **Recommended → interactive TUI**, with guided model + test case selection:
-> ```bash
-> clawbench         # PyPI install
-> uv run clawbench  # source checkout
-> ```
-> Needs an interactive terminal. For pipes / CI / non-TTY, use `clawbench-run` or `clawbench-batch` directly.
+## Run a task
 
-**One task against one model:**
-
-```bash
-clawbench-run test-cases/v2/v2-1033-education-learning-registration-khanacademy your-model
-```
-
-Replace `your-model` with a key from `models/models.yaml`. This V2 task navigates to a Khan Academy lesson and has an active `GET` interception schema. From a source checkout, prefix the command with `uv run`.
-
-Once the container starts, the script prints a **noVNC URL** (e.g. `http://localhost:6080/vnc.html`) — open it to watch the agent operate in real time. If port 6080 is taken, an alternative is chosen automatically. Results land in `./test-output/<model>/<harness>-<case>-<model>-<timestamp>/` with the full five-layer recording.
-
-**A whole corpus:**
+Use `clawbench` for guided selection, or run a single case directly:
 
 ```bash
-clawbench-batch --models your-model --cases-suite v2 --all-cases
+clawbench-run test-cases/v1/886-entertainment-hobbies-experience-topgolf your-provider-model-id
 ```
 
-`your-model` is a key you configured in step 1; `--cases-suite v2` runs the full V2 corpus (swap in `v1-lite` for the 20-task subset). Add `--max-concurrent N` to run tasks in parallel (default 2 locally, 1 with Kernel or Browserbase) and `--harness <name>` to pick an agent. Each task is intercepted and scored by the `deepseek-v4-pro` judge from step 1 — pass `--no-judge` to skip scoring. A `batch-summary.json` plus per-run recordings land under `./test-output/`.
+Replace the model ID with a configured key. Bundled case paths work in an
+installed package too. The default harness is `openclaw`.
 
-Analyze a completed batch's Stage-1/Stage-2 rates, failure taxonomy, per-category results, and self-report gap:
+The first run builds the browser and harness images; later builds reuse
+cached layers. With the local browser, open the printed noVNC URL to watch
+the run. Outputs go to
+`test-output/<model>/<harness>-<case>-<model>-<timestamp>/`.
+For artifacts and provenance, see the [trace cookbook](trace-cookbook.md).
+
+For a human reference run, omit the model:
+
+```bash
+clawbench-run test-cases/v1/886-entertainment-hobbies-experience-topgolf --human
+```
+
+Open the noVNC URL, complete the task, then close the tab to end the session.
+
+## Run a batch
+
+```bash
+clawbench-batch --models your-provider-model-id --cases-suite v2 --all-cases
+```
+
+The batch CLI defaults to V2; select the suite explicitly for reproducible
+commands. Use `--cases-suite v1` for V1 or `--cases-suite v1-lite`
+for the 20-task subset, `--max-concurrent N` for parallelism, and `--dry-run`
+to inspect the job matrix before running. The CLI reference lists
+[all suite selectors and execution options](cli.md#clawbench-batch).
+
+After a run, inspect the summary or generate a report:
 
 ```bash
 clawbench-analyze --runs-dir test-output/batch-<timestamp> --out report.md
 ```
 
-**By hand, to produce a human reference run:**
+The native request judge evaluates intercepted requests. Tasks with a
+placeholder interception rule need separate trajectory evaluation; see the
+[walkthrough](walkthrough.md) and [evaluation guide](../eval/README.md).
 
-```bash
-uv run clawbench-run test-cases/v1/001-daily-life-food-uber-eats --human
-```
+## Choose a harness
 
-Open the noVNC URL, complete the task yourself, then close the tab. You can also leave the session open and let an **external browser agent** drive it while ClawBench records and intercepts.
-
-### 3. Pick a harness
-
-The harness is the agent scaffold that drives the browser; the model is a separate axis. Default is `openclaw`. Select one with `--harness <name>` on `clawbench-run` or `clawbench-batch`.
+The harness drives the browser; the model supplies its reasoning. Select a
+harness with `--harness <name>` on `clawbench-run` or `clawbench-batch`.
 
 | Harness | `--harness` | How it drives the browser | Use it when |
 | --- | --- | --- | --- |
-| [OpenClaw](https://github.com/openclaw/openclaw) | `openclaw` *(default)* | Playwright MCP bridge | You want the reference configuration used by V1 results |
+| [OpenClaw](https://github.com/openclaw/openclaw) | `openclaw` *(default)* | Native browser tools over CDP | Running the default harness |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | `hermes` | Native browser tools over CDP | You want the configuration behind most V2 leaderboard rows |
 | [opencode](https://opencode.ai) | `opencode` | Playwright MCP bridge | Comparing coding-agent scaffolds |
 | [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | `claude-code` | Playwright MCP bridge | Comparing coding-agent scaffolds |
@@ -151,35 +189,16 @@ The harness is the agent scaffold that drives the browser; the model is a separa
 | [claw-code](https://github.com/ultraworkers/claw-code) | `claw-code` | Playwright MCP bridge | Comparing coding-agent scaffolds |
 | [browser-use](https://github.com/browser-use/browser-use) | `browser-use` | Native browser framework, routed via LiteLLM | Comparing a purpose-built web agent |
 | [Pi](https://pi.dev/) | `pi` | Pinned [pi-browser-harness](https://pi.dev/packages/pi-browser-harness) tools over CDP | Read-only tool allowlist, no shell |
+| [WebBrain](../src/clawbench/runtime/harnesses/webbrain/README.md) | `webbrain` | Browser extension with a CDP driver | Testing WebBrain with a local browser and an OpenAI-compatible completions endpoint |
 | — | `random-click` | Random clicks, no model | Establishing a floor baseline |
 | — | `null` | Does nothing | Measuring harness/recording overhead |
 
 Full registry: [`src/clawbench/runtime/harnesses/harnesses.yaml`](../src/clawbench/runtime/harnesses/harnesses.yaml).
 
-### 4. Other browser runtimes and frameworks
+## Other execution options
 
-| I want to… | Where |
-| --- | --- |
-| Use a managed remote browser instead of a local container | [`docs/browser-runtimes.md`](browser-runtimes.md) — Kernel and Browserbase setup, options, and recordings |
-| Run V2 through the Harbor framework (and run it fast) | [`docs/harbor.md`](harbor.md) — conversion, judge wiring, concurrency, troubleshooting |
-| See every CLI command and flag | [`docs/cli.md`](cli.md) |
-
-<details id="develop-from-source">
-<summary><b>Develop from source</b> &nbsp;— clone + <code>./run.sh</code> for contributors</summary>
-
-Prefer the repo checkout if you want to modify the driver, the bundled V1/V2 test cases, or the container build itself.
-
-```bash
-git clone https://github.com/TIGER-AI-Lab/ClawBench.git && cd ClawBench
-cp models/models.example.yaml models/models.yaml   # edit: add your model API keys
-# .env is already provided for PurelyMail; edit only for your own creds or HF upload
-./run.sh                                           # interactive TUI
-uv run clawbench-run \
-  test-cases/v1/001-daily-life-food-uber-eats claude-sonnet-4-6   # single run
-uv run clawbench-run \
-  test-cases/v1/001-daily-life-food-uber-eats --human             # human mode
-```
-
-This path gives you live-reload on `src/`, `src/clawbench/runtime/chrome-extension/`, and all suites under `test-cases/` — useful when iterating on the harness itself.
-
-</details>
+- [Browser runtimes](browser-runtimes.md): remote CDP, Kernel, and Browserbase.
+- [Harbor](harbor.md): convert tasks and run them with Harbor's agents.
+- [EdgeBench / SForge](edgebench.md): export tasks and score results.
+- [ProRL](prorl-rl-env.md): submit RL rollouts through ProRL-Agent-Server.
+- [FAQ](faq.md): task state, artifacts, scoring, and live-site behavior.

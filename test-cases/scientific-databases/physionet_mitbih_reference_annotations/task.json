@@ -1,0 +1,8 @@
+{
+  "instruction": "On PhysioNet, open the MIT-BIH Arrhythmia Database (mitdb, version 1.0.0) and download the reference beat annotation file (100.atr) for full-length record 100. Raw signal files (100.dat), WFDB header files (100.hea), x_mitdb short-segment records, other subject records, and full-dataset ZIP archives do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://physionet\\.org/files/mitdb/1\\.0\\.0/100\\.atr\\?download(?:=1|=true)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

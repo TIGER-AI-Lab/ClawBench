@@ -1,0 +1,8 @@
+{
+  "instruction": "On JASPAR, search for the human CTCF transcription factor binding profile (MA0139), open its first archived version (MA0139.1) rather than the newer default version, and download MA0139.1 in MEME format. JASPAR, PFM, TRANSFAC, binding-sites files, combined multi-version exports, and later versions of MA0139 do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://jaspar\\.elixir\\.no/api/v1/matrix/MA0139\\.1\\.meme/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
