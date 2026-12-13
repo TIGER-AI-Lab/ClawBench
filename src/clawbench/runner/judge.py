@@ -441,9 +441,7 @@ def judge_answer(
     Returns the same dict shape as judge_request (match/reason/judge_model/raw/error).
     """
     run_anchor = format_run_anchor(run_timestamp, run_timezone)
-    user = _build_answer_msg(
-        instruction, answer, judge_context, run_anchor=run_anchor
-    )
+    user = _build_answer_msg(instruction, answer, judge_context, run_anchor=run_anchor)
     verdict = _run_judge(
         model_cfg, judge_model_name, ANSWER_JUDGE_SYSTEM, user, retries
     )
