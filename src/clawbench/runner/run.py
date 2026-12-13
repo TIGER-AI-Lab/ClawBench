@@ -656,6 +656,8 @@ def main():
                         if isinstance(task.get("judge_context"), dict)
                         else None
                     ),
+                    run_timestamp=ts,
+                    run_timezone="UTC",
                 )
                 (output_dir / "judge.json").write_text(
                     json.dumps(judge_result, indent=2, ensure_ascii=False)

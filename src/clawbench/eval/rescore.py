@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import inspect
 import json
 import os
 import sys
@@ -117,6 +118,11 @@ def rescore_one(
     except Exception:
         return out
     instruction = meta.get("instruction", "") or ""
+    from clawbench.runner.judge import format_run_anchor
+
+    run_timestamp = meta.get("timestamp")
+    run_timezone = meta.get("timezone")
+    run_anchor = format_run_anchor(run_timestamp, run_timezone)
     for rubric in rubrics:
         judge_p = run_dir / JUDGE_FILE[rubric]
         if not force:
@@ -124,7 +130,19 @@ def rescore_one(
             if cached is not None:
                 out[rubric] = cached
                 continue
-        verdict = judge_funcs[rubric](model_cfg, judge_model, instruction, intercept)
+        judge_fn = judge_funcs[rubric]
+        params = inspect.signature(judge_fn).parameters
+        accepts_kwargs = any(
+            p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()
+        )
+        extra_kwargs: dict[str, Any] = {}
+        if accepts_kwargs or "run_timestamp" in params:
+            extra_kwargs["run_timestamp"] = run_timestamp
+        if accepts_kwargs or "run_timezone" in params:
+            extra_kwargs["run_timezone"] = run_timezone
+        verdict = judge_fn(
+            model_cfg, judge_model, instruction, intercept, **extra_kwargs
+        )
         if not isinstance(verdict, dict) or type(verdict.get("match")) not in (
             bool,
             type(None),
@@ -134,6 +152,9 @@ def rescore_one(
         verdict["test_case"] = meta.get("test_case")
         verdict["original_intercepted"] = True
         verdict["rubric"] = rubric
+        verdict.setdefault("run_date_anchor", run_anchor)
+        if run_anchor is None:
+            verdict["run_date_anchor_missing"] = True
         _write_verdict(judge_p, verdict)
         out[rubric] = verdict
     return out

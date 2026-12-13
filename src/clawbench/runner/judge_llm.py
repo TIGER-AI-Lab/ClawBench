@@ -28,9 +28,10 @@ import json
 import time
 import urllib.request
 import urllib.error
+from datetime import datetime
 from typing import Any
 
-from clawbench.runner.judge import _coerce_match
+from clawbench.runner.judge import _anchor_text, _coerce_match, format_run_anchor
 
 
 JUDGE_SYSTEM = """You are a lenient evaluator for a web-agent benchmark.
@@ -77,7 +78,11 @@ field from the instruction that the request EXPLICITLY contradicts.
 """
 
 
-def _build_user_msg(instruction: str, intercept: dict[str, Any]) -> str:
+def _build_user_msg(
+    instruction: str,
+    intercept: dict[str, Any],
+    run_anchor: dict[str, str] | None = None,
+) -> str:
     req = intercept.get("request") or {}
     body = req.get("body")
     if isinstance(body, (dict, list)):
@@ -85,6 +90,7 @@ def _build_user_msg(instruction: str, intercept: dict[str, Any]) -> str:
     else:
         body_str = str(body)[:6000] if body is not None else "(empty)"
     return (
+        f"{_anchor_text(run_anchor)}"
         f"INSTRUCTION:\n{instruction}\n\n"
         f"INTERCEPTED REQUEST:\n"
         f"  url: {req.get('url')}\n"
@@ -175,11 +181,18 @@ def _parse_verdict(raw: str) -> tuple[bool | None, str]:
 
 
 def judge_request(
-    model_cfg: dict, judge_model_name: str, instruction: str, intercept: dict[str, Any]
+    model_cfg: dict,
+    judge_model_name: str,
+    instruction: str,
+    intercept: dict[str, Any],
+    *,
+    run_timestamp: str | datetime | None = None,
+    run_timezone: str | None = None,
 ) -> dict[str, Any]:
     """Run a single lenient judge call. Returns dict with keys match/reason/judge_model/raw/error."""
     system = JUDGE_SYSTEM
-    user = _build_user_msg(instruction, intercept)
+    run_anchor = format_run_anchor(run_timestamp, run_timezone)
+    user = _build_user_msg(instruction, intercept, run_anchor=run_anchor)
     api_type = model_cfg.get("api_type", "openai-completions")
     raw = ""
     err = None
@@ -206,19 +219,27 @@ def judge_request(
             err = f"err_{type(e).__name__}: {e}"
             break
     if not raw:
-        return {
+        verdict: dict[str, Any] = {
             "match": None,
             "reason": "",
             "judge_model": judge_model_name,
             "raw": "",
             "error": err,
             "rubric": "lenient",
+            "run_date_anchor": run_anchor,
         }
+        if run_anchor is None:
+            verdict["run_date_anchor_missing"] = True
+        return verdict
     m, reason = _parse_verdict(raw)
-    return {
+    verdict = {
         "match": m,
         "reason": reason,
         "judge_model": judge_model_name,
         "raw": raw[:500],
         "rubric": "lenient",
+        "run_date_anchor": run_anchor,
     }
+    if run_anchor is None:
+        verdict["run_date_anchor_missing"] = True
+    return verdict

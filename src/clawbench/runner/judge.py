@@ -16,8 +16,9 @@ from __future__ import annotations
 
 import json
 import time
-import urllib.request
 import urllib.error
+import urllib.request
+from datetime import UTC, datetime
 from typing import Any
 
 
@@ -64,10 +65,78 @@ def _context_text(judge_context: dict[str, Any] | None) -> str:
     )
 
 
+def format_run_anchor(
+    run_timestamp: str | datetime | None = None,
+    run_timezone: str | None = None,
+) -> dict[str, str] | None:
+    """Normalize a run start timestamp and timezone into a temporal anchor dict.
+
+    Accepts ClawBench's ``YYYYMMDD-HHMMSS`` format (UTC by default), ISO-8601
+    strings, or ``datetime`` instances. Returns ``None`` when missing or
+    unparseable so callers never silently fall back to the current date.
+    """
+    if run_timestamp is None:
+        return None
+    dt: datetime | None = None
+    tz_label = (run_timezone or "").strip() or None
+    if isinstance(run_timestamp, datetime):
+        dt = run_timestamp
+    elif isinstance(run_timestamp, str):
+        raw = run_timestamp.strip()
+        if not raw:
+            return None
+        for fmt in ("%Y%m%d-%H%M%S", "%Y-%m-%d"):
+            try:
+                dt = datetime.strptime(raw, fmt)
+                break
+            except ValueError:
+                continue
+        if dt is None:
+            try:
+                iso = raw[:-1] + "+00:00" if raw.endswith("Z") else raw
+                dt = datetime.fromisoformat(iso)
+            except ValueError:
+                return None
+    else:
+        return None
+
+    if dt.tzinfo is not None:
+        if tz_label is None:
+            tz_label = dt.tzname() or dt.strftime("%z") or "UTC"
+        ts_str = dt.isoformat()
+    else:
+        tz_label = tz_label or "UTC"
+        if tz_label.upper() == "UTC":
+            dt = dt.replace(tzinfo=UTC)
+            ts_str = dt.isoformat().replace("+00:00", "Z")
+        else:
+            ts_str = dt.isoformat()
+
+    return {
+        "date": dt.strftime("%Y-%m-%d"),
+        "weekday": dt.strftime("%A"),
+        "timestamp": ts_str,
+        "timezone": tz_label,
+    }
+
+
+def _anchor_text(run_anchor: dict[str, str] | None) -> str:
+    if not run_anchor:
+        return ""
+    return (
+        "RUN DATE (reference date for any relative date expressions such as "
+        "'today', 'tomorrow', or 'next Saturday'):\n"
+        f"  date: {run_anchor['date']} ({run_anchor['weekday']})\n"
+        f"  timestamp: {run_anchor['timestamp']}\n"
+        f"  timezone: {run_anchor['timezone']}\n\n"
+    )
+
+
 def _build_user_msg(
     instruction: str,
     intercept: dict[str, Any],
     judge_context: dict[str, Any] | None = None,
+    run_anchor: dict[str, str] | None = None,
 ) -> str:
     req = intercept.get("request") or {}
     body = req.get("body")
@@ -76,6 +145,7 @@ def _build_user_msg(
     else:
         body_str = str(body)[:6000] if body is not None else "(empty)"
     return (
+        f"{_anchor_text(run_anchor)}"
         f"INSTRUCTION:\n{instruction}\n\n"
         f"INTERCEPTED REQUEST:\n"
         f"  url: {req.get('url')}\n"
@@ -279,14 +349,21 @@ def judge_request(
     intercept: dict[str, Any],
     *,
     judge_context: dict[str, Any] | None = None,
+    run_timestamp: str | datetime | None = None,
+    run_timezone: str | None = None,
     retries: int = 2,
 ) -> dict[str, Any]:
     """Judge an intercepted HTTP request (Stage-2 for interception-mode tasks).
 
     Returns dict with keys match/reason/judge_model/raw/error.
     """
-    user = _build_user_msg(instruction, intercept, judge_context)
-    return _run_judge(model_cfg, judge_model_name, JUDGE_SYSTEM, user, retries)
+    run_anchor = format_run_anchor(run_timestamp, run_timezone)
+    user = _build_user_msg(instruction, intercept, judge_context, run_anchor=run_anchor)
+    verdict = _run_judge(model_cfg, judge_model_name, JUDGE_SYSTEM, user, retries)
+    verdict["run_date_anchor"] = run_anchor
+    if run_anchor is None:
+        verdict["run_date_anchor_missing"] = True
+    return verdict
 
 
 # Answer/rubric judge — for tasks whose success is a free-text answer or
@@ -327,7 +404,10 @@ ANSWER_CONTEXT_KEYS = (
 
 
 def _build_answer_msg(
-    instruction: str, answer: str, judge_context: dict[str, Any] | None
+    instruction: str,
+    answer: str,
+    judge_context: dict[str, Any] | None,
+    run_anchor: dict[str, str] | None = None,
 ) -> str:
     rubric = ""
     if isinstance(judge_context, dict):
@@ -339,7 +419,10 @@ def _build_answer_msg(
         if pieces:
             rubric = "\n\nRUBRIC:\n" + "\n\n".join(pieces)
     answer_text = (answer or "").strip()[:8000] or "(the agent produced no answer)"
-    return f"INSTRUCTION:\n{instruction}\n\nAGENT ANSWER:\n{answer_text}\n{rubric}\n"
+    return (
+        f"{_anchor_text(run_anchor)}"
+        f"INSTRUCTION:\n{instruction}\n\nAGENT ANSWER:\n{answer_text}\n{rubric}\n"
+    )
 
 
 def judge_answer(
@@ -349,11 +432,22 @@ def judge_answer(
     answer: str,
     *,
     judge_context: dict[str, Any] | None = None,
+    run_timestamp: str | datetime | None = None,
+    run_timezone: str | None = None,
     retries: int = 2,
 ) -> dict[str, Any]:
     """Judge a free-text agent answer/outcome against the instruction (+ rubric).
 
     Returns the same dict shape as judge_request (match/reason/judge_model/raw/error).
     """
-    user = _build_answer_msg(instruction, answer, judge_context)
-    return _run_judge(model_cfg, judge_model_name, ANSWER_JUDGE_SYSTEM, user, retries)
+    run_anchor = format_run_anchor(run_timestamp, run_timezone)
+    user = _build_answer_msg(
+        instruction, answer, judge_context, run_anchor=run_anchor
+    )
+    verdict = _run_judge(
+        model_cfg, judge_model_name, ANSWER_JUDGE_SYSTEM, user, retries
+    )
+    verdict["run_date_anchor"] = run_anchor
+    if run_anchor is None:
+        verdict["run_date_anchor_missing"] = True
+    return verdict
