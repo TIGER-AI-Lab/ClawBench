@@ -13,7 +13,7 @@ import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Callable, Protocol, cast
 
 import yaml
 
@@ -147,16 +147,16 @@ async def stop_wedged_job(
     The second element reports whether that escalation happened, so callers
     can log what actually occurred instead of claiming a clean teardown.
     """
-    for sig in (signal.SIGTERM, signal.SIGKILL):
+    for force in (False, True):
         try:
-            os.killpg(proc.pid, sig)
+            _signal_process_group(proc, force=force)
         except (ProcessLookupError, OSError):
             # The group is already gone, so clawbench-run reached the end of
             # its own cleanup; nothing was escalated past SIGTERM.
             return b"", False
         try:
             stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=grace_s)
-            return stdout or b"", sig is signal.SIGKILL
+            return stdout or b"", force
         except (asyncio.TimeoutError, ProcessLookupError, OSError):
             continue
     return b"", True
@@ -257,6 +257,83 @@ def ts() -> str:
 
 shutdown_event: asyncio.Event | None = None
 running_procs: list[asyncio.subprocess.Process] = []
+_IS_WINDOWS = sys.platform == "win32"
+
+
+def _signal_process_group(proc: _Stoppable, *, force: bool) -> None:
+    """Stop a job's process group, falling back to per-process control.
+
+    POSIX has process groups and both SIGTERM and SIGKILL. Windows has
+    neither `os.killpg` nor `signal.SIGKILL`; terminate() is the closest
+    graceful action and kill() always ends the process.
+    """
+    if _IS_WINDOWS:
+        windows_proc = cast(Any, proc)
+        action = windows_proc.kill if force else windows_proc.terminate
+        action()
+        return
+    killpg = getattr(os, "killpg")
+    killpg(proc.pid, getattr(signal, "SIGKILL") if force else signal.SIGTERM)
+
+
+def _install_signal_module_handlers(
+    loop: asyncio.AbstractEventLoop, on_signal: Callable[[], None]
+) -> Callable[[], None]:
+    """Fallback for event loops that do not implement add_signal_handler."""
+    previous: list[tuple[int, Any]] = []
+
+    def handle_signal(signum: int, frame: Any) -> None:
+        loop.call_soon_threadsafe(on_signal)
+
+    try:
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            previous.append((sig, signal.getsignal(sig)))
+            signal.signal(sig, handle_signal)
+    except (ValueError, OSError):
+        # signal.signal only works on the main thread. Running without
+        # handlers is better than failing a batch in a worker thread.
+        for sig, old_handler in previous:
+            try:
+                signal.signal(sig, old_handler)
+            except (ValueError, OSError):
+                pass
+        return lambda: None
+
+    def restore() -> None:
+        for sig, old_handler in reversed(previous):
+            try:
+                signal.signal(sig, old_handler)
+            except (ValueError, OSError):
+                pass
+
+    return restore
+
+
+def _install_stop_handlers(
+    loop: asyncio.AbstractEventLoop, on_signal: Callable[[], None]
+) -> Callable[[], None]:
+    """Install SIGINT/SIGTERM handlers and return a restore callback.
+
+    asyncio's loop handlers are preferred so the POSIX two-stage Ctrl+C
+    behaviour runs on the loop. Windows ProactorEventLoop raises
+    NotImplementedError; signal.signal runs on the main thread and hops
+    back to the loop to keep that behaviour intact.
+    """
+    installed: list[int] = []
+    try:
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            loop.add_signal_handler(sig, on_signal)
+            installed.append(sig)
+    except (NotImplementedError, RuntimeError):
+        for sig in installed:
+            loop.remove_signal_handler(sig)
+        return _install_signal_module_handlers(loop, on_signal)
+
+    def restore() -> None:
+        for sig in installed:
+            loop.remove_signal_handler(sig)
+
+    return restore
 
 
 class StartupThrottle:
@@ -425,7 +502,7 @@ async def run_job(
                     # Use local `proc` — the inner finally already cleared job.proc.
                     if proc.returncode is None:
                         try:
-                            os.killpg(proc.pid, signal.SIGKILL)
+                            _signal_process_group(proc, force=True)
                         except (ProcessLookupError, OSError):
                             pass
                         if proc in running_procs:
@@ -790,15 +867,14 @@ async def async_main(args: argparse.Namespace) -> int:
             print(f"\n[BATCH] Killing {n_running} running job(s)...")
             for proc in list(running_procs):
                 try:
-                    os.killpg(proc.pid, signal.SIGKILL)
+                    _signal_process_group(proc, force=True)
                 except (ProcessLookupError, OSError):
                     pass
             for t in all_tasks:
                 if not t.done():
                     t.cancel()
 
-    loop.add_signal_handler(signal.SIGINT, on_signal)
-    loop.add_signal_handler(signal.SIGTERM, on_signal)
+    restore_signal_handlers = _install_stop_handlers(loop, on_signal)
 
     throttle = StartupThrottle(args.stagger_delay)
 
@@ -830,16 +906,15 @@ async def async_main(args: argparse.Namespace) -> int:
         for j in jobs
     ]
 
-    results = await asyncio.gather(*all_tasks, return_exceptions=True)
+    try:
+        results = await asyncio.gather(*all_tasks, return_exceptions=True)
+    finally:
+        restore_signal_handlers()
 
     # Mark cancelled jobs as skipped
     for j, r in zip(jobs, results):
         if isinstance(r, asyncio.CancelledError) and j.status == "pending":
             j.status = "skipped"
-
-    # Restore default signal handling for cleanup phase
-    loop.remove_signal_handler(signal.SIGINT)
-    loop.remove_signal_handler(signal.SIGTERM)
 
     elapsed = time.monotonic() - batch_start
     print_summary(jobs, elapsed, args.max_concurrent, browser_runtime)
