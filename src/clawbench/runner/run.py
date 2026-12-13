@@ -630,11 +630,11 @@ def main():
         # task already fails at stage 1 and there's nothing to judge.
         judge_result: dict[str, Any] | None = None
         if intercepted and not args.no_judge and args.judge:
+            from clawbench.runner.judge import format_run_anchor, judge_request
+
             phase = "running_judge"
             step("LLM judge")
             try:
-                from clawbench.runner.judge import judge_request
-
                 # Validated at startup; reload only if that was skipped.
                 if judge_cfg is None:
                     judge_cfg = load_model_config(args.judge)
@@ -656,6 +656,8 @@ def main():
                         if isinstance(task.get("judge_context"), dict)
                         else None
                     ),
+                    run_timestamp=ts,
+                    run_timezone="UTC",
                 )
                 (output_dir / "judge.json").write_text(
                     json.dumps(judge_result, indent=2, ensure_ascii=False)
@@ -670,6 +672,7 @@ def main():
                     "match": None,
                     "reason": f"judge_setup_failed: {e}",
                     "judge_model": args.judge,
+                    "run_date_anchor": format_run_anchor(ts, "UTC"),
                     "raw": None,
                     "error": str(e),
                 }

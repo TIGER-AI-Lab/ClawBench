@@ -183,7 +183,10 @@ def _prepare_run(
     monkeypatch.setattr(
         run_mod,
         "make_run_meta",
-        lambda **kwargs: {"failure_reason": kwargs.get("failure_reason")},
+        lambda **kwargs: {
+            "failure_reason": kwargs.get("failure_reason"),
+            "timestamp": kwargs["ts"],
+        },
     )
     monkeypatch.setattr(
         run_mod,
@@ -249,6 +252,11 @@ def test_judge_failure_after_the_run_still_writes_run_meta(
     assert "judge_setup_failed" in meta["judge"]["reason"]
     assert "went away mid-run" in meta["judge"]["reason"]
     assert meta["pass"] is False
+    expected = judge_mod.format_run_anchor(meta["timestamp"], "UTC")
+    assert expected is not None
+    assert meta["judge"]["run_date_anchor"] == expected
+    saved = json.loads((written[0][0] / "judge.json").read_text())
+    assert saved["run_date_anchor"] == expected
 
 
 def test_judge_mismatch_keeps_exit_code_1_distinct_from_inconclusive(
