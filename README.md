@@ -41,6 +41,7 @@ ClawBench is an open-source benchmark, published in Findings of EMNLP 2026, that
 | <img src="assets/icons/rocket.svg" width="16" height="16" alt=""> Run my model | [Quick start](#quick-start) |
 | <img src="assets/icons/chart-bar.svg" width="16" height="16" alt=""> See scores | [Live leaderboard](https://huggingface.co/spaces/TIGER-Lab/ClawBench) · [Results](#results) |
 | <img src="assets/icons/globe.svg" width="16" height="16" alt=""> Browse the tasks | [Task explorer](https://claw-bench.com/tasks) · [Datasets](#datasets) |
+| <img src="assets/icons/play.svg" width="16" height="16" alt=""> Watch a recorded run | [Run, request, and verdict](docs/demo.md) |
 | <img src="assets/icons/check-double.svg" width="16" height="16" alt=""> Reproduce a score | [Reproduction workflow](docs/reproduce.md) · [Trace cookbook](docs/trace-cookbook.md) |
 | <img src="assets/icons/layer-group.svg" width="16" height="16" alt=""> Understand the benchmark | [Paper](https://arxiv.org/abs/2604.08523) · [FAQ](docs/faq.md) · [How ClawBench compares](docs/comparison.md) |
 | <img src="assets/icons/screwdriver-wrench.svg" width="16" height="16" alt=""> Change the framework or add tasks | [Source layout](src/README.md) · [Contributing](CONTRIBUTING.md) |

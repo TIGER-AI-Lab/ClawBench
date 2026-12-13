@@ -30,6 +30,8 @@
 
 <div align="center">
 
+[查看实跑录像、拦截请求和判定结果](demo.zh-CN.md)。
+
 **ClawBench 是一个开源基准，用于评测 AI browser agent 在日常在线任务上的表现 —— 订酒店、点外卖、投简历、管理邮件 —— 全部在真实网站上进行。V1 位于 `test-cases/v1/`，V2 位于 `test-cases/v2/`。它通过 5 层录制管线和对照人工参考轨迹的 agentic evaluator 衡量端到端任务完成率。按语料、harness 和评分规则划分的结果请见[实时榜单](https://huggingface.co/spaces/TIGER-Lab/ClawBench)。**
 
 <img src="../assets/clawbench_logo.png" alt="ClawBench logo" width="320">

@@ -17,6 +17,7 @@
 
 | Guide | Use it for |
 | --- | --- |
+| [Recorded run](demo.md) | See what an intercepted request and saved judge verdict look like |
 | [Trace cookbook](trace-cookbook.md) | Locate recordings, messages, request logs, and provenance |
 | [Rescore and analyze](cli.md#clawbench-rescore) | Judge saved requests or report on a completed batch |
 | [Results archive](results.md) | Read the V2 OpenClaw, V1 paper, and per-category tables |
