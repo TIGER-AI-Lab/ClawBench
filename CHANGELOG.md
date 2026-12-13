@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 - `clawbench-rescore` retries malformed judge caches, writes replacement verdicts atomically, and reports incomplete rescoring as an error.
+- `clawbench-batch` falls back to `signal.signal` when the event loop cannot install signal handlers, and stops child processes without `os.killpg` or `SIGKILL`, so `Ctrl+C` no longer aborts before job startup on Windows.
 
 ## [v0.11.0]
 ### Added
