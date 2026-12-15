@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "task_id": 640011,
+    "metaclass": "legal-research",
+    "class": "case-law-search",
+    "description": "Search Supreme Court opinions for \"qualified immunity\", 2020 to 2022, newest first",
+    "sites_involved": [
+      "www.courtlistener.com"
+    ],
+    "platform": "courtlistener",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    },
+    "source": "CourtListener",
+    "skills": [
+      "court filter",
+      "date filed range",
+      "exact phrase",
+      "sort order"
+    ]
+  },
+  "instruction": "Open https://www.courtlistener.com/. Search case law opinions for the exact phrase \"qualified immunity\" (in quotes), limited to the Supreme Court of the United States, filed from January 1, 2020 through December 31, 2022, sorted by date filed with the newest first. Oral arguments, RECAP dockets, other courts, and relevance ordering do not qualify; the outcome is that search request.",
+  "eval_schema": {
+    "url_pattern": "^(?![^#]*[?&]type=[^#]*&type=)(?![^#]*[?&]court=[^#]*&court=)(?![^#]*[?&]filed_after=[^#]*&filed_after=)(?![^#]*[?&]filed_before=[^#]*&filed_before=)(?![^#]*[?&]order_by=[^#]*&order_by=)(?![^#]*[?&]q=[^#]*&q=)(?=[^#]*[?&]type=o(?:&|#|$))(?=[^#]*[?&]court=scotus(?:&|#|$))(?=[^#]*[?&]q=(?:%22|\\\")qualified(?:\\+|%20| )immunity(?:%22|\\\")(?:&|#|$))(?=[^#]*[?&]filed_after=(?:01(?:/|%2F)01(?:/|%2F)2020|2020-01-01)(?:&|#|$))(?=[^#]*[?&]filed_before=(?:12(?:/|%2F)31(?:/|%2F)2022|2022-12-31)(?:&|#|$))(?=[^#]*[?&]order_by=dateFiled(?:\\+|%20| )desc(?:&|#|$))https://www\\.courtlistener\\.com/\\?",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

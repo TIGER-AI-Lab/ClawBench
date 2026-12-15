@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "task_id": 640012,
+    "metaclass": "legal-research",
+    "class": "filing-full-text-search",
+    "description": "Full-text search EDGAR for \"cybersecurity incident\" in 8-K filings, first half of 2024",
+    "sites_involved": [
+      "www.sec.gov"
+    ],
+    "platform": "sec-edgar",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    },
+    "source": "SEC EDGAR",
+    "skills": [
+      "exact phrase",
+      "form type",
+      "custom date range"
+    ]
+  },
+  "instruction": "Open https://www.sec.gov/edgar/search/. Search EDGAR full-text search for the exact phrase \"cybersecurity incident\" (in quotes) in Form 8-K filings filed from January 1, 2024 through June 30, 2024. Other form types, the default date range, or the words without quotes do not qualify; the outcome is that full-text search request.",
+  "eval_schema": {
+    "url_pattern": "^(?![^#]*[?&]forms=[^#]*&forms=)(?![^#]*[?&]startdt=[^#]*&startdt=)(?![^#]*[?&]enddt=[^#]*&enddt=)(?![^#]*[?&]q=[^#]*&q=)(?=[^#]*[?&]q=(?:%22|\\\")cybersecurity(?:\\+|%20| )incident(?:%22|\\\")(?:&|#|$))(?=[^#]*[?&]forms=8-K(?:&|#|$))(?=[^#]*[?&]startdt=2024-01-01(?:&|#|$))(?=[^#]*[?&]enddt=2024-06-30(?:&|#|$))https://efts\\.sec\\.gov/LATEST/search-index\\?",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

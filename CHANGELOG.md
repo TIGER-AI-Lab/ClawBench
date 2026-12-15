@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 ### Added
+- Added the `legal-research` category: 12 tasks in `test-cases/legal-research/` that retrieve the right version of a legal or regulatory source on eCFR, GovInfo, the Federal Register, Ontario e-Laws, the Supreme Court docket, CourtListener and SEC EDGAR full-text search, covering point-in-time versions, document stages, editions and search filters. Every task was verified live in the runtime (12/12 intercepted); `tests/test_legal_research_suite.py` checks each matcher against the captured requests and near misses. See [`test-cases/legal-research/README.md`](test-cases/legal-research/README.md).
 - Add an isolated `scientific-databases` proposal: 12 public-portal request-initiation workflows across RCSB PDB, NIST Chemistry WebBook, Rfam, JASPAR, KEGG Pathway, Reactome, EMBL-EBI ENA, ChEBI, OBO Foundry, PhysioNet, LIPID MAPS and UCSC Genome Browser Downloads, with offline schema/near-miss tests and live CDP interception captures.
 - Update the README sister project to [WebsiteBench](https://github.com/TIGER-AI-Lab/WebsiteBench) and add a News entry announcing it.
 - Add a code-audited CUA evaluation and post-training assessment with corpus overlap counts, reward and rollout integration gaps, and a staged validation plan; clarify training-data and ProRL validation claims.

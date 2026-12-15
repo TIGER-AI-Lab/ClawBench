@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "task_id": 640007,
+    "metaclass": "legal-research",
+    "class": "filtered-document-search",
+    "description": "Search the Federal Register for 2023 EPA final rules about PFAS",
+    "sites_involved": [
+      "www.federalregister.gov"
+    ],
+    "platform": "federalregister",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    },
+    "source": "Federal Register",
+    "skills": [
+      "agency filter",
+      "document type",
+      "publication date range"
+    ]
+  },
+  "instruction": "Open https://www.federalregister.gov/. Search Federal Register documents for the term PFAS, limited to final rules (the Rule document type only, not proposed rules or notices) from the Environmental Protection Agency, published in 2023. The outcome is the search request with all three filters applied.",
+  "eval_schema": {
+    "url_pattern": "^(?![^#]*[?&]conditions(?:\\[|%5B)type(?:\\]|%5D)(?:\\[|%5B)(?:\\]|%5D)=(?!RULE(?:&|#|$)|(?:&|#|$)))(?![^#]*[?&]conditions(?:\\[|%5B)agencies(?:\\]|%5D)(?:\\[|%5B)(?:\\]|%5D)=(?!environmental-protection-agency(?:&|#|$)|(?:&|#|$)))(?=[^#]*[?&]conditions(?:\\[|%5B)type(?:\\]|%5D)(?:\\[|%5B)(?:\\]|%5D)=RULE(?:&|#|$))(?=[^#]*[?&]conditions(?:\\[|%5B)agencies(?:\\]|%5D)(?:\\[|%5B)(?:\\]|%5D)=environmental-protection-agency(?:&|#|$))(?=[^#]*[?&]conditions(?:\\[|%5B)term(?:\\]|%5D)=(?:%22|\\\")?PFAS(?:%22|\\\")?(?:&|#|$))(?:(?=[^#]*[?&]conditions(?:\\[|%5B)publication_date(?:\\]|%5D)(?:\\[|%5B)year(?:\\]|%5D)=2023(?:&|#|$))|(?=[^#]*[?&]conditions(?:\\[|%5B)publication_date(?:\\]|%5D)(?:\\[|%5B)gte(?:\\]|%5D)=(?:01(?:/|%2F)01(?:/|%2F)2023|2023-01-01)(?:&|#|$))(?=[^#]*[?&]conditions(?:\\[|%5B)publication_date(?:\\]|%5D)(?:\\[|%5B)lte(?:\\]|%5D)=(?:12(?:/|%2F)31(?:/|%2F)2023|2023-12-31)(?:&|#|$)))https://www\\.federalregister\\.gov/documents/search\\?",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

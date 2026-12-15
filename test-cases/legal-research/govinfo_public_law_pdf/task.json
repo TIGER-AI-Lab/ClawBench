@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "task_id": 640004,
+    "metaclass": "legal-research",
+    "class": "public-law-vs-bill",
+    "description": "Download Public Law 117-167 (CHIPS and Science Act)",
+    "sites_involved": [
+      "www.govinfo.gov"
+    ],
+    "platform": "govinfo",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    },
+    "source": "GovInfo",
+    "skills": [
+      "public law vs enrolled bill vs Statutes at Large"
+    ]
+  },
+  "instruction": "Open https://www.govinfo.gov/. Download the PDF of Public Law 117-167, the CHIPS and Science Act, from the Public and Private Laws collection. The enrolled bill (H.R. 4346), its Statutes at Large pages, and the HTML or text versions do not qualify. A saved file is not required; the outcome is initiation of the public law PDF download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.govinfo\\.gov/content/pkg/PLAW-117publ167/pdf/PLAW-117publ167\\.pdf/?(?:[?#].*)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

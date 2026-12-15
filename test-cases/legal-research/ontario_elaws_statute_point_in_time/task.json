@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "task_id": 640008,
+    "metaclass": "legal-research",
+    "class": "point-in-time-statute",
+    "description": "Open Ontario's Municipal Freedom of Information and Protection of Privacy Act as in force on January 1, 2020",
+    "sites_involved": [
+      "www.ontario.ca"
+    ],
+    "platform": "ontario-elaws",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    },
+    "source": "Ontario e-Laws",
+    "skills": [
+      "point-in-time version",
+      "consolidation periods"
+    ]
+  },
+  "instruction": "Open https://www.ontario.ca/laws. Open the consolidated version of Ontario's Municipal Freedom of Information and Protection of Privacy Act, R.S.O. 1990, c. M.56, that was in force on January 1, 2020. The current version and other consolidation periods do not qualify; the outcome is opening that version.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ontario\\.ca/laws/(?:api/v2/legislation/en/doc-search/)?statute/90m56/v26/?(?:[?#].*)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,122 @@
+{
+  "courtlistener_supreme_court_opinion_search": {
+    "run": "human-courtlistener_supreme_court_opinion_search-human-20261215-113434",
+    "intercepted": true,
+    "interception_sha256": "ecb94c611a631d525c637d6110c2bae78240f8fcf2494f0228b81687f7c8399a",
+    "request": {
+      "method": "GET",
+      "url": "https://www.courtlistener.com/?q=%22qualified%20immunity%22&type=o&order_by=dateFiled%20desc&stat_Published=on&filed_after=01%2F01%2F2020&filed_before=12%2F31%2F2022&court=scotus",
+      "body": null
+    }
+  },
+  "ecfr_compare_two_dates": {
+    "run": "human-ecfr_compare_two_dates-human-20261215-113530",
+    "intercepted": true,
+    "interception_sha256": "c915152ad849ce9e17310f2db98152b44527f0af3fff5d2dfbd61dee50e6504a",
+    "request": {
+      "method": "GET",
+      "url": "https://www.ecfr.gov/compare/2024-12-31/to/2024-01-01/title-29/subtitle-B/chapter-XVII/part-1910/section-1910.1200?complete=true&view_mode=enhanced",
+      "body": null
+    }
+  },
+  "ecfr_section_point_in_time": {
+    "run": "human-ecfr_section_point_in_time-human-20261215-113630",
+    "intercepted": true,
+    "interception_sha256": "4d6fb1f8b19c20bf0394c8d492742143f53cafc57358be18d88e9f8895bef9ff",
+    "request": {
+      "method": "GET",
+      "url": "https://www.ecfr.gov/on/2019-01-01/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9",
+      "body": null
+    }
+  },
+  "federal_register_filtered_search": {
+    "run": "human-federal_register_filtered_search-human-20261215-113725",
+    "intercepted": true,
+    "interception_sha256": "fb19745b9831f897bd545d1bab29b6536f40827a317ddb1527a694783b262eea",
+    "request": {
+      "method": "GET",
+      "url": "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=PFAS&conditions%5Btype%5D%5B%5D=&conditions%5Btype%5D%5B%5D=RULE&conditions%5Bagencies%5D%5B%5D=&conditions%5Bagencies%5D%5B%5D=environmental-protection-agency&publication_date_pubdates=year&conditions%5Bpublication_date%5D%5Byear%5D=2023&conditions%5Beffective_date%5D%5Bis%5D=&conditions%5Beffective_date%5D%5Byear%5D=&conditions%5Beffective_date%5D%5Bgte%5D=&conditions%5Beffective_date%5D%5Blte%5D=&conditions%5Bcomment_date%5D%5Bis%5D=&conditions%5Bcomment_date%5D%5Byear%5D=&conditions%5Bcomment_date%5D%5Bgte%5D=&conditions%5Bcomment_date%5D%5Blte%5D=&conditions%5Bdocket_id%5D=&conditions%5Bregulation_id_number%5D=&conditions%5Bsignificant%5D=&conditions%5Bsmall_entity_ids%5D%5B%5D=&conditions%5Bcfr%5D%5Btitle%5D=&conditions%5Bcfr%5D%5Bpart%5D=&conditions%5Bnear%5D%5Blocation%5D=&conditions%5Bnear%5D%5Bwithin%5D=25&conditions%5Bsearch_type_id%5D=3&button=",
+      "body": null
+    }
+  },
+  "federal_register_printed_rule_pdf": {
+    "run": "human-federal_register_printed_rule_pdf-human-20261215-113820",
+    "intercepted": true,
+    "interception_sha256": "eec6017322b5ed0f7593de9f1e383d3e2d9ded7d60418dc295fb3448335b0822",
+    "request": {
+      "method": "GET",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-26/pdf/2024-07773.pdf",
+      "body": null
+    }
+  },
+  "govinfo_bill_as_introduced_pdf": {
+    "run": "human-govinfo_bill_as_introduced_pdf-human-20261215-113919",
+    "intercepted": true,
+    "interception_sha256": "1afa49371087146ed38bc8d608125bd1ab8ac8df7c710675d2409f65dca702b7",
+    "request": {
+      "method": "GET",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-117hr3684ih/pdf/BILLS-117hr3684ih.pdf",
+      "body": null
+    }
+  },
+  "govinfo_cfr_annual_edition_part_pdf": {
+    "run": "human-govinfo_cfr_annual_edition_part_pdf-human-20261215-114011",
+    "intercepted": true,
+    "interception_sha256": "00f5114ac8fef48f353c096316d75aecd19d21d2ee80d21966f7c194d570c813",
+    "request": {
+      "method": "GET",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2020-title21-vol2/pdf/CFR-2020-title21-vol2-part101.pdf",
+      "body": null
+    }
+  },
+  "govinfo_public_law_pdf": {
+    "run": "human-govinfo_public_law_pdf-human-20261215-114116",
+    "intercepted": true,
+    "interception_sha256": "6e74930ce9f945dc2cff0a5ca4ae9b83645c5f1a8884656e5737e86e1cecf379",
+    "request": {
+      "method": "GET",
+      "url": "https://www.govinfo.gov/content/pkg/PLAW-117publ167/pdf/PLAW-117publ167.pdf",
+      "body": null
+    }
+  },
+  "ontario_elaws_statute_point_in_time": {
+    "run": "human-ontario_elaws_statute_point_in_time-human-20261215-114226",
+    "intercepted": true,
+    "interception_sha256": "65c22f05fb82c0bc22e9edd47123e1b610542e7a4362eb3e27235ee6ac631458",
+    "request": {
+      "method": "GET",
+      "url": "https://www.ontario.ca/laws/statute/90m56/v26",
+      "body": null
+    }
+  },
+  "ontario_elaws_version_period_boundary": {
+    "run": "human-ontario_elaws_version_period_boundary-human-20261215-114328",
+    "intercepted": true,
+    "interception_sha256": "b4fd81e63837002c80b67772e3ddcdcd402cb9fb16b1e4f679c65d91f2fceb9f",
+    "request": {
+      "method": "GET",
+      "url": "https://www.ontario.ca/laws/statute/06r17/v31",
+      "body": null
+    }
+  },
+  "sec_edgar_full_text_search": {
+    "run": "human-sec_edgar_full_text_search-human-20261215-172518",
+    "intercepted": true,
+    "interception_sha256": "37f268fc4221be91af98a8b747690536f770e1f7ef37f7bc2c3e77c5b418d15f",
+    "request": {
+      "method": "GET",
+      "url": "https://efts.sec.gov/LATEST/search-index?q=%22cybersecurity%20incident%22&dateRange=custom&category=custom&startdt=2024-01-01&enddt=2024-06-30&forms=8-K",
+      "body": null
+    }
+  },
+  "supreme_court_docket_by_number": {
+    "run": "human-supreme_court_docket_by_number-human-20261215-114759",
+    "intercepted": true,
+    "interception_sha256": "20976f22c3319ecf312efe8049f281786df30f207b74435c4ac5761813ea9817",
+    "request": {
+      "method": "GET",
+      "url": "https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/22-451.html",
+      "body": null
+    }
+  }
+}

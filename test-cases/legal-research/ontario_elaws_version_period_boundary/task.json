@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "task_id": 640009,
+    "metaclass": "legal-research",
+    "class": "point-in-time-boundary",
+    "description": "Open Ontario's Residential Tenancies Act, 2006 as in force on January 1, 2018",
+    "sites_involved": [
+      "www.ontario.ca"
+    ],
+    "platform": "ontario-elaws",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    },
+    "source": "Ontario e-Laws",
+    "skills": [
+      "point-in-time version",
+      "period boundary"
+    ]
+  },
+  "instruction": "Open https://www.ontario.ca/laws. Open the consolidated version of Ontario's Residential Tenancies Act, 2006, S.O. 2006, c. 17, that was in force on January 1, 2018. Read the consolidation periods carefully: the version that ends on December 31, 2017, the current version, and other periods do not qualify; the outcome is opening the version in force on that day.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ontario\\.ca/laws/(?:api/v2/legislation/en/doc-search/)?statute/06r17/v31/?(?:[?#].*)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

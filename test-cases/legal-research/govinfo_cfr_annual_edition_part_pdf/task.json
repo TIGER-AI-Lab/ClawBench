@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "task_id": 640003,
+    "metaclass": "legal-research",
+    "class": "official-annual-edition",
+    "description": "Download 21 CFR part 101 from the 2020 annual edition of the CFR",
+    "sites_involved": [
+      "www.govinfo.gov"
+    ],
+    "platform": "govinfo",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    },
+    "source": "GovInfo",
+    "skills": [
+      "annual edition vs eCFR",
+      "volume lookup"
+    ]
+  },
+  "instruction": "Open https://www.govinfo.gov/. Download the PDF of 21 CFR part 101 (Food Labeling) from the official 2020 annual edition of the Code of Federal Regulations. The eCFR, other years, the whole volume, and individual sections do not qualify. A saved file is not required; the outcome is initiation of that part's PDF download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.govinfo\\.gov/content/pkg/CFR-2020-title21-vol2/pdf/CFR-2020-title21-vol2-part101\\.pdf/?(?:[?#].*)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
