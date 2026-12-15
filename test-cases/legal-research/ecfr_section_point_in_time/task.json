@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "task_id": 640001,
+    "metaclass": "legal-research",
+    "class": "point-in-time-regulation",
+    "description": "Open 21 CFR 101.9 as in effect on January 1, 2019",
+    "sites_involved": [
+      "www.ecfr.gov"
+    ],
+    "platform": "ecfr",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    },
+    "source": "eCFR",
+    "skills": [
+      "point-in-time version",
+      "section vs part"
+    ]
+  },
+  "instruction": "Open https://www.ecfr.gov/. Open 21 CFR 101.9 (Nutrition labeling of food) as it was in effect on January 1, 2019, using eCFR's point-in-time view. The current version, any other date, and the whole of part 101 do not qualify; the outcome is opening that section's January 1, 2019 version.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ecfr\\.gov/on/2019-01-01/title-21(?:/(?:subtitle|chapter|subchapter|part|subpart)-[^/?#]+)*/section-101\\.9/?(?:[?#].*)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

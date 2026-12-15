@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "task_id": 640002,
+    "metaclass": "legal-research",
+    "class": "regulation-redline",
+    "description": "Compare 29 CFR 1910.1200 between January 1, 2024 and December 31, 2024",
+    "sites_involved": [
+      "www.ecfr.gov"
+    ],
+    "platform": "ecfr",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    },
+    "source": "eCFR",
+    "skills": [
+      "date comparison",
+      "section lookup"
+    ]
+  },
+  "instruction": "Open https://www.ecfr.gov/. Use eCFR's Compare Dates feature to compare 29 CFR 1910.1200 (Hazard communication) as in effect on January 1, 2024 with its version of December 31, 2024. A single-date view, the current version, or other dates do not qualify; the outcome is opening the comparison of that section between those two dates.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ecfr\\.gov/compare/(?:2024-12-31/to/2024-01-01|2024-01-01/to/2024-12-31)/title-29(?:/(?:subtitle|chapter|subchapter|part|subpart)-[^/?#]+)*/section-1910\\.1200/?(?:[?#].*)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "task_id": 640010,
+    "metaclass": "legal-research",
+    "class": "case-docket",
+    "description": "Open the Supreme Court docket for Loper Bright Enterprises v. Raimondo, No. 22-451",
+    "sites_involved": [
+      "www.supremecourt.gov"
+    ],
+    "platform": "supremecourt",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    },
+    "source": "Supreme Court of the United States",
+    "skills": [
+      "docket search",
+      "companion case disambiguation"
+    ]
+  },
+  "instruction": "Open https://www.supremecourt.gov/. Use the docket search to open the docket for Loper Bright Enterprises v. Raimondo, No. 22-451. The companion case Relentless, Inc. v. Department of Commerce (No. 22-1219), the opinion PDF, and the oral argument pages do not qualify; the outcome is opening the No. 22-451 docket.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.supremecourt\\.gov/(?:search\\.aspx\\?filename=)?/?docket/docketfiles/html/public/22-451\\.html/?(?:[?#].*)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

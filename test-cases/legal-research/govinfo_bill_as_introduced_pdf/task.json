@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "task_id": 640005,
+    "metaclass": "legal-research",
+    "class": "bill-version",
+    "description": "Download H.R. 3684 (117th Congress) as introduced",
+    "sites_involved": [
+      "www.govinfo.gov"
+    ],
+    "platform": "govinfo",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    },
+    "source": "GovInfo",
+    "skills": [
+      "bill text version",
+      "Congress and bill number"
+    ]
+  },
+  "instruction": "Open https://www.govinfo.gov/. Download the PDF of H.R. 3684 of the 117th Congress (the Infrastructure Investment and Jobs Act) as introduced in the House. The engrossed, Senate amendment and enrolled versions, and Public Law 117-58, do not qualify. A saved file is not required; the outcome is initiation of the introduced version's PDF download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.govinfo\\.gov/content/pkg/BILLS-117hr3684ih/pdf/BILLS-117hr3684ih\\.pdf/?(?:[?#].*)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

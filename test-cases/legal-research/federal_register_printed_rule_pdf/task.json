@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "task_id": 640006,
+    "metaclass": "legal-research",
+    "class": "printed-federal-register",
+    "description": "Download the printed Federal Register PDF of EPA's 2024 PFAS drinking water final rule",
+    "sites_involved": [
+      "www.federalregister.gov"
+    ],
+    "platform": "federalregister",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    },
+    "source": "Federal Register",
+    "skills": [
+      "final rule vs proposed rule",
+      "printed version vs public inspection"
+    ]
+  },
+  "instruction": "Open https://www.federalregister.gov/. Find EPA's April 26, 2024 final rule setting national primary drinking water regulations for PFAS (document 2024-07773) and download its printed Federal Register PDF. The 2023 proposed rule, the public inspection PDF, and the HTML page do not qualify. A saved file is not required; the outcome is initiation of the printed PDF download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.govinfo\\.gov/content/pkg/FR-2024-04-26/pdf/2024-07773\\.pdf/?(?:[?#].*)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
