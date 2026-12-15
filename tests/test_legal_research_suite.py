@@ -157,7 +157,10 @@ def test_ecfr_point_in_time_rejects_near_misses(url: str) -> None:
 
 def test_ecfr_compare_accepts_either_order() -> None:
     url = captured_url("ecfr_compare_two_dates")
-    assert match("ecfr_compare_two_dates", swap(url, "2024-12-31/to/2024-01-01", "2024-01-01/to/2024-12-31"))
+    assert match(
+        "ecfr_compare_two_dates",
+        swap(url, "2024-12-31/to/2024-01-01", "2024-01-01/to/2024-12-31"),
+    )
 
 
 @pytest.mark.parametrize(
@@ -170,7 +173,9 @@ def test_ecfr_compare_accepts_either_order() -> None:
     ],
 )
 def test_ecfr_compare_rejects_near_misses(old: str, new: str) -> None:
-    assert not match("ecfr_compare_two_dates", swap(captured_url("ecfr_compare_two_dates"), old, new))
+    assert not match(
+        "ecfr_compare_two_dates", swap(captured_url("ecfr_compare_two_dates"), old, new)
+    )
 
 
 # --------------------------------------------------------------------------
@@ -179,30 +184,62 @@ def test_ecfr_compare_rejects_near_misses(old: str, new: str) -> None:
 
 DOCS = {
     "govinfo_cfr_annual_edition_part_pdf": [
-        ("CFR-2020-title21-vol2/pdf/CFR-2020-title21-vol2-part101.pdf", "CFR-2021-title21-vol2/pdf/CFR-2021-title21-vol2-part101.pdf"),
+        (
+            "CFR-2020-title21-vol2/pdf/CFR-2020-title21-vol2-part101.pdf",
+            "CFR-2021-title21-vol2/pdf/CFR-2021-title21-vol2-part101.pdf",
+        ),
         ("CFR-2020-title21-vol2-part101.pdf", "CFR-2020-title21-vol2.pdf"),
         ("CFR-2020-title21-vol2-part101.pdf", "CFR-2020-title21-vol2-sec101-9.pdf"),
-        ("/pdf/CFR-2020-title21-vol2-part101.pdf", "/xml/CFR-2020-title21-vol2-part101.xml"),
+        (
+            "/pdf/CFR-2020-title21-vol2-part101.pdf",
+            "/xml/CFR-2020-title21-vol2-part101.xml",
+        ),
     ],
     "govinfo_public_law_pdf": [
-        ("PLAW-117publ167/pdf/PLAW-117publ167.pdf", "BILLS-117hr4346enr/pdf/BILLS-117hr4346enr.pdf"),
-        ("PLAW-117publ167/pdf/PLAW-117publ167.pdf", "PLAW-117publ167/html/PLAW-117publ167.htm"),
-        ("PLAW-117publ167/pdf/PLAW-117publ167.pdf", "PLAW-117publ169/pdf/PLAW-117publ169.pdf"),
+        (
+            "PLAW-117publ167/pdf/PLAW-117publ167.pdf",
+            "BILLS-117hr4346enr/pdf/BILLS-117hr4346enr.pdf",
+        ),
+        (
+            "PLAW-117publ167/pdf/PLAW-117publ167.pdf",
+            "PLAW-117publ167/html/PLAW-117publ167.htm",
+        ),
+        (
+            "PLAW-117publ167/pdf/PLAW-117publ167.pdf",
+            "PLAW-117publ169/pdf/PLAW-117publ169.pdf",
+        ),
     ],
     "govinfo_bill_as_introduced_pdf": [
-        ("BILLS-117hr3684ih/pdf/BILLS-117hr3684ih.pdf", "BILLS-117hr3684enr/pdf/BILLS-117hr3684enr.pdf"),
-        ("BILLS-117hr3684ih/pdf/BILLS-117hr3684ih.pdf", "BILLS-117hr3684eh/pdf/BILLS-117hr3684eh.pdf"),
-        ("BILLS-117hr3684ih/pdf/BILLS-117hr3684ih.pdf", "BILLS-117hr3684eas/pdf/BILLS-117hr3684eas.pdf"),
-        ("BILLS-117hr3684ih/pdf/BILLS-117hr3684ih.pdf", "PLAW-117publ58/pdf/PLAW-117publ58.pdf"),
+        (
+            "BILLS-117hr3684ih/pdf/BILLS-117hr3684ih.pdf",
+            "BILLS-117hr3684enr/pdf/BILLS-117hr3684enr.pdf",
+        ),
+        (
+            "BILLS-117hr3684ih/pdf/BILLS-117hr3684ih.pdf",
+            "BILLS-117hr3684eh/pdf/BILLS-117hr3684eh.pdf",
+        ),
+        (
+            "BILLS-117hr3684ih/pdf/BILLS-117hr3684ih.pdf",
+            "BILLS-117hr3684eas/pdf/BILLS-117hr3684eas.pdf",
+        ),
+        (
+            "BILLS-117hr3684ih/pdf/BILLS-117hr3684ih.pdf",
+            "PLAW-117publ58/pdf/PLAW-117publ58.pdf",
+        ),
     ],
     "federal_register_printed_rule_pdf": [
         ("FR-2024-04-26/pdf/2024-07773.pdf", "FR-2023-03-29/pdf/2023-05471.pdf"),
-        ("https://www.govinfo.gov/content/pkg/FR-2024-04-26/pdf/2024-07773.pdf", "https://public-inspection.federalregister.gov/2024-07773.pdf"),
+        (
+            "https://www.govinfo.gov/content/pkg/FR-2024-04-26/pdf/2024-07773.pdf",
+            "https://public-inspection.federalregister.gov/2024-07773.pdf",
+        ),
     ],
 }
 
 
-@pytest.mark.parametrize("name,old,new", [(n, o, w) for n, pairs in DOCS.items() for o, w in pairs])
+@pytest.mark.parametrize(
+    "name,old,new", [(n, o, w) for n, pairs in DOCS.items() for o, w in pairs]
+)
 def test_document_tasks_reject_sibling_documents(name: str, old: str, new: str) -> None:
     assert not match(name, swap(captured_url(name), old, new))
 
@@ -226,8 +263,10 @@ FR_RAW = (
     "url",
     [
         FR_RAW + "&conditions[publication_date][year]=2023",
-        FR_RAW + "&conditions[publication_date][gte]=01/01/2023&conditions[publication_date][lte]=12/31/2023",
-        FR_RAW + "&conditions[publication_date][lte]=12%2F31%2F2023&conditions[publication_date][gte]=01%2F01%2F2023",
+        FR_RAW
+        + "&conditions[publication_date][gte]=01/01/2023&conditions[publication_date][lte]=12/31/2023",
+        FR_RAW
+        + "&conditions[publication_date][lte]=12%2F31%2F2023&conditions[publication_date][gte]=01%2F01%2F2023",
     ],
 )
 def test_federal_register_search_accepts_equivalent_date_forms(url: str) -> None:
@@ -245,11 +284,17 @@ def test_federal_register_search_accepts_equivalent_date_forms(url: str) -> None
     ],
 )
 def test_federal_register_search_rejects_a_wrong_filter(old: str, new: str) -> None:
-    assert not match("federal_register_filtered_search", swap(captured_url("federal_register_filtered_search"), old, new))
+    assert not match(
+        "federal_register_filtered_search",
+        swap(captured_url("federal_register_filtered_search"), old, new),
+    )
 
 
 def test_federal_register_search_rejects_an_extra_document_type() -> None:
-    url = captured_url("federal_register_filtered_search") + "&conditions%5Btype%5D%5B%5D=PRORULE"
+    url = (
+        captured_url("federal_register_filtered_search")
+        + "&conditions%5Btype%5D%5B%5D=PRORULE"
+    )
     assert not match("federal_register_filtered_search", url)
 
 
@@ -267,20 +312,44 @@ def test_federal_register_search_rejects_an_extra_document_type() -> None:
 )
 def test_elaws_accepts_page_and_api_request(name: str, path: str) -> None:
     assert match(name, f"https://www.ontario.ca/laws/statute/{path}")
-    assert match(name, f"https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/statute/{path}")
+    assert match(
+        name,
+        f"https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/statute/{path}",
+    )
 
 
 @pytest.mark.parametrize(
     "name,url",
     [
-        ("ontario_elaws_statute_point_in_time", "https://www.ontario.ca/laws/statute/90m56"),
-        ("ontario_elaws_statute_point_in_time", "https://www.ontario.ca/laws/statute/90m56/v25"),
-        ("ontario_elaws_statute_point_in_time", "https://www.ontario.ca/laws/statute/90m56/v260"),
-        ("ontario_elaws_statute_point_in_time", "https://www.ontario.ca/laws/statute/90f31/v26"),
+        (
+            "ontario_elaws_statute_point_in_time",
+            "https://www.ontario.ca/laws/statute/90m56",
+        ),
+        (
+            "ontario_elaws_statute_point_in_time",
+            "https://www.ontario.ca/laws/statute/90m56/v25",
+        ),
+        (
+            "ontario_elaws_statute_point_in_time",
+            "https://www.ontario.ca/laws/statute/90m56/v260",
+        ),
+        (
+            "ontario_elaws_statute_point_in_time",
+            "https://www.ontario.ca/laws/statute/90f31/v26",
+        ),
         # v30 ends on December 31, 2017, the day before the requested date
-        ("ontario_elaws_version_period_boundary", "https://www.ontario.ca/laws/statute/06r17/v30"),
-        ("ontario_elaws_version_period_boundary", "https://www.ontario.ca/laws/statute/06r17/v32"),
-        ("ontario_elaws_version_period_boundary", "https://www.ontario.ca/laws/statute/06r17"),
+        (
+            "ontario_elaws_version_period_boundary",
+            "https://www.ontario.ca/laws/statute/06r17/v30",
+        ),
+        (
+            "ontario_elaws_version_period_boundary",
+            "https://www.ontario.ca/laws/statute/06r17/v32",
+        ),
+        (
+            "ontario_elaws_version_period_boundary",
+            "https://www.ontario.ca/laws/statute/06r17",
+        ),
     ],
 )
 def test_elaws_rejects_other_versions(name: str, url: str) -> None:
@@ -295,9 +364,18 @@ def test_elaws_rejects_other_versions(name: str, url: str) -> None:
 @pytest.mark.parametrize(
     "url,ok",
     [
-        ("https://www.supremecourt.gov/docket/docketfiles/html/public/22-451.html", True),
-        ("https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/22-1219.html", False),
-        ("https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/22-4510.html", False),
+        (
+            "https://www.supremecourt.gov/docket/docketfiles/html/public/22-451.html",
+            True,
+        ),
+        (
+            "https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/22-1219.html",
+            False,
+        ),
+        (
+            "https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/22-4510.html",
+            False,
+        ),
         ("https://www.supremecourt.gov/opinions/23pdf/22-451_7m58.pdf", False),
     ],
 )
@@ -338,7 +416,10 @@ def test_courtlistener_rejects_a_wrong_filter(old: str, new: str) -> None:
 
 def test_courtlistener_rejects_a_missing_date_filter() -> None:
     url = captured_url("courtlistener_supreme_court_opinion_search")
-    assert not match("courtlistener_supreme_court_opinion_search", swap(url, "&filed_after=01%2F01%2F2020", ""))
+    assert not match(
+        "courtlistener_supreme_court_opinion_search",
+        swap(url, "&filed_after=01%2F01%2F2020", ""),
+    )
 
 
 @pytest.mark.parametrize(
