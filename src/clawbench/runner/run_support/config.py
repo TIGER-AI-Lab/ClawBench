@@ -41,6 +41,7 @@ __all__ = [
     "load_model_config",
     "load_models_yaml",
     "load_runtime_env",
+    "normalize_api_keys",
     "resolve_task_file",
     "resolve_test_case_dir",
     "resolve_test_case_path",
@@ -196,6 +197,23 @@ def resolve_task_file(path: Path) -> tuple[Path, Path, str]:
     return resolved, resolved / "task.json", resolved.name
 
 
+def normalize_api_keys(config: dict, model: str) -> dict:
+    """Normalize a model entry's ``api_keys`` list and singular ``api_key``.
+
+    ``api_keys`` wins when both are set, matching the model schema. Raises
+    ModelConfigError when neither holds a key. Shared by the runner and the
+    rescore CLI so both accept the same model entries.
+    """
+    if config.get("api_keys"):
+        config["api_key"] = config["api_keys"][0]
+    elif config.get("api_key"):
+        config["api_keys"] = [config["api_key"]]
+
+    if not config.get("api_keys"):
+        raise ModelConfigError(f"no api_key or api_keys for model '{model}'")
+    return config
+
+
 def load_model_config(model: str) -> dict:
     """Load a model config by name from models/models.yaml.
 
@@ -232,12 +250,6 @@ def load_model_config(model: str) -> dict:
         )
 
     # Normalize API keys: api_keys list wins, else wrap api_key into list.
-    if config.get("api_keys"):
-        config["api_key"] = config["api_keys"][0]
-    elif config.get("api_key"):
-        config["api_keys"] = [config["api_key"]]
-
-    if not config.get("api_keys"):
-        raise ModelConfigError(f"no api_key or api_keys for model '{model}'")
+    normalize_api_keys(config, model)
 
     return config
