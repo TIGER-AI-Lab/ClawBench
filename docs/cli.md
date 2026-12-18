@@ -117,6 +117,33 @@ clawbench-analyze --runs-dir test-output/batch-<timestamp> --json
 `--runs-dir` is required. With no `--out`, the report is printed to stdout;
 `--json` selects JSON instead of Markdown.
 
+### Reading the self-report gap
+
+The analyzer looks for explicit English or Chinese completion claims in
+`data/agent-messages.jsonl`. It counts a run once if the assistant claims
+success in any turn, even if it later corrects itself. It reads recognized
+assistant text fields and skips tool calls, results, reasoning, code blocks
+and marked quotations. Wrapped lines stay in the same paragraph, including
+continuation lines inside Markdown block quotes. An assistant saying
+“Checking” while searching for “Task completed” contributes text coverage
+but no claim.
+
+| JSON count | Meaning |
+| --- | --- |
+| `self_report_with_text` | Runs with extractable assistant prose. Missing, empty, malformed-only and tool-only transcripts contribute no coverage. |
+| `self_report_claimed` | Runs with at least one detected completion claim. |
+| `self_report_claimed_but_failed` | Claiming runs with a negative verdict, or with neither a verdict nor an interception. |
+
+For example, if 4 of 5 runs have text, 2 claim success and 1 of those fails,
+coverage is 4/5 and the gap is 1/2. With no claims the gap is undefined
+(`N/A`). An intercepted run awaiting a verdict can count as a claim without
+counting as a failure. The Stage-1 and Stage-2 scores are independent of claims.
+
+This is a phrase heuristic. It can miss paraphrases and other languages or
+mistake unmarked page text for an assertion. OpenCode text needs a matching
+assistant step. A browser-use `done` action alone provides no assistant prose.
+For historical comparisons, reanalyze both batches with the same version.
+
 ## `clawbench-reproduce`
 
 Download the published traces for one leaderboard row, re-judge them, and compare.
