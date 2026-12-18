@@ -1,0 +1,8 @@
+{
+  "instruction": "On the European Medicines Agency (EMA) medicines download portal, initiate the download of the consolidated medicines Excel report (medicines-output-medicines-report_en.xlsx). Orphan designations reports, post-authorisation reports, herbal medicine reports, and HTML pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?ema\\.europa\\.eu/en/documents/report/medicines-output-medicines-report_en\\.xlsx$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

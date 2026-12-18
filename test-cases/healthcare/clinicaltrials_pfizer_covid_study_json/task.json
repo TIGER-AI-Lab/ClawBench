@@ -1,0 +1,8 @@
+{
+  "instruction": "On ClinicalTrials.gov, open the Pfizer/BioNTech COVID-19 vaccine trial NCT04368728 and initiate the download of the full study record in JSON format (format=json). CSV exports, FHIR JSON exports, the HTML study page, search result exports, and other trials such as NCT04470427 do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?clinicaltrials\\.gov/api/v2/studies/NCT04368728\\?(?:.*&)?format=json(?:&.*)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

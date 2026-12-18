@@ -1,0 +1,8 @@
+{
+  "instruction": "On NIH NCBI PubMed (Entrez E-utilities), retrieve the full structured XML record for PMID 33301246 (Polack et al., NEJM 2020) using efetch.fcgi with db=pubmed, id=33301246, and retmode=xml. PubMed Central (db=pmc), summary endpoints (esummary.fcgi), non-XML return modes, HTML PubMed pages, and other PMIDs do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://eutils\\.ncbi\\.nlm\\.nih\\.gov/entrez/eutils/efetch\\.fcgi\\?(?=[^#]*\\bdb=pubmed(?=&|$))(?=[^#]*\\bid=33301246(?=&|$))(?=[^#]*\\bretmode=xml(?=&|$))[^#]+$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

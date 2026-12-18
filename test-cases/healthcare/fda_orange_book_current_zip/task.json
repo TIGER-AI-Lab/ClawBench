@@ -1,0 +1,8 @@
+{
+  "instruction": "On the U.S. FDA Orange Book (Approved Drug Products with Therapeutic Equivalence Evaluations) portal, initiate the download of the compressed Orange Book Data Files ZIP archive (media ID 76860). Cumulative Supplement PDFs, the Annual Edition PDF, and the web search interface do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?fda\\.gov/media/76860/download(?:\\?attachment)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

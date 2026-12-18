@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NCBI ClinVar FTP/HTTPS distribution portal, navigate to the GRCh38 VCF directory and initiate the download of the primary gzipped variant file (clinvar.vcf.gz). GRCh37 archives, MD5 checksums, tabix index files (.tbi), pseudoautosomal/unplaced files (clinvar_papu.vcf.gz), dated snapshots, and tab-delimited summaries do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://ftp\\.ncbi\\.nlm\\.nih\\.gov/pub/clinvar/vcf_GRCh38/clinvar\\.vcf\\.gz$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On NIH DailyMed, open the Ozempic / Rybelsus oral semaglutide product entry (SPL set ID 27f15fac-7d98-4114-a2ec-92494a91da98) and initiate the official prescribing-information PDF download (type=pdf). SPL ZIP packages, SPL XML exports, the HTML drug information page, and other semaglutide set IDs do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://dailymed\\.nlm\\.nih\\.gov/dailymed/getFile\\.cfm\\?(?:(?=[^#]*\\bsetid=27f15fac-7d98-4114-a2ec-92494a91da98(?=&|$))(?=[^#]*\\btype=pdf(?=&|$)))(?:setid=27f15fac-7d98-4114-a2ec-92494a91da98|type=pdf)(?:&(?:setid=27f15fac-7d98-4114-a2ec-92494a91da98|type=pdf))*$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
