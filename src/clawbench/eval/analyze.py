@@ -11,20 +11,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from clawbench.eval.self_report import assistant_prose, claims_success
 from clawbench.runner.run_support.results import classify_run
-
-# heuristic: an agent message claiming the task is finished
-_CLAIM_RE = re.compile(
-    r"\b(task (is )?(complete|completed|done|finished|accomplished)|"
-    r"successfully (completed|submitted|saved|booked)|i (have|'ve) (completed|finished|done))\b",
-    re.IGNORECASE,
-)
 
 
 def _read_json(path: Path) -> Any:
@@ -64,35 +57,21 @@ def _task_category(
     return "uncategorized"
 
 
-def _claimed_success(run_dir: Path) -> bool:
+def _claimed_success(run_dir: Path, harness: str | None = None) -> bool | None:
+    """Did the assistant ever claim success? None means no usable assistant text."""
     msgs = run_dir / "data" / "agent-messages.jsonl"
     if not msgs.is_file():
-        return False
+        return None
+    claimed = None
     try:
-        with msgs.open(errors="replace") as f:
-            for line in f:
-                try:
-                    event = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-
-                stack = [event]
-                while stack:
-                    value = stack.pop()
-                    if isinstance(value, dict):
-                        if (
-                            value.get("role") == "assistant"
-                            or value.get("type") == "assistant"
-                        ):
-                            if _CLAIM_RE.search(json.dumps(value, ensure_ascii=False)):
-                                return True
-                            continue
-                        stack.extend(value.values())
-                    elif isinstance(value, list):
-                        stack.extend(value)
+        with msgs.open(encoding="utf-8", errors="replace") as f:
+            for prose in assistant_prose(f, harness):
+                if claims_success(prose):
+                    return True
+                claimed = False
     except OSError:
-        return False
-    return False
+        return None
+    return claimed
 
 
 def discover_runs(runs_dir: Path) -> list[Path]:
@@ -130,6 +109,8 @@ def run_summary(run_dir: Path) -> dict[str, Any]:
             judged = float(reward["reward"]) >= 1.0
 
     cls = classify_run(run_dir, intercepted, recording_required=False)
+    harness = run_meta.get("harness") if isinstance(run_meta, dict) else None
+    claimed = _claimed_success(run_dir, harness)
     meta_metrics = run_meta.get("run_metrics") if isinstance(run_meta, dict) else None
     actions = meta_metrics.get("actions") if isinstance(meta_metrics, dict) else None
     return {
@@ -153,7 +134,8 @@ def run_summary(run_dir: Path) -> dict[str, Any]:
         "actions": actions
         if isinstance(actions, int)
         else cls.get("metrics", {}).get("actions", 0),
-        "claimed_success": _claimed_success(run_dir),
+        "has_assistant_text": claimed is not None,
+        "claimed_success": claimed is True,
     }
 
 
@@ -197,6 +179,7 @@ def analyze_batch(runs_dir: Path) -> dict[str, Any]:
             for k, v in sorted(by_cat.items())
         },
         "interceptor_false_positives": zero_action_intercepted,  # should be 0
+        "self_report_with_text": sum(1 for r in runs if r["has_assistant_text"]),
         "self_report_claimed": claimed_total,
         "self_report_claimed_but_failed": claimed_but_failed,
     }
@@ -219,11 +202,24 @@ def format_report(stats: dict[str, Any]) -> str:
         f"- **Interceptor false-positives** (0-action but intercepted): "
         f"{stats['interceptor_false_positives']} (should be 0)"
     )
-    if stats["self_report_claimed"]:
+    with_text = stats.get("self_report_with_text")
+    claimed = stats["self_report_claimed"]
+    if with_text is not None:
+        coverage = f"{with_text}/{n} ({with_text / n:.0%})" if n else "N/A"
+        lines.append(f"- **Assistant text coverage:** {coverage}")
+        if with_text:
+            lines.append(
+                f"- **Claimed success** (English or Chinese, any turn): "
+                f"{claimed}/{with_text} ({claimed / with_text:.0%}) of runs with assistant text"
+            )
+    if claimed:
+        failed = stats["self_report_claimed_but_failed"]
         lines.append(
-            f"- **Self-report gap:** {stats['self_report_claimed_but_failed']}/"
-            f"{stats['self_report_claimed']} runs that claimed success actually failed"
+            f"- **Self-report gap:** {failed}/{claimed} ({failed / claimed:.0%}) "
+            "of runs that claimed success failed the benchmark check"
         )
+    else:
+        lines.append("- **Self-report gap:** N/A (no claims detected)")
     lines += ["", "## Failure taxonomy", ""]
     for k, v in sorted(stats["failure_taxonomy"].items(), key=lambda kv: -kv[1]):
         lines.append(f"- {k or 'unknown'}: {v}")
