@@ -1,0 +1,8 @@
+{
+  "instruction": "On the U.S. FDA National Drug Code (NDC) Directory downloads page, initiate the download of the complete tab-delimited text ZIP archive (ndctext.zip). Excel archives (ndcxls.zip), unfinished-drug files, and the online NDC search form do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?accessdata\\.fda\\.gov/cder/ndctext\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

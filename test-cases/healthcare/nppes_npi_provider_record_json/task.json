@@ -1,0 +1,8 @@
+{
+  "instruction": "On the CMS NPPES NPI Registry, retrieve the official version 2.1 structured provider record for NPI number 1003000126 via the public NPI Registry API endpoint (version=2.1 and number=1003000126). Legacy API version 2.0, HTML search pages, wildcard name queries without the exact NPI, and other NPI numbers do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://npiregistry\\.cms\\.hhs\\.gov/api/?\\?(?:(?=[^#]*\\bversion=2\\.1(?=&|$))(?=[^#]*\\bnumber=1003000126(?=&|$)))(?:version=2\\.1|number=1003000126)(?:&(?:version=2\\.1|number=1003000126))*$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

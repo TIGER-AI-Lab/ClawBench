@@ -1,0 +1,8 @@
+{
+  "instruction": "On NIH MedlinePlus Connect, query patient health information for ICD-10-CM diagnosis code E11.9 (Type 2 diabetes mellitus without complications, code system OID 2.16.840.1.113883.6.90) requesting JSON output (knowledgeResponseType=application/json). Default XML/Atom responses, ICD-9-CM or SNOMED CT code systems, and other diagnosis codes such as E10.9 or I10 do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://connect\\.medlineplus\\.gov/service\\?(?=[^#]*\\bmainSearchCriteria\\.v\\.cs=2\\.16\\.840\\.1\\.113883\\.6\\.90(?=&|$))(?=[^#]*\\bmainSearchCriteria\\.v\\.c=E11\\.9(?=&|$))(?=[^#]*\\bknowledgeResponseType=application(?:/|%2[Ff])json(?=&|$))[^#]+$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

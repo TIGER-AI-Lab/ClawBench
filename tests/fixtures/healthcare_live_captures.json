@@ -1,0 +1,86 @@
+{
+  "clinicaltrials_pfizer_covid_study_json": {
+    "method": "GET",
+    "run_started_local": "20261218T201755",
+    "runs_verified": 2,
+    "task_json_sha256": "7172480ffdcecf2479ae10d37dddd7679414754ad848a6c9d6a6071c268c309d",
+    "url": "https://clinicaltrials.gov/api/v2/studies/NCT04368728?format=json"
+  },
+  "clinvar_grch38_variants_vcf_gz": {
+    "method": "GET",
+    "run_started_local": "20261218T201758",
+    "runs_verified": 2,
+    "task_json_sha256": "ce4ebc386cb6821f513d4b856559baa92105440f923225980bb97fa74024be99",
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz"
+  },
+  "dailymed_ozempic_prescribing_pdf": {
+    "method": "GET",
+    "run_started_local": "20261218T201801",
+    "runs_verified": 2,
+    "task_json_sha256": "87ad6b22e8894c9b132395e45dfc3a86e449d9e82af5951bf64a542b1cb71f67",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98&type=pdf"
+  },
+  "drugsatfda_ozempic_2023_label_pdf": {
+    "method": "GET",
+    "run_started_local": "20261218T201803",
+    "runs_verified": 2,
+    "task_json_sha256": "981caf00486986d6b80efca01591cb0bde0f09df3330963da115d60742bca635",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/209637s020s021lbl.pdf"
+  },
+  "ema_human_veterinary_medicines_xlsx": {
+    "method": "GET",
+    "run_started_local": "20261218T201804",
+    "runs_verified": 2,
+    "task_json_sha256": "69d1218f491176018e10ed9e272b441e5615224b72ea08e13726497d7ff8552d",
+    "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx"
+  },
+  "fda_ndc_directory_text_zip": {
+    "method": "GET",
+    "run_started_local": "20261218T201805",
+    "runs_verified": 2,
+    "task_json_sha256": "70da4b4d8a112d7e220076b2a034f6c1326e380128ff1ae7b839bb23b00bd0bb",
+    "url": "https://www.accessdata.fda.gov/cder/ndctext.zip"
+  },
+  "fda_orange_book_current_zip": {
+    "method": "GET",
+    "run_started_local": "20261218T201806",
+    "runs_verified": 2,
+    "task_json_sha256": "0e5b85ae715a617003bad499a7a0a06e2010ee5e63c0c2545b9cd1bd136bd8dd",
+    "url": "https://www.fda.gov/media/76860/download"
+  },
+  "medlineplus_connect_e119_json": {
+    "method": "GET",
+    "run_started_local": "20261218T201809",
+    "runs_verified": 2,
+    "task_json_sha256": "ba1882bc4bbf2ab2576087597da15da6401d0ce79d87f2430d3d745f619acb40",
+    "url": "https://connect.medlineplus.gov/service?mainSearchCriteria.v.cs=2.16.840.1.113883.6.90&mainSearchCriteria.v.c=E11.9&knowledgeResponseType=application/json"
+  },
+  "nice_ng28_type2_diabetes_guideline_pdf": {
+    "method": "GET",
+    "run_started_local": "20261218T201811",
+    "runs_verified": 2,
+    "task_json_sha256": "23a4bc3943031e33cdec3fffdd3c4fd89beda0a61c0e1614ce60b08f110c6b2c",
+    "url": "https://www.nice.org.uk/guidance/ng28/resources/type-2-diabetes-in-adults-management-pdf-1837338615493"
+  },
+  "nppes_npi_provider_record_json": {
+    "method": "GET",
+    "run_started_local": "20261218T201813",
+    "runs_verified": 2,
+    "task_json_sha256": "5140f04be90978348b24c887e8746342f68ddc54a614614695d0038bde54a270",
+    "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1003000126"
+  },
+  "orphadata_rare_diseases_en_xml": {
+    "method": "GET",
+    "run_started_local": "20261218T201817",
+    "runs_verified": 2,
+    "task_json_sha256": "0ddbf3c61da50cd7e1039fb759fd26cff34adf58e7d25fde5538306aab7fbe59",
+    "url": "https://www.orphadata.com/data/xml/en_product1.xml"
+  },
+  "pubmed_efetch_pmid33301246_xml": {
+    "method": "GET",
+    "run_started_local": "20261218T201821",
+    "runs_verified": 2,
+    "task_json_sha256": "1414ae145b71ab5844ce98592bf231e04d9c5be3caf9b8f8f60f00b3eb298000",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33301246&retmode=xml"
+  }
+}

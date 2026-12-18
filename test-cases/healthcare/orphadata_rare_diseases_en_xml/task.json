@@ -1,0 +1,8 @@
+{
+  "instruction": "On Orphadata (Orphanet), locate the Rare diseases and cross-referencing dataset (Product 1) and initiate the download of the English XML file (en_product1.xml). Non-English editions (such as fr_product1.xml or de_product1.xml), other Orphanet products (such as en_product4.xml or en_product6.xml), and HTML landing pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?orphadata\\.com/data/xml/en_product1\\.xml$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

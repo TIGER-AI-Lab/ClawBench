@@ -1,0 +1,8 @@
+{
+  "instruction": "On Drugs@FDA (U.S. FDA), locate Ozempic (NDA 209637) and initiate the download of the September 2023 supplemental approved labeling PDF (209637s020s021lbl.pdf). Approval letters, review packages, earlier or later label revisions, and other application numbers do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https?://(?:www\\.)?accessdata\\.fda\\.gov/drugsatfda_docs/label/2023/209637s020s021lbl\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

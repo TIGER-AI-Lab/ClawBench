@@ -1,0 +1,8 @@
+{
+  "instruction": "On the UK National Institute for Health and Care Excellence (NICE) website, open Guideline NG28 (Type 2 diabetes in adults: management) and initiate the download of the full guideline PDF (resource ID 1837338615493). Visual summaries, equality impact assessments, HTML chapters, and Type 1 diabetes guideline NG17 do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?nice\\.org\\.uk/guidance/ng28/resources/type-2-diabetes-in-adults-management-pdf-1837338615493$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
