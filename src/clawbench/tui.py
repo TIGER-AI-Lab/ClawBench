@@ -22,6 +22,7 @@ from rich.table import Table
 from rich.text import Text
 
 from clawbench.runner.run_support.harness_registry import HARNESS_REGISTRY
+from clawbench.utils.cases import select_cases
 from clawbench.utils.paths import ASSET_ROOT, WORKSPACE_ROOT, ensure_workspace_templates
 
 HARNESSES = HARNESS_REGISTRY.harnesses
@@ -466,47 +467,7 @@ def _case_display(case: str) -> str:
 
 def _parse_range_input(raw: str, cases: list[str]) -> list[str]:
     """Parse comma-separated IDs, ranges (e.g. 1-50), or * into case names."""
-    if raw.strip() == "*":
-        return list(cases)
-
-    # Build token map: V1 accepts '001' and '1'; V2 accepts 'v2-1065b',
-    # '1065b', and numeric '1065' for range-like selection.
-    id_map: dict[str, list[str]] = {}
-    for c in cases:
-        tokens = {c.lower()}
-        match = _case_name_match(c)
-        if match:
-            num, suffix = match.group(1), match.group(2)
-            label = f"{num}{suffix}".lower()
-            tokens.update({num, num.lstrip("0") or "0", label})
-            if c.lower().startswith("v"):
-                tokens.add(f"v2-{label}")
-        for token in tokens:
-            id_map.setdefault(token, []).append(c)
-
-    selected: list[str] = []
-
-    def add_case(case: str) -> None:
-        if case not in selected:
-            selected.append(case)
-
-    for part in raw.split(","):
-        part = part.strip()
-        if not part:
-            continue
-        if re.fullmatch(r"\d+\s*-\s*\d+", part):
-            lo_s, hi_s = re.split(r"\s*-\s*", part, maxsplit=1)
-            lo, hi = int(lo_s), int(hi_s)
-            if lo > hi:
-                continue
-            for c in cases:
-                cid = _case_numeric_id(c)
-                if cid is not None and lo <= cid <= hi:
-                    add_case(c)
-        else:
-            for c in id_map.get(part.lower(), []):
-                add_case(c)
-    return selected
+    return select_cases(raw, cases)[0]
 
 
 def run_cmd(cmd: list[str], *, hint: str | None = None) -> None:
@@ -762,7 +723,10 @@ def mode_batch(
         if raw is None:
             return
         # Validate and show what matched
-        matched = _parse_range_input(raw, cases)
+        matched, unknown = select_cases(raw, cases)
+        if unknown:
+            console.print(f"[red]Unknown case IDs:[/] {', '.join(unknown)}")
+            return
         if not matched:
             console.print("[red]No cases matched that range.[/]")
             return

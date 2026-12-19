@@ -68,7 +68,7 @@ Selection:
 | `--all-models` | Every model in `models/models.yaml` |
 | `--cases <glob> …` | Glob patterns for case directories |
 | `--all-cases` | Every case in the selected suite or `--cases-dir` |
-| `--case-range 1-50` | Numeric task-ID range |
+| `--case-range 1-50` | Task-ID ranges and IDs, comma-separated (e.g. `1-50,1065b,369`; same grammar as the TUI) |
 | `--cases-suite <name>` / `--cases-dir <path>` | Which corpus to draw from |
 
 Execution:

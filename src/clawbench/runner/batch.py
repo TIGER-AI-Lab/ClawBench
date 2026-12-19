@@ -18,6 +18,7 @@ from typing import Protocol
 import yaml
 
 from clawbench.runner.run_support.config import engine
+from clawbench.utils.cases import select_cases
 from clawbench.utils.paths import ASSET_ROOT, WORKSPACE_ROOT, ensure_workspace_templates
 from clawbench.utils.timeouts import (
     BATCH_JOB_GRACE_S,
@@ -195,10 +196,14 @@ def discover_cases(
         print("ERROR: provide --cases, --all-cases, or --case-range")
         sys.exit(1)
 
-    # Apply numeric range filter
+    # Apply case selection (same grammar as the TUI: ranges, IDs, comma-separated)
     if case_range:
-        lo, hi = _parse_range(case_range)
-        dirs = [d for d in dirs if (cid := _case_id(d)) is not None and lo <= cid <= hi]
+        selected, unknown = select_cases(case_range, [d.name for d in dirs])
+        if unknown:
+            print(f"ERROR: --case-range has unknown parts: {', '.join(unknown)}")
+            sys.exit(1)
+        wanted = set(selected)
+        dirs = [d for d in dirs if d.name in wanted]
 
     dirs = sorted(set(dirs), key=_case_sort_key)
     if not dirs:
@@ -208,23 +213,6 @@ def discover_cases(
         )
         sys.exit(1)
     return dirs
-
-
-def _parse_range(r: str) -> tuple[int, int]:
-    """Parse 'START-END' into (start, end) inclusive."""
-    parts = r.split("-", 1)
-    if len(parts) != 2:
-        print(f"ERROR: --case-range must be START-END (e.g. 1-50), got '{r}'")
-        sys.exit(1)
-    try:
-        lo, hi = int(parts[0]), int(parts[1])
-    except ValueError:
-        print(f"ERROR: --case-range values must be integers, got '{r}'")
-        sys.exit(1)
-    if lo > hi:
-        print(f"ERROR: --case-range start must be <= end, got '{r}'")
-        sys.exit(1)
-    return lo, hi
 
 
 # ---------------------------------------------------------------------------

@@ -26,6 +26,48 @@ def test_tui_range_parser_selects_cases_without_platform_assumptions() -> None:
     assert selected == cases
 
 
+def _make_case_dirs(root: Path, names: list[str]) -> None:
+    for name in names:
+        case_dir = root / name
+        case_dir.mkdir()
+        (case_dir / "task.json").write_text("{}")
+
+
+def test_batch_case_range_accepts_the_tui_grammar(tmp_path: Path) -> None:
+    names = [
+        "001-daily-life-food-uber-eats",
+        "002-daily-life-food-doordash",
+        "v2-1065b-daily-life-home-services-handy",
+        "369-entertainment-hobbies-general-goodreads",
+    ]
+    _make_case_dirs(tmp_path, names)
+    raw = "1-2,1065b,369"
+
+    tui_selected = tui._parse_range_input(raw, names)
+    batch_selected = [
+        d.name
+        for d in batch.discover_cases(
+            patterns=None, all_cases=False, case_range=raw, cases_dir=tmp_path
+        )
+    ]
+
+    assert set(batch_selected) == set(tui_selected)
+
+
+def test_batch_case_range_reports_unknown_parts(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    _make_case_dirs(tmp_path, ["001-daily-life-food-uber-eats"])
+
+    with pytest.raises(SystemExit):
+        batch.discover_cases(
+            patterns=None, all_cases=False, case_range="1-2,nope", cases_dir=tmp_path
+        )
+
+    assert "unknown parts: nope" in capsys.readouterr().out
+
+
 def test_batch_dry_run_builds_job_matrix_without_container_runtime(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
