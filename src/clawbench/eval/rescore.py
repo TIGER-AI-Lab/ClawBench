@@ -40,7 +40,22 @@ from typing import Any
 
 import yaml
 
+from clawbench.runner.run_support.config import ModelConfigError, normalize_api_keys
+
 JUDGE_FILE = {"strict": "judge.json", "lenient": "judge_llm.json"}
+
+
+def resolve_judge_config(models_yaml: Path, judge_model: str) -> dict[str, Any]:
+    """Load a judge entry, normalized like clawbench-run's model config.
+
+    Accepts the documented ``api_keys`` list as well as a singular
+    ``api_key``; raises ModelConfigError when the entry has neither.
+    """
+    cfg_all = yaml.safe_load(models_yaml.read_text()) or {}
+    if judge_model not in cfg_all:
+        raise ModelConfigError(f"judge model '{judge_model}' not in {models_yaml}")
+    judge_cfg = dict(cfg_all[judge_model])
+    return normalize_api_keys(judge_cfg, judge_model)
 
 
 def _read_cached_verdict(
@@ -292,16 +307,10 @@ def main() -> int:
     p.add_argument("--only-batch", type=Path, default=None)
     args = p.parse_args()
 
-    cfg_all = yaml.safe_load(args.models_yaml.read_text())
-    if args.judge_model not in cfg_all:
-        print(
-            f"ERROR: judge model {args.judge_model!r} not in {args.models_yaml}",
-            file=sys.stderr,
-        )
-        return 2
-    judge_cfg = dict(cfg_all[args.judge_model])
-    if not judge_cfg.get("api_key"):
-        print(f"ERROR: judge {args.judge_model!r} has no api_key", file=sys.stderr)
+    try:
+        judge_cfg = resolve_judge_config(args.models_yaml, args.judge_model)
+    except ModelConfigError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 
     rubrics = [args.rubric] if args.rubric != "both" else ["lenient", "strict"]
@@ -402,6 +411,7 @@ def main() -> int:
             continue
         roll["judge_model"] = args.judge_model
         roll["rubrics"] = rubrics
+        roll["judge_api_key_count"] = len(judge_cfg["api_keys"])
         (bd / "rescore-summary.json").write_text(
             json.dumps(roll, indent=2, ensure_ascii=False)
         )
