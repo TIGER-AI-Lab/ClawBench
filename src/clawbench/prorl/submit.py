@@ -51,6 +51,29 @@ JUDGE_ENV_KEYS = {
     "api_type": "CLAWBENCH_JUDGE_API_TYPE",
 }
 
+# Env names containing one of these are masked in --dry-run output.
+SECRET_ENV_MARKERS = ("KEY", "TOKEN", "SECRET", "PASSWORD")
+
+
+def redact_env_secrets(node: Any) -> Any:
+    """Copy a payload with credential values in every ``env`` mapping masked."""
+    if isinstance(node, list):
+        return [redact_env_secrets(item) for item in node]
+    if not isinstance(node, dict):
+        return node
+    redacted: dict[str, Any] = {}
+    for key, value in node.items():
+        if key == "env" and isinstance(value, dict):
+            redacted[key] = {
+                name: "[REDACTED]"
+                if any(marker in name.upper() for marker in SECRET_ENV_MARKERS)
+                else item
+                for name, item in value.items()
+            }
+        else:
+            redacted[key] = redact_env_secrets(value)
+    return redacted
+
 
 def stage_task(
     task_dir: Path,
@@ -291,7 +314,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--dry-run",
         action="store_true",
-        help="Print the TaskRequest payload; do not submit",
+        help="Print the TaskRequest payload with credentials redacted; do not submit",
     )
     return p
 
@@ -366,7 +389,7 @@ def main(argv: list[str] | None = None) -> int:
         payload = request.to_payload()
 
         if args.dry_run:
-            print(json.dumps(payload, indent=2, ensure_ascii=False))
+            print(json.dumps(redact_env_secrets(payload), indent=2, ensure_ascii=False))
             return 0
 
         try:
