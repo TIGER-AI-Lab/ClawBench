@@ -147,8 +147,51 @@ def test_purelymail_env_passthrough(one_case, capsys, tmp_path: Path) -> None:
     assert rc == 0
     payload = json.loads(capsys.readouterr().out)
     env = payload["runtime"]["env"]
-    assert env["PURELY_MAIL_API_KEY"] == "pm-key"
+    assert env["PURELY_MAIL_API_KEY"] == "[REDACTED]"
     assert env["PURELY_MAIL_DOMAIN"] == "mail.example"
+
+
+_SECRET_ARGS = [
+    "--judge-model",
+    "judge",
+    "--judge-api-key",
+    "canary-judge",
+    "--purelymail-api-key",
+    "canary-mail",
+]
+
+
+def test_dry_run_redacts_credentials(one_case, capsys, tmp_path: Path) -> None:
+    task_dir, _ = one_case
+    argv = ["--task", task_dir.name, "--staging-dir", str(tmp_path / "s")]
+    rc = submit.main([*argv, "--dry-run", *_SECRET_ARGS])
+    assert rc == 0
+    out = capsys.readouterr().out
+    assert "canary-judge" not in out
+    assert "canary-mail" not in out
+    payload = json.loads(out)
+    assert payload["evaluator"]["env"]["CLAWBENCH_JUDGE_API_KEY"] == "[REDACTED]"
+    assert payload["evaluator"]["env"]["CLAWBENCH_JUDGE_MODEL"] == "judge"
+
+
+def test_submitted_payload_keeps_credentials(
+    one_case, monkeypatch, tmp_path: Path
+) -> None:
+    task_dir, _ = one_case
+    sent: dict = {}
+
+    def fake_submit(url, payload):
+        sent.update(payload)
+        return "t1"
+
+    monkeypatch.setattr(submit, "submit_task", fake_submit)
+    monkeypatch.setattr(
+        submit, "poll_task", lambda url, task_id: {"status": "completed"}
+    )
+    argv = ["--task", task_dir.name, "--staging-dir", str(tmp_path / "s")]
+    assert submit.main([*argv, *_SECRET_ARGS]) == 0
+    assert sent["evaluator"]["env"]["CLAWBENCH_JUDGE_API_KEY"] == "canary-judge"
+    assert sent["runtime"]["env"]["PURELY_MAIL_API_KEY"] == "canary-mail"
 
 
 def test_poll_completed_returns(monkeypatch) -> None:
