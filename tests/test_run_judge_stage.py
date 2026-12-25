@@ -251,6 +251,37 @@ def test_judge_failure_after_the_run_still_writes_run_meta(
     assert meta["pass"] is False
 
 
+def test_malformed_action_line_still_reaches_the_judge(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    from clawbench.runner.run_support import results
+
+    run_mod, written, _ = _prepare_run(monkeypatch, tmp_path, "model-a")
+    monkeypatch.setattr(run_mod, "print_results", results.print_results)
+
+    def copy_results(_container: str, output_dir: Path) -> None:
+        data = output_dir / "data"
+        data.mkdir(parents=True, exist_ok=True)
+        (data / "actions.jsonl").write_text('{"type": "cli')
+        (data / "interception.json").write_text(json.dumps({"intercepted": True}))
+
+    monkeypatch.setattr(run_mod, "docker_copy", copy_results)
+
+    import clawbench.runner.judge as judge_mod
+
+    monkeypatch.setattr(
+        judge_mod, "judge_request", lambda *args, **kwargs: {"match": True}
+    )
+
+    run_mod.main()
+
+    assert len(written) == 1
+    meta = written[0][1]
+    assert meta["judge_match"] is True
+    assert meta["pass"] is True
+
+
 def test_judge_mismatch_keeps_exit_code_1_distinct_from_inconclusive(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
