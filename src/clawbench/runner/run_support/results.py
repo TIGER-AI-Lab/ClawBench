@@ -341,42 +341,69 @@ def print_results(
     output_dir: Path,
     model_cfg: dict[str, Any] | None = None,
 ) -> bool:
-    data_dir = output_dir / "data"
+    """Print a run summary and return whether the run was intercepted.
 
+    The summary is informational: a problem while printing it never changes the
+    recorded interception.
+    """
+    interception_file = output_dir / "data" / "interception.json"
+    result = json.loads(interception_file.read_text())
+    intercepted = result.get("intercepted", False)
+    try:
+        _print_summary(output_dir / "data", result, model_cfg)
+    except Exception as e:
+        print(f"WARNING: could not print all results: {type(e).__name__}: {e}")
+    return intercepted
+
+
+def _print_summary(
+    data_dir: Path,
+    result: dict[str, Any],
+    model_cfg: dict[str, Any] | None,
+) -> None:
     actions_file = data_dir / "actions.jsonl"
     if actions_file.exists():
-        actions = [
-            json.loads(line)
-            for line in actions_file.read_text().splitlines()
-            if line.strip()
-        ]
-        print(f"Actions recorded: {len(actions)}")
+        actions, malformed = _read_actions(actions_file)
+        skipped = f" ({malformed} malformed skipped)" if malformed else ""
+        print(f"Actions recorded: {len(actions)}{skipped}")
         for a in actions:
-            print(f"  {a['type']:10s}  {a.get('url', '')[:70]}")
+            print(f"  {a['type']:10s}  {str(a.get('url') or '')[:70]}")
     else:
         print("No actions.jsonl found")
 
     requests_file = data_dir / "requests.jsonl"
     if requests_file.exists():
-        request_lines = [
-            line for line in requests_file.read_text().splitlines() if line.strip()
-        ]
-        print(f"HTTP requests logged: {len(request_lines)}")
+        print(f"HTTP requests logged: {_count_jsonl(requests_file)}")
 
-    interception_file = data_dir / "interception.json"
-    result = json.loads(interception_file.read_text())
-    intercepted = result.get("intercepted", False)
-    print(f"Intercepted: {intercepted}")
+    print(f"Intercepted: {result.get('intercepted', False)}")
     if result.get("stop_reason"):
         print(f"Stop reason: {result['stop_reason']}")
-    if result.get("request"):
-        print(f"Request URL: {result['request']['url']}")
-        print(f"Request method: {result['request']['method']}")
-        if result["request"].get("body"):
-            print(f"Body: {json.dumps(result['request']['body'])[:300]}")
+    request = result.get("request")
+    if request:
+        print(f"Request URL: {request.get('url')}")
+        print(f"Request method: {request.get('method')}")
+        if request.get("body"):
+            print(f"Body: {json.dumps(request['body'])[:300]}")
     usage = summarize_usage_file(data_dir / "usage.jsonl", model_cfg=model_cfg)
     print(format_usage_summary(usage))
-    return intercepted
+
+
+def _read_actions(path: Path) -> tuple[list[dict[str, Any]], int]:
+    """Return the usable actions and the number of malformed lines."""
+    actions: list[dict[str, Any]] = []
+    malformed = 0
+    for line in path.read_text(errors="replace").splitlines():
+        if not line.strip():
+            continue
+        try:
+            action = json.loads(line)
+        except json.JSONDecodeError:
+            action = None
+        if isinstance(action, dict) and isinstance(action.get("type"), str):
+            actions.append(action)
+        else:
+            malformed += 1
+    return actions, malformed
 
 
 def remove_transient_usage_artifact(output_dir: Path) -> None:

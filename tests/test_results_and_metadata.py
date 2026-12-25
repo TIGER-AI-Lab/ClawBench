@@ -153,6 +153,51 @@ def test_print_results_includes_usage_summary(
     assert "estimated cost $0.004200" in out
 
 
+def test_print_results_keeps_interception_when_logs_are_malformed(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from clawbench.runner.run_support import results
+
+    data = tmp_path / "data"
+    data.mkdir()
+    (data / "actions.jsonl").write_text(
+        '{"type": "click", "url": "https://e.test"}\n'
+        '{"url": "https://no-type.test"}\n'
+        '["not an object"]\n'
+        '{"type": "cli'
+    )
+    (data / "interception.json").write_text(
+        json.dumps({"intercepted": True, "request": {"method": "POST"}})
+    )
+
+    assert results.print_results(tmp_path) is True
+
+    out = capsys.readouterr().out
+    assert "Actions recorded: 1 (3 malformed skipped)" in out
+    assert "Request method: POST" in out
+
+
+def test_print_results_keeps_interception_when_printing_raises(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from clawbench.runner.run_support import results
+
+    data = tmp_path / "data"
+    data.mkdir()
+    (data / "interception.json").write_text(json.dumps({"intercepted": True}))
+
+    def explode(*args: object, **kwargs: object) -> None:
+        raise ValueError("bad usage file")
+
+    monkeypatch.setattr(results, "summarize_usage_file", explode)
+
+    assert results.print_results(tmp_path) is True
+    assert "bad usage file" in capsys.readouterr().out
+
+
 def test_remove_transient_usage_artifact(tmp_path: Path) -> None:
     from clawbench.runner.run_support.results import remove_transient_usage_artifact
 
