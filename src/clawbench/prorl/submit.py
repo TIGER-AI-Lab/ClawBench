@@ -381,19 +381,29 @@ def main(argv: list[str] | None = None) -> int:
             return 1
 
         rewards = extract_rewards(status)
-        mean = sum(rewards) / len(rewards) if rewards else 0.0
+        num_sessions = len(status.get("sessions") or [])
+        mean = sum(rewards) / len(rewards) if rewards else None
+        fully_scored = len(rewards) == num_sessions == request.num_samples
         print(
             json.dumps(
                 {
                     "task": task_dir.name,
                     "status": status.get("status"),
-                    "num_sessions": len(rewards),
+                    "num_samples": request.num_samples,
+                    "num_sessions": num_sessions,
+                    "num_rewarded_sessions": len(rewards),
+                    "num_unrewarded_sessions": num_sessions - len(rewards),
                     "rewards": rewards,
                     "mean_reward": mean,
+                    "mean_reward_scope": "rewarded_sessions",
+                    "mean_reward_all_samples": mean if fully_scored else None,
                 },
                 indent=2,
             )
         )
+        if not rewards:
+            print("ERROR: completed rollout returned no rewards", file=sys.stderr)
+            return 1
         return 0
 
 
