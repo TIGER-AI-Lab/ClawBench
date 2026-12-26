@@ -172,3 +172,41 @@ def test_poll_unexpected_status_raises(monkeypatch) -> None:
     monkeypatch.setattr(submit, "_get_json", lambda url, timeout=30.0: {"status": ""})
     with pytest.raises(RuntimeError, match="unexpected status"):
         submit.poll_task("http://x", "t1", interval=0, max_wait=5)
+
+
+@pytest.mark.parametrize(
+    ("traces", "rewards", "mean", "all_samples_mean", "exit_code"),
+    [
+        ([[{"reward": 0}], [{"reward": 1}]], [0.0, 1.0], 0.5, 0.5, 0),
+        ([[{"reward": 0}], [{"reward": 0}]], [0.0, 0.0], 0.0, 0.0, 0),
+        ([[{"reward": 1}], [{"reward": 0}, {"reward": None}]], [1.0], 1.0, None, 0),
+        ([[{"reward": 0}]], [0.0], 0.0, None, 0),
+        ([[], [{}]], [], None, None, 1),
+        ([], [], None, None, 1),
+    ],
+)
+def test_completed_rollout_report(
+    one_case, monkeypatch, capsys, traces, rewards, mean, all_samples_mean, exit_code
+) -> None:
+    task_dir, _ = one_case
+    sessions = [{"trajectory": {"traces": t}} for t in traces]
+    monkeypatch.setattr(submit, "_post_json", lambda url, payload: {"task_id": "t1"})
+    monkeypatch.setattr(
+        submit, "_get_json", lambda url: {"status": "completed", "sessions": sessions}
+    )
+
+    rc = submit.main(["--task", task_dir.name, "--num-samples", "2"])
+    captured = capsys.readouterr()
+    report = json.loads(captured.out)
+
+    assert rc == exit_code
+    if exit_code:
+        assert "no rewards" in captured.err
+    assert report["num_samples"] == 2
+    assert report["num_sessions"] == len(sessions)
+    assert report["num_rewarded_sessions"] == len(rewards)
+    assert report["num_unrewarded_sessions"] == len(sessions) - len(rewards)
+    assert report["rewards"] == rewards
+    assert report["mean_reward"] == mean
+    assert report["mean_reward_scope"] == "rewarded_sessions"
+    assert report["mean_reward_all_samples"] == all_samples_mean

@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 - `clawbench-rescore` retries malformed judge caches, writes replacement verdicts atomically, and reports incomplete rescoring as an error.
+- `clawbench-prorl-submit` reports missing rewards, distinguishes the rewarded-session mean from the full-sample mean, and exits with an error when no session was scored.
 
 ## [v0.11.0]
 ### Added
