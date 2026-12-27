@@ -1,0 +1,8 @@
+{
+  "instruction": "On the IAU Minor Planet Center data page (minorplanetcenter.net/data), initiate the download of the Potentially Hazardous Asteroids (PHAs) orbital elements file in classic MPCORB text format (iau/MPCORB/PHA.txt). The broader Near-Earth Asteroids file (NEA.txt), full MPCORB.DAT or MPCORB.DAT.gz catalogs, extended JSON/DAT archives (Extended_Files/), comet elements (CometEls.txt), and distant minor planet files (Distant.txt) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?minorplanetcenter\\.net/iau/MPCORB/PHA\\.txt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

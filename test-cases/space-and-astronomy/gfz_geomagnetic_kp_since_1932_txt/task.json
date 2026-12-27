@@ -1,0 +1,8 @@
+{
+  "instruction": "On the GFZ Potsdam Kp Index portal (kp.gfz.de/en/data), initiate the download of the complete combined historical ASCII file since 1932 containing Kp, ap, Ap, sunspot number, and F10.7 solar radio flux (Kp_ap_Ap_SN_F107_since_1932.txt). The Kp/ap-only historical file (Kp_ap_since_1932.txt), 30-day nowcast files (*_nowcast.txt), format specification documents (*_format.txt), Hp30/Hp60 indices, and the HTML data page do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://kp\\.gfz(?:-potsdam)?\\.de/(?:fileadmin/files_for_gfz_cms|app/files)/Kp_ap_Ap_SN_F107_since_1932\\.txt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

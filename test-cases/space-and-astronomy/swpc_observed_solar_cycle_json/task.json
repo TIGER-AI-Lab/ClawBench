@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NOAA Space Weather Prediction Center data service (services.swpc.noaa.gov/json/solar-cycle/), initiate the download of the observed solar-cycle indices JSON file (observed-solar-cycle-indices.json). Predicted solar-cycle JSON files (predicted-solar-cycle.json, solar-cycle-25-predicted.json, or 2019-predicted-solar-cycle.json), standalone F10.7 radio flux files (f10-7cm-flux.json), planetary K-index products, and HTML index pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://services\\.swpc\\.noaa\\.gov/json/solar-cycle/observed-solar-cycle-indices\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
