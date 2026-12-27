@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Metropolitan Museum of Art Open Access API (collectionapi.metmuseum.org), request the object JSON record for Emanuel Leutze's Washington Crossing the Delaware (objectID 11417, /public/collection/v1/objects/11417). The full /objects list, /search queries, /departments, other Met object IDs (such as 436535), and the HTML collection webpage do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://collectionapi\\.metmuseum\\.org/public/collection/v1/objects/11417/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,86 @@
+{
+  "bodleian_manuscript_iiif_manifest": {
+    "method": "GET",
+    "run_started_local": "20261228T022801",
+    "runs_verified": 2,
+    "task_json_sha256": "24ac59faaeef004bfc4cad704f45e27af5c157307217d01e7f9eb0f0e9037352",
+    "url": "https://iiif.bodleian.ox.ac.uk/iiif/manifest/e32a277e-91e2-4a6d-8ba6-cc4bad230410.json"
+  },
+  "cma_copley_portrait_json": {
+    "method": "GET",
+    "run_started_local": "20261228T022803",
+    "runs_verified": 2,
+    "task_json_sha256": "1b1e102cbd030d41776e2d61f42e10841ad13fec543e04310da1ef0b1da5c04c",
+    "url": "https://openaccess-api.clevelandart.org/api/artworks/94979"
+  },
+  "ecodices_stgall_plan_iiif_manifest": {
+    "method": "GET",
+    "run_started_local": "20261228T022804",
+    "runs_verified": 2,
+    "task_json_sha256": "42e828cdf19b8843d817feed211c900c334ee20692b7d32c437c9cb73bccdd00",
+    "url": "https://www.e-codices.unifr.ch/metadata/iiif/csg-1092/manifest.json"
+  },
+  "getty_aat_paintings_json": {
+    "method": "GET",
+    "run_started_local": "20261228T022806",
+    "runs_verified": 2,
+    "task_json_sha256": "ef962208bddcbe045031f23bbd82c3379b23c439707da095c3e83b8cf9547199",
+    "url": "https://vocab.getty.edu/aat/300033618.json"
+  },
+  "gutenberg_pride_prejudice_txt": {
+    "method": "GET",
+    "run_started_local": "20261228T022807",
+    "runs_verified": 2,
+    "task_json_sha256": "d738d94d7e22614e9e55f7926db479a4633f5a5a99a962745b37098ff44e0c68",
+    "url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+  },
+  "loc_lcsh_art_authority_json": {
+    "method": "GET",
+    "run_started_local": "20261228T022808",
+    "runs_verified": 2,
+    "task_json_sha256": "e125f24eb2966c8a1a2a893f7f0ad39e69edce483b571412ad3856c8543fecd6",
+    "url": "https://id.loc.gov/authorities/subjects/sh85007461.json"
+  },
+  "louvre_mona_lisa_json": {
+    "method": "GET",
+    "run_started_local": "20261228T022809",
+    "runs_verified": 2,
+    "task_json_sha256": "3d130a2c959bc21528c5add96ea99c05c28e0bceb43ceb38cb9712a6554a03f6",
+    "url": "https://collections.louvre.fr/ark:/53355/cl010062370.json"
+  },
+  "met_washington_crossing_json": {
+    "method": "GET",
+    "run_started_local": "20261228T022810",
+    "runs_verified": 2,
+    "task_json_sha256": "79e1d4027097347cc3b2799d35ef2c9d709ea24b6fa04c6b87bde9e163bd4c42",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/11417"
+  },
+  "openlibrary_pride_prejudice_work_json": {
+    "method": "GET",
+    "run_started_local": "20261228T022811",
+    "runs_verified": 2,
+    "task_json_sha256": "d5b14caec8001ebcc31a4a96f6a253ca2df74be34a8330b15e6a5e403a4b9efa",
+    "url": "https://openlibrary.org/works/OL66554W.json"
+  },
+  "rijksmuseum_misty_sea_oai_dc_xml": {
+    "method": "GET",
+    "run_started_local": "20261228T022833",
+    "runs_verified": 2,
+    "task_json_sha256": "b089c2fa18be055b9c205da601e218cc201403754f58ccb5d18c4bc51a55b45f",
+    "url": "https://data.rijksmuseum.nl/oai?verb=GetRecord&metadataPrefix=oai_dc&identifier=https://id.rijksmuseum.nl/200100988"
+  },
+  "vam_tippoos_tiger_json": {
+    "method": "GET",
+    "run_started_local": "20261228T022813",
+    "runs_verified": 2,
+    "task_json_sha256": "9a271c8e73846fd995892bdbbbb661805a05df594d7a45d792df9da64400bebd",
+    "url": "https://api.vam.ac.uk/v2/object/O61949"
+  },
+  "vatican_codex_vaticanus_iiif_manifest": {
+    "method": "GET",
+    "run_started_local": "20261228T022814",
+    "runs_verified": 2,
+    "task_json_sha256": "75a8cd316df1e99043e277b7adb858b4a9fd7d326884dd79eafd21ac956818f7",
+    "url": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1209/manifest.json"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Victoria and Albert Museum Collections API v2 (api.vam.ac.uk), request the structured object JSON record for Tippoo's Tiger (system number O61949, /v2/object/O61949). Search endpoints (/v2/objects/search), legacy v1 paths, other object system numbers (such as O61948 or O1023), and the HTML Explore the Collections item page do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://api\\.vam\\.ac\\.uk/v2/object/O61949/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On Project Gutenberg (gutenberg.org), open eBook 1342 (Jane Austen's Pride and Prejudice) and initiate the download of the UTF-8 plain-text edition (/cache/epub/1342/pg1342.txt). EPUB files (.epub), Kindle/KF8 files (.kf8.images), RDF catalog metadata (.rdf), HTML editions (.html), the /ebooks/1342 landing page, and other eBook IDs do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?gutenberg\\.org/cache/epub/1342/pg1342\\.txt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

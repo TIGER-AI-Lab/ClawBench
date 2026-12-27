@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Cleveland Museum of Art Open Access API (openaccess-api.clevelandart.org), request the structured artwork JSON record for John Singleton Copley's portrait Nathaniel Hurd (ID 94979, /api/artworks/94979). Collection-wide search endpoints (/api/artworks/ without ID or with query parameters), creator endpoints (/api/creators/), neighboring artwork IDs, and the HTML museum collection webpage do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://openaccess-api\\.clevelandart\\.org/api/artworks/94979/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

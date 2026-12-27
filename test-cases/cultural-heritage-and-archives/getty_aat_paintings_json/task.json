@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Getty Research Institute Vocabularies portal (vocab.getty.edu), request the Art & Architecture Thesaurus (AAT) concept for paintings (visual works) (ID 300033618) in Linked Art JSON format (/aat/300033618.json). RDF/XML (.rdf), Turtle (.ttl), N-Triples (.nt), HTML concept pages (/page/aat/300033618), other AAT concepts, and other Getty vocabularies (ULAN or TGN) do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://vocab\\.getty\\.edu/aat/300033618\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Rijksmuseum OAI-PMH data service (data.rijksmuseum.nl/oai), request the single-record Dublin Core XML (verb=GetRecord, metadataPrefix=oai_dc) for Jan Toorop's Misty Sea (identifier=https://id.rijksmuseum.nl/200100988). Other metadata prefixes (such as lido or edm), other OAI-PMH verbs (ListRecords, ListIdentifiers, Identify), other object identifiers, and the HTML collection webpage do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^(?=[^#]*(?:\\?|&)verb=GetRecord(?:&|$))(?=[^#]*(?:\\?|&)metadataPrefix=oai_dc(?:&|$))(?=[^#]*(?:\\?|&)identifier=https(?:://|%3[Aa]%2[Ff]%2[Ff])id\\.rijksmuseum\\.nl(?:/|%2[Ff])200100988(?:&|$))(?![^#]*(?:\\?|&)verb=[^#]*&verb=)(?![^#]*(?:\\?|&)metadataPrefix=[^#]*&metadataPrefix=)(?![^#]*(?:\\?|&)identifier=[^#]*&identifier=)https://data\\.rijksmuseum\\.nl/oai\\?(?:verb=GetRecord|metadataPrefix=oai_dc|identifier=https(?:://|%3[Aa]%2[Ff]%2[Ff])id\\.rijksmuseum\\.nl(?:/|%2[Ff])200100988)(?:&(?:verb=GetRecord|metadataPrefix=oai_dc|identifier=https(?:://|%3[Aa]%2[Ff]%2[Ff])id\\.rijksmuseum\\.nl(?:/|%2[Ff])200100988)){2}$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
