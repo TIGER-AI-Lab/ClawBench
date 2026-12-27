@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NASA Fermi Science Support Center (fermi.gsfc.nasa.gov), open the Fermi-LAT 14-Year Point Source Catalog (4FGL-DR4) data access page and initiate the download of the main catalog FITS file (gll_psc_v35.fit). The XML source model (gll_psc_v32.xml), older catalog revisions (such as gll_psc_v34.fit), diffuse background templates, detection threshold FITS files, and README text files do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://fermi\\.gsfc\\.nasa\\.gov/ssc/data/access/lat/14yr_catalog/gll_psc_v35\\.fit$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

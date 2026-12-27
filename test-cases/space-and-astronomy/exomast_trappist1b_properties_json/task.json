@@ -1,0 +1,8 @@
+{
+  "instruction": "On STScI Exo.MAST (exo.mast.stsci.edu), request the exoplanet properties JSON endpoint for TRAPPIST-1 b (/api/v0.1/exoplanets/TRAPPIST-1%20b/properties/). Neighboring TRAPPIST-1 planets (c through h), other exoplanets, the /identifiers/ or /spectra/ endpoints, and the HTML web viewer do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://exo\\.mast\\.stsci\\.edu/api/v0\\.1/exoplanets/TRAPPIST-1(?:%20|\\+)b/properties/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

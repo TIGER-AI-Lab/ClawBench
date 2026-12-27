@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Royal Observatory of Belgium SILSO Sunspot Number data page (sidc.be/SILSO/datafiles), initiate the download of the Version 2.0 monthly mean total sunspot number in CSV format (DATA/SN_m_tot_V2.0.csv). Plain-text whitespace files (.txt), daily (SN_d_tot_V2.0.csv), 13-month smoothed (SN_ms_tot_V2.0.csv), yearly (SN_y_tot_V2.0.csv), hemispheric (SN_m_hem_V2.0.csv), and estimated provisional EISN files do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?sidc\\.be/(?:SILSO|silso)/DATA/SN_m_tot_V2\\.0\\.csv$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

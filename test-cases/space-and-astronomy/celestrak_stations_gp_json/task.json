@@ -1,0 +1,8 @@
+{
+  "instruction": "On CelesTrak (celestrak.org/NORAD/elements/), navigate to the Current GP Element Sets for active Space Stations (GROUP=stations) and initiate the download in compact JSON format (FORMAT=json). Plain-text TLE/2LE, CSV, XML, KVN, pretty-printed JSON (json-pretty), HTML table views (table.php), single-object queries (CATNR), and other orbital groups (such as active, visual, or starlink) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://celestrak\\.(?:org|com)/NORAD/elements/gp\\.php\\?(?:(?:GROUP|group)=stations&(?:FORMAT|format)=json|(?:FORMAT|format)=json&(?:GROUP|group)=stations)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

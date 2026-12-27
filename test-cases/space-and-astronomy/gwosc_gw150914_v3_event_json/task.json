@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Gravitational Wave Open Science Center (gwosc.org), request the version 3 event metadata JSON record for GW150914 from the GWTC-1-confident catalog (/eventapi/json/GWTC-1-confident/GW150914/v3). Earlier versions (v1 or v2), CSV exports (/eventapi/csv/...), catalog-wide summaries without the event path, other events (such as GW170817), other catalogs (such as GWTC-3-confident), and HTML event pages do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?gwosc\\.org/eventapi/json/GWTC-1-confident/GW150914/v3/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

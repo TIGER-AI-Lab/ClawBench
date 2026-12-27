@@ -1,0 +1,8 @@
+{
+  "instruction": "On NASA JPL NAIF Generic SPICE Kernels (naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/), initiate the download of the pinned Unix-LF leapseconds kernel file naif0012.tls. The Windows CRLF variant (naif0012.tls.pc), the unpinned alias (latest_leapseconds.tls), superseded revisions (naif0011.tls), planetary constants kernels (pck/), ephemeris kernels (spk/), and aareadme.txt do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://naif\\.jpl\\.nasa\\.gov/pub/naif/generic_kernels/lsk/naif0012\\.tls$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

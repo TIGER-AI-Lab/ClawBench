@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NASA Goddard Space Physics Data Facility OMNIWeb low-resolution archive (spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/), initiate the download of the complete 2024 hourly solar wind and IMF data file (omni2_2024.dat). Other years (such as omni2_2023.dat or omni2_2025.dat), the multi-year combined file (omni2_all_years.dat), the format documentation (omni2.text), high-resolution 1-minute OMNI files (omni_min/), and the HTML directory listing do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://spdf\\.gsfc\\.nasa\\.gov/pub/data/omni/low_res_omni/omni2_2024\\.dat$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

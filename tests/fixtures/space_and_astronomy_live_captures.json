@@ -1,0 +1,86 @@
+{
+  "celestrak_stations_gp_json": {
+    "method": "GET",
+    "run_started_local": "20261228T021429",
+    "runs_verified": 2,
+    "task_json_sha256": "f6f4ab4e967d01d99b9f2056961ee0d21d046783af236ae3fe1a8e86dfdb8145",
+    "url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=json"
+  },
+  "exomast_trappist1b_properties_json": {
+    "method": "GET",
+    "run_started_local": "20261228T021431",
+    "runs_verified": 2,
+    "task_json_sha256": "6d333ecbb40454ec870b8edc664ce6572dded52e17c678d944b39bcd7e83a727",
+    "url": "https://exo.mast.stsci.edu/api/v0.1/exoplanets/TRAPPIST-1%20b/properties/"
+  },
+  "fermi_4fgl_dr4_catalog_fits": {
+    "method": "GET",
+    "run_started_local": "20261228T021435",
+    "runs_verified": 2,
+    "task_json_sha256": "7bff0ac661980e0b4a566979e7640ff5ef50fd4444358ec17dd6fbe561a51367",
+    "url": "https://fermi.gsfc.nasa.gov/ssc/data/access/lat/14yr_catalog/gll_psc_v35.fit"
+  },
+  "gfz_geomagnetic_kp_since_1932_txt": {
+    "method": "GET",
+    "run_started_local": "20261228T021436",
+    "runs_verified": 2,
+    "task_json_sha256": "580a482dc4ff18208dd95a81f7840cb182ee72ec6e80be112c44921e0c0ad4ff",
+    "url": "https://kp.gfz.de/fileadmin/files_for_gfz_cms/Kp_ap_Ap_SN_F107_since_1932.txt"
+  },
+  "gwosc_gw150914_v3_event_json": {
+    "method": "GET",
+    "run_started_local": "20261228T021437",
+    "runs_verified": 2,
+    "task_json_sha256": "be613fb130e222c2e532f2f7ddb54e9a326e28d75660518b3d4648874531d468",
+    "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3"
+  },
+  "iers_bulletin_c_leap_seconds_txt": {
+    "method": "GET",
+    "run_started_local": "20261228T021440",
+    "runs_verified": 2,
+    "task_json_sha256": "1f1d9faaa943904066a944ea708785190acb23f595deae85a50fdb39d8ef63df",
+    "url": "https://datacenter.iers.org/data/latestVersion/bulletinC.txt"
+  },
+  "jpl_sentry_bennu_impact_json": {
+    "method": "GET",
+    "run_started_local": "20261228T021441",
+    "runs_verified": 2,
+    "task_json_sha256": "d41e3a060e54e98f922efa2cc864ce9b604e4575f28e0513244e911be4f8abcc",
+    "url": "https://ssd-api.jpl.nasa.gov/sentry.api?des=101955"
+  },
+  "mpc_pha_orbit_elements_txt": {
+    "method": "GET",
+    "run_started_local": "20261228T021442",
+    "runs_verified": 2,
+    "task_json_sha256": "4f32ae7842807b49a27ff3b423d104babfe6b772c349c2662c8951bcfa80c02a",
+    "url": "https://www.minorplanetcenter.net/iau/MPCORB/PHA.txt"
+  },
+  "naif_spice_leapseconds_tls": {
+    "method": "GET",
+    "run_started_local": "20261228T021443",
+    "runs_verified": 2,
+    "task_json_sha256": "b05d5cb58c24e20e07d15a302891d34452e05a3fde02b57971029fbded428f01",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls"
+  },
+  "silso_monthly_sunspot_csv": {
+    "method": "GET",
+    "run_started_local": "20261228T021445",
+    "runs_verified": 2,
+    "task_json_sha256": "2d992719a34d21fb31b0e8ab42fcefe21f5545b2ccb01ef41794ab377e5776c5",
+    "url": "https://www.sidc.be/SILSO/DATA/SN_m_tot_V2.0.csv"
+  },
+  "spdf_omni2_2024_hourly_dat": {
+    "method": "GET",
+    "run_started_local": "20261228T021447",
+    "runs_verified": 2,
+    "task_json_sha256": "5e0fe137d9f3bcc861442daa93f3ee2f8efcb9910047da9ae16dd440a278a5b7",
+    "url": "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_2024.dat"
+  },
+  "swpc_observed_solar_cycle_json": {
+    "method": "GET",
+    "run_started_local": "20261228T021448",
+    "runs_verified": 2,
+    "task_json_sha256": "69b86a58713c3a00cdf5e509c31df608580f691e1b3d51fc5ca8efbb6f569c0f",
+    "url": "https://services.swpc.noaa.gov/json/solar-cycle/observed-solar-cycle-indices.json"
+  }
+}

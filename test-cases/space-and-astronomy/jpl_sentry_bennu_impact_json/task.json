@@ -1,0 +1,8 @@
+{
+  "instruction": "On NASA JPL CNEOS Sentry Earth Impact Monitoring (ssd-api.jpl.nasa.gov/sentry.api), request the detailed Sentry impact-risk JSON record for asteroid 101955 Bennu (des=101955). The full Sentry summary table without des, removed-objects queries (removed=1), other monitored asteroids (such as 29075 or 99942), other JPL SSD endpoints (sbdb.api or cad.api), and the HTML risk page do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://ssd-api\\.jpl\\.nasa\\.gov/sentry\\.api\\?des=101955$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

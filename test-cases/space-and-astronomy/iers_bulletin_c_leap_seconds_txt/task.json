@@ -1,0 +1,8 @@
+{
+  "instruction": "On the IERS Data Center (datacenter.iers.org), initiate the download of the latest plain-text IERS Bulletin C leap-second announcement (data/latestVersion/bulletinC.txt). Bulletin A, Bulletin B, Bulletin D, XML-formatted Bulletin C, Earth orientation finals files, and HTML index pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://datacenter\\.iers\\.org/data/latestVersion/bulletinC\\.txt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
