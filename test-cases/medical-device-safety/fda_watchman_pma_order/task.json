@@ -1,0 +1,8 @@
+{
+  "instruction": "Find the original FDA PMA for Boston Scientific’s WATCHMAN left atrial appendage closure technology, P130013. Open the March 2015 approval order PDF for the original device. Exclude supplement decisions, labeling and the safety and effectiveness summary.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.accessdata\\.fda\\.gov/cdrh_docs/pdf13/P130013A\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

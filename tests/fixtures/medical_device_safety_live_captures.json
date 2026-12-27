@@ -1,0 +1,86 @@
+{
+  "accessgudid_micra_json": {
+    "method": "GET",
+    "run_started_local": "20261227T201321",
+    "runs_verified": 2,
+    "task_json_sha256": "0a6223962b3a5b4bb927dddd9afd5e87ec7bed07659bb698cd06d1fb5184efed",
+    "url": "https://accessgudid.nlm.nih.gov/devices/00643169711761.json"
+  },
+  "canada_trilogy_flow_sensor": {
+    "method": "GET",
+    "run_started_local": "20261227T201326",
+    "runs_verified": 2,
+    "task_json_sha256": "91e43b11a4969438c67d63980d8deef6ceed9126c6e4cb5f9f00e736f17336ca",
+    "url": "https://recalls-rappels.canada.ca/en/alert-recall/philips-respironics-trilogy-ev300-and-evo-ventilator"
+  },
+  "fda_alaris_recall": {
+    "method": "GET",
+    "run_started_local": "20261227T201406",
+    "runs_verified": 2,
+    "task_json_sha256": "ede7ee4f490f3214a00418d85bc3d5d1cf71fc414f7852da44d023da3fd46855",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=150118"
+  },
+  "fda_apple_ecg_de_novo": {
+    "method": "GET",
+    "run_started_local": "20261227T201345",
+    "runs_verified": 2,
+    "task_json_sha256": "c8a1b935c4e9267a06806af3ed4c2f8aea00cec4cd9eb6adfa4f7f11be3fa436",
+    "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf18/DEN180044.pdf"
+  },
+  "fda_dexcom_510k_summary": {
+    "method": "GET",
+    "run_started_local": "20261227T201406",
+    "runs_verified": 2,
+    "task_json_sha256": "1955f8d2613fdfa885f40ed1e82b0bdd811173e5c6cb668df7e3ec8b49eb2aad",
+    "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf21/K213919.pdf"
+  },
+  "fda_excor_hde_probable_benefit": {
+    "method": "GET",
+    "run_started_local": "20261227T201323",
+    "runs_verified": 2,
+    "task_json_sha256": "06b664c669f382ad511508a7485c6b72b2ed66a1ddc2ab134c1e77599b659ed0",
+    "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf10/H100004B.pdf"
+  },
+  "fda_oximeter_classification": {
+    "method": "GET",
+    "run_started_local": "20261227T201406",
+    "runs_verified": 2,
+    "task_json_sha256": "e5b9e51897c2d43bfc5e17c2eed6a0e53b4a6332b75784acc2921da6952fd340",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpcd/classification.cfm?id=DQA"
+  },
+  "fda_resmed_magnet_communication": {
+    "method": "GET",
+    "run_started_local": "20261227T201424",
+    "runs_verified": 2,
+    "task_json_sha256": "36b2f1d3715458c4545626d6e288e54d290eb1d11e9633a8af335951e4d5cf77",
+    "url": "https://www.fda.gov/medical-devices/safety-communications/certain-resmed-ltd-masks-bipap-cpap-machines-recalled-due-safety-issue-magnets-may-affect-certain"
+  },
+  "fda_watchman_option_pas": {
+    "method": "GET",
+    "run_started_local": "20261227T201323",
+    "runs_verified": 2,
+    "task_json_sha256": "92c9241eca7ffe99b32f7713700f3917ab128ce46732f61ff87340c261d46700",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma_pas.cfm?t_id=843304&c_id=8404"
+  },
+  "fda_watchman_pma_order": {
+    "method": "GET",
+    "run_started_local": "20261227T201406",
+    "runs_verified": 2,
+    "task_json_sha256": "48f9c9612f4e7d9959a067a649812dc4644ee2e6cdf58f1d5b2eb9a692fddaed",
+    "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf13/P130013A.pdf"
+  },
+  "mhra_insight_key_lock": {
+    "method": "GET",
+    "run_started_local": "20261227T201336",
+    "runs_verified": 2,
+    "task_json_sha256": "5d31aa3a60c959f63bdeb9feddddbacc685bb140620c612ba60656a187a7751b",
+    "url": "https://assets.publishing.service.gov.uk/media/57c6ecaae5274a34de000002/MDA-2016-016.pdf"
+  },
+  "mhra_philips_foam_natpsa": {
+    "method": "GET",
+    "run_started_local": "20261227T201339",
+    "runs_verified": 2,
+    "task_json_sha256": "1670ab9c951e6a674d02747992e58641c04e3ddeffe7c07037452bb1561bbfd3",
+    "url": "https://assets.publishing.service.gov.uk/media/60d33fd58fa8f57ced82c703/Philips_Foam_NatPSA.pdf"
+  }
+}

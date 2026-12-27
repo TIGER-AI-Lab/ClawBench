@@ -1,0 +1,8 @@
+{
+  "instruction": "Search Health Canada Recalls and Safety Alerts for Trilogy. Open the English Type II recall published April 26, 2023 covering both the EV300 and Evo ventilators for environmental debris affecting the flow sensor. We need the notice covering both Canadian catalogue numbers, not another Trilogy alert about foam.",
+  "eval_schema": {
+    "url_pattern": "^https://recalls-rappels\\.canada\\.ca/en/alert-recall/philips-respironics-trilogy-ev300-and-evo-ventilator$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

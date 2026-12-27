@@ -1,0 +1,8 @@
+{
+  "instruction": "For our glucose monitor clearance file, find Dexcom G7 submission K213919 in the FDA 510(k) database. Check that the substantial equivalence decision is from December 2022 and open the PDF linked as Summary. The separate FDA Review Decision Summary and later G7 clearances belong in different files.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.accessdata\\.fda\\.gov/cdrh_docs/pdf21/K213919\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

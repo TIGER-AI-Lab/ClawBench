@@ -1,0 +1,8 @@
+{
+  "instruction": "In the FDA Post-Approval Studies database, find the studies ordered for WATCHMAN FLX Pro under P130013 supplement S074. Open the reporting schedule details for the OPTION study, requirement PAS001. Keep it separate from the NOAC Alone study under the same supplement and from the original PMA.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://www\\.accessdata\\.fda\\.gov/scripts/cdrh/cfdocs/cfpma/pma_pas\\.cfm\\?t_id=843304&c_id=8404|https://www\\.accessdata\\.fda\\.gov/scripts/cdrh/cfdocs/cfpma/pma_pas\\.cfm\\?c_id=8404&t_id=843304)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

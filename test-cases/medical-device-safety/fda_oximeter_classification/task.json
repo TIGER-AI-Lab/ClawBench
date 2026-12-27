@@ -1,0 +1,8 @@
+{
+  "instruction": "In FDA Product Classification, look up oximeter and open the Class II record named simply “oximeter” under 21 CFR 870.2700 for our product code crosswalk. Exclude the ear, fetal, reprocessed and over-the-counter entries and the separate total product life cycle report.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://www\\.accessdata\\.fda\\.gov/scripts/cdrh/cfdocs/cfpcd/classification\\.cfm\\?id=DQA|https://www\\.accessdata\\.fda\\.gov/scripts/cdrh/cfdocs/cfPCD/classification\\.cfm\\?ID=DQA|https://www\\.accessdata\\.fda\\.gov/scripts/cdrh/cfdocs/cfpcd/classification\\.cfm\\?id=221|https://www\\.accessdata\\.fda\\.gov/scripts/cdrh/cfdocs/cfPCD/classification\\.cfm\\?id=DQA)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

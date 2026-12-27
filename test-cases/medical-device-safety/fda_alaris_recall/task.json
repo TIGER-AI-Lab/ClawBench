@@ -1,0 +1,8 @@
+{
+  "instruction": "Our infusion pump audit concerns the Alaris PC units 8000 and 8015 whose low battery alarms could fail before infusion stopped. In the FDA Medical Device Recalls database, open the individual Class 2 recall record for event 75353 posted in March 2017. I need the terminated recall entry, not the event list or an older Model 8000 action.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://www\\.accessdata\\.fda\\.gov/scripts/cdrh/cfdocs/cfres/res\\.cfm\\?id=150118|https://www\\.accessdata\\.fda\\.gov/scripts/cdrh/cfdocs/cfRes/res\\.cfm\\?id=150118|https://www\\.accessdata\\.fda\\.gov/scripts/cdrh/cfdocs/cfRES/res\\.cfm\\?id=150118)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
