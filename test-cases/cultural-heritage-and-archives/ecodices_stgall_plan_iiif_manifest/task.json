@@ -1,0 +1,8 @@
+{
+  "instruction": "On e-codices, the Virtual Manuscript Library of Switzerland (e-codices.unifr.ch), request the IIIF Presentation Manifest JSON for the Carolingian Plan of Saint Gall (Abbey Library of St. Gall, csg-1092, /metadata/iiif/csg-1092/manifest.json). The HTML manuscript viewer (/en/list/one/csg/1092), TEI XML descriptions, individual canvas or IIIF image info endpoints, and manifests for other St. Gall codices (such as csg-0051 or csg-0359) do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?e-codices\\.unifr\\.ch/metadata/iiif/csg-1092/manifest\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Vatican Apostolic Library DigiVatLib portal (digi.vatlib.it), request the IIIF Presentation Manifest JSON for Codex Vaticanus (MSS_Vat.gr.1209, /iiif/MSS_Vat.gr.1209/manifest.json). The HTML manuscript viewer (/view/MSS_Vat.gr.1209), catalog detail pages (/mss/detail/Vat.gr.1209), individual image endpoints, and manifests for other Vatican manuscripts (such as MSS_Vat.lat.3225 or MSS_Vat.gr.1208) do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://digi\\.vatlib\\.it/iiif/MSS_Vat\\.gr\\.1209/manifest\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

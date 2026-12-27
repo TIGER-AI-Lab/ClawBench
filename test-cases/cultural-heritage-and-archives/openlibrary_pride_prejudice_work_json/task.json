@@ -1,0 +1,8 @@
+{
+  "instruction": "On Open Library (openlibrary.org), request the canonical work metadata record for Jane Austen's Pride and Prejudice (OL66554W) in JSON format (/works/OL66554W.json). RDF/XML (.rdf), YAML (.yml), the HTML work page without .json, the editions list (/works/OL66554W/editions.json), individual edition records (/books/OL...M.json), and author records (/authors/OL21594A.json) do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?openlibrary\\.org/works/OL66554W\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

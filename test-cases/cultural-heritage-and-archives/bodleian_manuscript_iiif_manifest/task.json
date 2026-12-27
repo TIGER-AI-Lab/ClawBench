@@ -1,0 +1,8 @@
+{
+  "instruction": "On Digital Bodleian / Bodleian Libraries IIIF (iiif.bodleian.ox.ac.uk), request the IIIF Presentation Manifest JSON for Bodleian Library MS. Ind. Inst. Misc. 22 (/iiif/manifest/e32a277e-91e2-4a6d-8ba6-cc4bad230410.json). The HTML Digital Bodleian object viewer, individual canvas or annotation endpoints, IIIF image info.json endpoints, and manifests for other manuscripts do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://iiif\\.bodleian\\.ox\\.ac\\.uk/iiif/manifest/e32a277e-91e2-4a6d-8ba6-cc4bad230410\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

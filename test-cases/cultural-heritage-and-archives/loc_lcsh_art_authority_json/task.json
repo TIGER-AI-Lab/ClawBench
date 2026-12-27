@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Library of Congress Linked Data Service (id.loc.gov), request the Library of Congress Subject Headings (LCSH) authority record for Art (sh85007461) in JSON format (/authorities/subjects/sh85007461.json). RDF/XML (.rdf), Turtle (.ttl), N-Triples (.nt), MADS/RDF XML (.madsrdf.xml), SKOS/RDF (.skos.rdf), HTML authority pages (.html), and other LCSH authority IDs do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://id\\.loc\\.gov/authorities/subjects/sh85007461\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

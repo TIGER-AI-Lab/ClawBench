@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Musée du Louvre Collections portal (collections.louvre.fr), request the structured JSON artwork record for Leonardo da Vinci's Mona Lisa (La Joconde, ark:/53355/cl010062370, /ark:/53355/cl010062370.json). The HTML artwork page without .json, IIIF manifest endpoints, search result pages, and other Louvre artworks (such as Venus de Milo cl010277627 or Winged Victory cl010252531) do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://collections\\.louvre\\.fr/ark:/53355/cl010062370\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
