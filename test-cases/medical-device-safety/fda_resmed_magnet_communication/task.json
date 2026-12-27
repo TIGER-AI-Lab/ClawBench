@@ -1,0 +1,8 @@
+{
+  "instruction": "In FDA’s 2024 Safety Communications archive, open the January 18 communication for patients and caregivers about magnetic interference with implants from ResMed AirFit and AirTouch masks. I need FDA’s safety communication itself, not the recall listing, the company announcement or a Philips mask warning.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.fda\\.gov/medical-devices/safety-communications/certain-resmed-ltd-masks-bipap-cpap-machines-recalled-due-safety-issue-magnets-may-affect-certain$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

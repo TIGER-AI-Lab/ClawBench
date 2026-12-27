@@ -1,0 +1,8 @@
+{
+  "instruction": "For a pediatric circulatory support review, locate Berlin Heart EXCOR in the FDA Humanitarian Device Exemption database. From the original December 2011 H100004 record, open the Summary of Safety and Probable Benefit PDF. The approval order, labeling and subsequent supplements are separate documents.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://www\\.accessdata\\.fda\\.gov/cdrh_docs/pdf10/H100004B\\.pdf|https://www\\.accessdata\\.fda\\.gov/cdrh_docs/pdf10/H100004b\\.pdf|https://www\\.accessdata\\.fda\\.gov/cdrh_docs/pdf10/h100004b\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

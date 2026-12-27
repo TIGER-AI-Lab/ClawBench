@@ -1,0 +1,8 @@
+{
+  "instruction": "For a respiratory equipment safety audit, locate the MHRA National Patient Safety Alert of 23 June 2021 about inhalation of particles and volatile organic compounds from Philips ventilators, CPAP and BiPAP devices. Open the national alert PDF linked from GOV.UK, rather than either manufacturer field safety notice.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://assets\\.publishing\\.service\\.gov\\.uk/media/60d33fd58fa8f57ced82c703/Philips_Foam_NatPSA\\.pdf|https://assets\\.publishing\\.service\\.gov\\.uk/media/60d33fd58fa8f57ced82c703/Philips_Foam_NaPSA_update\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "Find the MHRA alert about the Accu-Chek Insight insulin pump’s Key Lock and the Quick Bolus keys. From the 1 September 2016 GOV.UK notice, open the original Medical Device Alert PDF for our training file. Exclude manufacturer instructions and general pump safety guidance.",
+  "eval_schema": {
+    "url_pattern": "^https://assets\\.publishing\\.service\\.gov\\.uk/media/57c6ecaae5274a34de000002/MDA-2016-016\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

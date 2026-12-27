@@ -1,0 +1,8 @@
+{
+  "instruction": "Our implant inventory has a Medtronic Micra with primary DI 00643169711761. Use NLM AccessGUDID to check that the model is MC1VR01US and request the single-device JSON export from its record. We need the US model with the leading zeros intact, not the XML export or a search results list.",
+  "eval_schema": {
+    "url_pattern": "^https://accessgudid\\.nlm\\.nih\\.gov/devices/00643169711761\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

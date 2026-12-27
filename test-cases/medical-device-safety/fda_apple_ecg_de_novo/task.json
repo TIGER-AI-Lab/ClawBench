@@ -1,0 +1,8 @@
+{
+  "instruction": "Use FDA’s De Novo database to find Apple’s September 2018 decision for the ECG App that records a single-channel ECG. Open the classification order PDF establishing the over-the-counter electrocardiograph software category, not the review summary or the separate irregular rhythm notification decision.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.accessdata\\.fda\\.gov/cdrh_docs/pdf18/DEN180044\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

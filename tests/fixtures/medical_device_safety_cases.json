@@ -1,0 +1,239 @@
+{
+  "fda_alaris_recall": {
+    "start": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?start_search=1&event_id=75353",
+    "accept": [
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=150118",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?id=150118",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=150118"
+    ],
+    "reject": [
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?start_search=1&event_id=75353",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=93511",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=146476",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=178297",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?start_search=1&recallnumber=Z-1520-2017"
+    ],
+    "facts": [
+      "Z-1520-2017",
+      "75353",
+      "Class 2 Device Recall",
+      "Terminated",
+      "April 24, 2020",
+      "8000 and 8015",
+      "Low Battery"
+    ]
+  },
+  "fda_dexcom_510k_summary": {
+    "start": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K213919",
+    "accept": [
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf21/K213919.pdf"
+    ],
+    "reject": [
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K213919",
+      "https://www.accessdata.fda.gov/cdrh_docs/reviews/K213919.pdf",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240902.pdf"
+    ],
+    "facts": [
+      "K213919",
+      "December 7, 2022",
+      "Dexcom G7",
+      "QBJ",
+      "substantially equivalent"
+    ]
+  },
+  "fda_watchman_pma_order": {
+    "start": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P130013",
+    "accept": [
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf13/P130013A.pdf"
+    ],
+    "reject": [
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P130013",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf13/P130013B.pdf",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf13/P130013C.pdf",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf13/P130013S074A.pdf"
+    ],
+    "facts": [
+      "March 13, 2015",
+      "P130013",
+      "WATCHMAN LAA Closure Technology"
+    ]
+  },
+  "fda_oximeter_classification": {
+    "start": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpcd/classification.cfm?start_search=1&devicename=oximeter",
+    "accept": [
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpcd/classification.cfm?id=DQA",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=DQA",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpcd/classification.cfm?id=221",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?id=DQA"
+    ],
+    "reject": [
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpcd/classification.cfm?start_search=1&devicename=oximeter",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpcd/classification.cfm?id=MMA",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpcd/classification.cfm?id=DPZ",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpcd/classification.cfm?id=NLF",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpcd/classification.cfm?id=OLK",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfTPLC/tplc.cfm?id=DQA"
+    ],
+    "facts": [
+      "Product Code DQA",
+      "Regulation Number 870.2700",
+      "Device Class 2",
+      "Review Panel Anesthesiology"
+    ]
+  },
+  "accessgudid_micra_json": {
+    "start": "https://accessgudid.nlm.nih.gov/devices/00643169711761",
+    "accept": [
+      "https://accessgudid.nlm.nih.gov/devices/00643169711761.json"
+    ],
+    "reject": [
+      "https://accessgudid.nlm.nih.gov/devices/00643169711761",
+      "https://accessgudid.nlm.nih.gov/devices/00643169711761.xml",
+      "https://accessgudid.nlm.nih.gov/devices/643169711761.json",
+      "https://accessgudid.nlm.nih.gov/devices/00643169711762.json"
+    ],
+    "facts": [
+      "00643169711761",
+      "Primary",
+      "MC1VR01US",
+      "MEDTRONIC, INC.",
+      "Micra"
+    ]
+  },
+  "fda_watchman_option_pas": {
+    "start": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma_pas.cfm?tid=843304",
+    "accept": [
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma_pas.cfm?t_id=843304&c_id=8404",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma_pas.cfm?c_id=8404&t_id=843304"
+    ],
+    "reject": [
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma_pas.cfm?tid=843304",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma_pas.cfm?t_id=843304&c_id=8405",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma_pas.cfm?c_id=3357&t_id=512509",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P130013",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma_pas.cfm?t_id=843304"
+    ],
+    "facts": [
+      "WATCHMAN FLX Pro OPTION PAS",
+      "P130013",
+      "S074",
+      "PAS001",
+      "NCT03795298"
+    ]
+  },
+  "fda_excor_hde_probable_benefit": {
+    "start": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=h100004",
+    "accept": [
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf10/H100004B.pdf",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf10/H100004b.pdf",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf10/h100004b.pdf"
+    ],
+    "reject": [
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=h100004",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf10/H100004A.pdf",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf10/H100004C.pdf"
+    ],
+    "facts": [
+      "H100004",
+      "EXCOR",
+      "SUMMARY OF SAFETY AND PROBABLE BENEFIT",
+      "December 16, 2011",
+      "Berlin Heart"
+    ]
+  },
+  "canada_trilogy_flow_sensor": {
+    "start": "https://recalls-rappels.canada.ca/en/search/site?search_api_fulltext=Trilogy",
+    "accept": [
+      "https://recalls-rappels.canada.ca/en/alert-recall/philips-respironics-trilogy-ev300-and-evo-ventilator"
+    ],
+    "reject": [
+      "https://recalls-rappels.canada.ca/en/search/site?search_api_fulltext=Trilogy",
+      "https://recalls-rappels.canada.ca/en/alert-recall/trilogy-evo-and-trilogy-ev300",
+      "https://recalls-rappels.canada.ca/en/alert-recall/trilogy-ev300",
+      "https://recalls-rappels.canada.ca/en/alert-recall/trilogy-ev300-0",
+      "https://recalls-rappels.canada.ca/en/alert-recall/trilogy-ventilators"
+    ],
+    "facts": [
+      "RA-73573",
+      "2023-04-26",
+      "Type II",
+      "CA2200X12B",
+      "CA2110X12B",
+      "flow sensor"
+    ]
+  },
+  "mhra_insight_key_lock": {
+    "start": "https://www.gov.uk/drug-device-alerts/accu-chek-insight-insulin-pump-system-risk-of-over-or-under-infusion-of-insulin",
+    "accept": [
+      "https://assets.publishing.service.gov.uk/media/57c6ecaae5274a34de000002/MDA-2016-016.pdf"
+    ],
+    "reject": [
+      "https://www.gov.uk/drug-device-alerts/accu-chek-insight-insulin-pump-system-risk-of-over-or-under-infusion-of-insulin",
+      "https://assets.publishing.service.gov.uk/media/60d33fd58fa8f57ced82c703/Philips_Foam_NaPSA_update.pdf",
+      "https://assets.publishing.service.gov.uk/media/57c6ecaae5274a34de000002/MDA-2016-015.pdf"
+    ],
+    "facts": [
+      "MDA/2016/016",
+      "01 September 2016",
+      "Insight",
+      "Key Lock",
+      "Quick Bolus"
+    ]
+  },
+  "fda_apple_ecg_de_novo": {
+    "start": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180044",
+    "accept": [
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf18/DEN180044.pdf"
+    ],
+    "reject": [
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180044",
+      "https://www.accessdata.fda.gov/cdrh_docs/reviews/DEN180044.pdf",
+      "https://www.accessdata.fda.gov/cdrh_docs/pdf18/DEN180042.pdf"
+    ],
+    "facts": [
+      "DEN180044",
+      "September 11, 2018",
+      "ECG App",
+      "870.2345",
+      "QDA"
+    ]
+  },
+  "mhra_philips_foam_natpsa": {
+    "start": "https://www.gov.uk/drug-device-alerts/national-patient-safety-alert-philips-ventilator-cpap-and-bipap-devices-potential-for-patient-harm-due-to-inhalation-of-particles-and-volatile-organic-compounds-natpsa-slash-2021-slash-005-slash-mhra",
+    "accept": [
+      "https://assets.publishing.service.gov.uk/media/60d33fd58fa8f57ced82c703/Philips_Foam_NatPSA.pdf",
+      "https://assets.publishing.service.gov.uk/media/60d33fd58fa8f57ced82c703/Philips_Foam_NaPSA_update.pdf"
+    ],
+    "reject": [
+      "https://www.gov.uk/drug-device-alerts/national-patient-safety-alert-philips-ventilator-cpap-and-bipap-devices-potential-for-patient-harm-due-to-inhalation-of-particles-and-volatile-organic-compounds-natpsa-slash-2021-slash-005-slash-mhra",
+      "https://www.cas.mhra.gov.uk/ViewandAcknowledgment/ViewAlert.aspx?AlertID=103161",
+      "https://assets.publishing.service.gov.uk/media/57c6ecaae5274a34de000002/MDA-2016-016.pdf",
+      "https://assets.publishing.service.gov.uk/media/60d33fd58fa8f57ced82c703/Philips_Foam_FSN.pdf"
+    ],
+    "facts": [
+      "NatPSA/2021/005/MHRA",
+      "23/06/2021",
+      "Philips",
+      "volatile organic compounds"
+    ]
+  },
+  "fda_resmed_magnet_communication": {
+    "start": "https://www.fda.gov/medical-devices/safety-communications/2024-safety-communications",
+    "accept": [
+      "https://www.fda.gov/medical-devices/safety-communications/certain-resmed-ltd-masks-bipap-cpap-machines-recalled-due-safety-issue-magnets-may-affect-certain"
+    ],
+    "reject": [
+      "https://www.fda.gov/medical-devices/safety-communications/2024-safety-communications",
+      "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/resmed-ltd-recalls-continuous-positive-airway-pressure-cpap-masks-magnets-due-possible-magnetic",
+      "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/resmed-notifies-customers-about-updated-instructions-and-labeling-masks-magnets-due-potential"
+    ],
+    "facts": [
+      "January 18, 2024",
+      "AirFit",
+      "AirTouch",
+      "ResMed",
+      "magnets",
+      "Class I recall"
+    ]
+  }
+}
