@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NOAA National Data Buoy Center portal, retrieve the real-time standard meteorological text table for Cape Canaveral Station 41009 (41009.txt). Other Florida stations or spectral wave summaries do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ndbc\\.noaa\\.gov/data/realtime2/41009\\.txt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

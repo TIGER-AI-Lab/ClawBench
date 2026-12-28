@@ -1,0 +1,8 @@
+{
+  "instruction": "On the USGS Earthquake Hazards Program feed, retrieve the past-day all-earthquakes GeoJSON summary feed (all_day.geojson). Hour/week/month feeds, M4.5+ filtered feeds, and CSV/Atom summaries do not qualify. A saved file is not required; the outcome is initiation of the correct GET request.",
+  "eval_schema": {
+    "url_pattern": "^https://earthquake\\.usgs\\.gov/earthquakes/feed/v1\\.0/summary/all_day\\.geojson$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

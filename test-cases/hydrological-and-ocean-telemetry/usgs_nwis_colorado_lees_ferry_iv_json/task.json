@@ -1,0 +1,8 @@
+{
+  "instruction": "On the USGS National Water Information System instantaneous-values web service, query discharge (parameterCd=00060) in JSON format for Colorado River at Lees Ferry (site 09380000) over the latest 1-day period (P1D). Other sites, gage-height-only queries, or daily-values endpoints do not qualify. A saved file is not required; the outcome is initiation of the correct GET request.",
+  "eval_schema": {
+    "url_pattern": "^https://waterservices\\.usgs\\.gov/nwis/iv/\\?(?=.*format=json)(?=.*sites=09380000)(?=.*period=P1D)(?=.*parameterCd=00060).*$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
