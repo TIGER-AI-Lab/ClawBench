@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Energinet Energi Data Service public API, query the Nordic day-ahead Elspotprices dataset (/dataset/Elspotprices) with limit=5. Other datasets (ElectricityProdex5MinRealtime, CO2Emis, ImbalancePrice), different limits, or unfiltered full-table downloads do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://api\\.energidataservice\\.dk/dataset/Elspotprices\\?limit=5$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

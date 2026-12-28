@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Fraunhofer ISE Energy-Charts public API, request German (country=de) public net electricity generation by source (/public_power) for the exact two-day window 2024-01-01 to 2024-01-02 in JSON format. Other country codes (fr, ch, eu), other endpoints (/total_power, /price, /installed_power), or different date ranges do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://api\\.energy-charts\\.info/public_power\\?(?:(?:country=de&start=2024-01-01&end=2024-01-02)|(?:country=de&end=2024-01-02&start=2024-01-01)|(?:start=2024-01-01&end=2024-01-02&country=de)|(?:start=2024-01-01&country=de&end=2024-01-02)|(?:end=2024-01-02&country=de&start=2024-01-01)|(?:end=2024-01-02&start=2024-01-01&country=de))$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

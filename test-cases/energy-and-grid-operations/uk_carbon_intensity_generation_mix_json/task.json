@@ -1,0 +1,8 @@
+{
+  "instruction": "On the UK National Grid ESO Carbon Intensity API portal, retrieve the current GB national electricity generation mix JSON (/generation). Emission factors (/intensity/factors), national intensity forecasts (/intensity), and regional endpoints (/regional) do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://api\\.carbonintensity\\.org\\.uk/generation/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

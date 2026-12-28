@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NREL Open Energy Data Initiative (OEDI) Annual Technology Baseline archive, download the 2024 v2.0.0 Electricity ATB table in CSV format (ATBe.csv). The Parquet release (ATBe.parquet), earlier 2023/2022 editions, and Transportation ATB tables do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://oedi-data-lake\\.s3\\.amazonaws\\.com/ATB/electricity/csv/2024/v2\\.0\\.0/ATBe\\.csv$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
