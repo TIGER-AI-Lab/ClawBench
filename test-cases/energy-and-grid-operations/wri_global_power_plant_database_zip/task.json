@@ -1,0 +1,8 @@
+{
+  "instruction": "On the World Resources Institute (WRI) Resource Watch data portal, download the Global Power Plant Database v1.3.0 complete ZIP release (global_power_plant_database_v_1_3.zip). Earlier releases (v1.2, v1.1) and methodology PDFs do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://wri-dataportal-prod\\.s3\\.amazonaws\\.com/manual/global_power_plant_database_v_1_3\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

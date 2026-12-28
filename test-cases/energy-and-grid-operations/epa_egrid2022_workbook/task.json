@@ -1,0 +1,8 @@
+{
+  "instruction": "On the US EPA eGRID portal, download the complete eGRID 2022 Microsoft Excel workbook (egrid2022_data.xlsx). Earlier eGRID editions (2021, 2020), metric-unit workbooks, summary tables, and PDF technical guides do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?epa\\.gov/system/files/documents/2024-01/egrid2022_data\\.xlsx$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

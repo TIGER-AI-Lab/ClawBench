@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Bundesnetzagentur SMARD electricity market data portal, request the hourly timestamp index JSON for German total grid load / realized electricity consumption (filter 410, region DE, resolution hour: /app/chart_data/410/DE/index_hour.json). Quarter-hour, daily, weekly, or monthly indices, other region codes (AT, LU, DE-LU), and other filter IDs do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.smard\\.de/app/chart_data/410/DE/index_hour\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

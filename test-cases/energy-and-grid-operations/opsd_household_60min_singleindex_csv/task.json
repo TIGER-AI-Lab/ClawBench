@@ -1,0 +1,8 @@
+{
+  "instruction": "On Open Power System Data (OPSD), open the 2020-04-15 Household Data package and download the 60-minute single-index CSV (household_data_60min_singleindex.csv). The 1-minute or 15-minute CSVs, multiindex or stacked files, SQLite database, and datapackage.json do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://data\\.open-power-system-data\\.org/household_data/2020-04-15/household_data_60min_singleindex\\.csv$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

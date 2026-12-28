@@ -1,0 +1,8 @@
+{
+  "instruction": "On Open Power System Data (OPSD), open the 2020-10-01 Conventional Power Plants data package and download the Germany-specific CSV registry (conventional_power_plants_DE.csv). The EU-wide aggregate file (conventional_power_plants_EU.csv), renewable power plant lists, Excel workbooks, and SQLite exports do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://data\\.open-power-system-data\\.org/conventional_power_plants/2020-10-01/conventional_power_plants_DE\\.csv$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

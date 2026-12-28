@@ -1,0 +1,8 @@
+{
+  "instruction": "On the UK National Grid ESO Carbon Intensity API portal, retrieve the official per-fuel-type carbon intensity emission factors JSON (/intensity/factors). Live half-hourly carbon intensity (/intensity), regional forecasts (/regional), and generation mix (/generation) endpoints do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://api\\.carbonintensity\\.org\\.uk/intensity/factors/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

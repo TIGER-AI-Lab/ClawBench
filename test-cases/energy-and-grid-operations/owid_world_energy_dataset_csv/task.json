@@ -1,0 +1,8 @@
+{
+  "instruction": "From the Our World in Data (OWID) Energy repository, download the complete primary energy dataset CSV (owid-energy-data.csv) from the master branch. The codebook CSV (owid-energy-codebook.csv), JSON export, CO2 repository dataset (owid-co2-data.csv), and HTML repository views do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://raw\\.githubusercontent\\.com/owid/energy-data/(?:refs/heads/)?master/owid-energy-data\\.csv$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On the UK National Energy System Operator (NESO) Data Portal, open the Historic Demand Data dataset and download the 2024 half-hourly demand CSV (demanddata_2024.csv). Earlier years (2023, 2022), 2025 rolling files, and dataset JSON metadata do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://api\\.neso\\.energy/dataset/7a12172a-939c-404c-b581-a6128b74f588/resource/177f6fa4-ae49-4182-81ea-0c6b35f26ca6/download/demanddata_2024\\.csv$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
