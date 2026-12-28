@@ -1,0 +1,8 @@
+{
+  "instruction": "On ambientCG, use the public v2 JSON API to retrieve the full metadata record for PBR material Bricks 059 (Bricks059) specifically requesting downloadable archive links in the payload. Requests that omit the download-link inclusion option, request image or tag metadata instead, omit the asset ID, query neighboring brick assets, or open the HTML asset page do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?ambientcg\\.com/api/v2/full_json\\?(?:(?:id=Bricks059&include=downloadData)|(?:include=downloadData&id=Bricks059))$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On the official Khronos Registry website, download the canonical XML API specification registry for core OpenGL. Platform window-system registries (GLX, WGL, EGL), C header files, Vulkan registries, GitHub mirrors, and HTML index pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://registry\\.khronos\\.org/OpenGL/xml/gl\\.xml$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
