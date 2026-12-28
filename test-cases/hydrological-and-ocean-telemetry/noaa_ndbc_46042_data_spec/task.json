@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NOAA National Data Buoy Center portal, retrieve the real-time raw non-directional spectral wave density file for Station 46042 (46042.data_spec). Standard meteorological (.txt), directional (.swdir), and wave summary (.spec) files do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ndbc\\.noaa\\.gov/data/realtime2/46042\\.data_spec$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

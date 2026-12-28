@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NOAA Space Weather Prediction Center data service, retrieve the official NOAA space weather scales JSON summary (noaa-scales.json). Planetary K-index tables, alerts feeds, and HTML forecast pages do not qualify. A saved file is not required; the outcome is initiation of the correct GET request.",
+  "eval_schema": {
+    "url_pattern": "^https://services\\.swpc\\.noaa\\.gov/products/noaa-scales\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

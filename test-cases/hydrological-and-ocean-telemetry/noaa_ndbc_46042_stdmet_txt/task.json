@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NOAA National Data Buoy Center portal, retrieve the real-time 45-day standard meteorological data text file for Monterey Bay Station 46042 (46042.txt). Spectral wave files (.data_spec, .spec), drifting buoy logs, and other station IDs do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ndbc\\.noaa\\.gov/data/realtime2/46042\\.txt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

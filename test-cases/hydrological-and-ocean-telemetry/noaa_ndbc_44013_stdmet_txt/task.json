@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NOAA National Data Buoy Center portal, retrieve the real-time standard meteorological text file for Boston Approach Station 44013 (44013.txt). Other New England buoys or spectral files do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ndbc\\.noaa\\.gov/data/realtime2/44013\\.txt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

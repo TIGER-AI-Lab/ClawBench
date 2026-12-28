@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NOAA Space Weather Prediction Center data service, fetch the secondary GOES satellite 7-day solar X-ray flux JSON feed (xrays-7-day.json). Primary satellite feeds and shorter time windows do not qualify. A saved file is not required; the outcome is initiation of the correct GET request.",
+  "eval_schema": {
+    "url_pattern": "^https://services\\.swpc\\.noaa\\.gov/json/goes/secondary/xrays-7-day\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NOAA Space Weather Prediction Center data service, retrieve the official NOAA planetary K-index JSON product (noaa-planetary-k-index.json). Forecast files, Boulder K-index tables, and text summaries do not qualify. A saved file is not required; the outcome is initiation of the correct GET request.",
+  "eval_schema": {
+    "url_pattern": "^https://services\\.swpc\\.noaa\\.gov/products/noaa-planetary-k-index\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
