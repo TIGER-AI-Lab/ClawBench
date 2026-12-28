@@ -1,0 +1,8 @@
+{
+  "instruction": "From the Stanford 3D Scanning Repository, download the canonical gzipped tar archive containing the Stanford Bunny range scan and reconstructions. Other classic scan archives (Dragon, Happy Buddha, Lucy, Armadillo), standalone PLY files, and HTML repository index pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://graphics\\.stanford\\.edu/pub/3Dscanrep/bunny\\.tar\\.gz$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

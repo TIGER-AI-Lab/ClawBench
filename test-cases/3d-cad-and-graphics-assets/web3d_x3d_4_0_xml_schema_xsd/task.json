@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Web3D Consortium specifications portal, download the official W3C XML Schema file for ISO/IEC 19776-1 X3D version 4.0. Older X3D schema versions (3.3 or earlier), DTD files, JSON Schema exports, changelogs, and HTML schema documentation pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?web3d\\.org/specifications/x3d-4\\.0\\.xsd$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

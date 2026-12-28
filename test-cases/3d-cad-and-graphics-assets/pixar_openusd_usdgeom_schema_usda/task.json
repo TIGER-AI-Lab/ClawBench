@@ -1,0 +1,8 @@
+{
+  "instruction": "In the Pixar OpenUSD repository on GitHub, download the raw ASCII schema source file defining core geometric primitives from the stable release branch. The development branch, auto-generated schema files, shading/lighting/physics/skeleton schemas, C++ headers, and HTML GitHub blob pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://raw\\.githubusercontent\\.com/PixarAnimationStudios/OpenUSD/release/pxr/usd/usdGeom/schema\\.usda$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

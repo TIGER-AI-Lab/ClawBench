@@ -1,0 +1,8 @@
+{
+  "instruction": "On Poly Haven, locate the outdoor HDRI environment 'Kloofendal 48d Partly Cloudy (Pure Sky)' and initiate the direct file download for its 1K resolution OpenEXR (.exr) map. Radiance HDR (.hdr) files, higher resolutions (2K, 4K, 8K, 16K), non-Pure-Sky Kloofendal variants, metadata API JSON endpoints, and HTML asset pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://dl\\.polyhaven\\.org/file/ph-assets/HDRIs/exr/1k/kloofendal_48d_partly_cloudy_puresky_1k\\.exr$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

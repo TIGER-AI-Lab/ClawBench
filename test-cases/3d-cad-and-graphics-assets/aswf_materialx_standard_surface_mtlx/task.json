@@ -1,0 +1,8 @@
+{
+  "instruction": "In the Academy Software Foundation MaterialX repository on GitHub, download the raw BSDF library definition file for Autodesk Standard Surface from the default branch. OpenPBR, glTF PBR, USD Preview Surface, standard-library math definitions, example scene files, release tags, and HTML GitHub file viewer pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://raw\\.githubusercontent\\.com/AcademySoftwareFoundation/MaterialX/main/libraries/bxdf/standard_surface\\.mtlx$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

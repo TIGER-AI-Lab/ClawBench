@@ -1,0 +1,8 @@
+{
+  "instruction": "On the PhysicallyBased PBR reference database, request the v2 API JSON catalog listing all measured physically based materials. The v1 API, cameras or lights endpoints, individual material endpoints, query-parameterized URLs, and the HTML web frontend do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://api\\.physicallybased\\.info/v2/materials/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

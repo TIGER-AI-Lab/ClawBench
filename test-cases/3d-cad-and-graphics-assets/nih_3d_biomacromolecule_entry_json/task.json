@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NIH 3D repository, find the public biomacromolecule entry titled 'PanDDA analysis group deposition -- Crystal Structure of SARS-CoV-2 main protease in complex with Z1271660837' (deposited 2020-03-28) and request its public JSON API entry record. The HTML entry webpage, collection list or search endpoints, neighboring entry IDs, and sub-resource file routes do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://3d\\.nih\\.gov/api/entries/3DPX-013250/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

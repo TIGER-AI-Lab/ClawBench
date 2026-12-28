@@ -1,0 +1,72 @@
+{
+  "ambientcg_bricks059_download_json": {
+    "method": "GET",
+    "run_started_local": "20261228T231011",
+    "runs_verified": 2,
+    "task_json_sha256": "499ce7a3b0762f234319c9182a89d14dfde49ed55afc5118358cd230b9597ff8",
+    "url": "https://ambientcg.com/api/v2/full_json?id=Bricks059&include=downloadData"
+  },
+  "aswf_materialx_standard_surface_mtlx": {
+    "method": "GET",
+    "run_started_local": "20261228T231014",
+    "runs_verified": 2,
+    "task_json_sha256": "712707dac9f27621527f210350ea5f32aec7fa399b2e1e277707db7c9391c530",
+    "url": "https://raw.githubusercontent.com/AcademySoftwareFoundation/MaterialX/main/libraries/bxdf/standard_surface.mtlx"
+  },
+  "khronos_gltf_iridescent_dish_glb": {
+    "method": "GET",
+    "run_started_local": "20261228T231015",
+    "runs_verified": 2,
+    "task_json_sha256": "c1089b9086ed4775c853979c8e27f1c322defb96f4d5b08138c3d4b87a3a2d40",
+    "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/IridescentDishWithOlives/glTF-Binary/IridescentDishWithOlives.glb"
+  },
+  "khronos_opengl_registry_gl_xml": {
+    "method": "GET",
+    "run_started_local": "20261228T231016",
+    "runs_verified": 2,
+    "task_json_sha256": "c23f55491f5ddaee9ec9be4a8f6cc99ef368fb080c86a1d08dbf098041442a27",
+    "url": "https://registry.khronos.org/OpenGL/xml/gl.xml"
+  },
+  "nih_3d_biomacromolecule_entry_json": {
+    "method": "GET",
+    "run_started_local": "20261228T231018",
+    "runs_verified": 2,
+    "task_json_sha256": "8591b276d052c4ff9eae1129e93c58787982e9e9d6104929672ffa8b86a257ee",
+    "url": "https://3d.nih.gov/api/entries/3DPX-013250"
+  },
+  "physicallybased_v2_materials_json": {
+    "method": "GET",
+    "run_started_local": "20261228T231022",
+    "runs_verified": 2,
+    "task_json_sha256": "f51d630e23ba08431f82afd7b7411cdb0fa5e7b52df94856f9d165a520ded16a",
+    "url": "https://api.physicallybased.info/v2/materials"
+  },
+  "pixar_openusd_usdgeom_schema_usda": {
+    "method": "GET",
+    "run_started_local": "20261228T231023",
+    "runs_verified": 2,
+    "task_json_sha256": "dddf399b0697cc2311c933e4c9082961cc9a83071b145ab5b8a012ddd1d32e0e",
+    "url": "https://raw.githubusercontent.com/PixarAnimationStudios/OpenUSD/release/pxr/usd/usdGeom/schema.usda"
+  },
+  "polyhaven_kloofendal_puresky_1k_exr": {
+    "method": "GET",
+    "run_started_local": "20261228T231024",
+    "runs_verified": 2,
+    "task_json_sha256": "d29cd2bc746309cd55c19ba3b0a8b35f6503c74a85d8204a4cf3e081357f395d",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/1k/kloofendal_48d_partly_cloudy_puresky_1k.exr"
+  },
+  "stanford_bunny_3d_scan_tar_gz": {
+    "method": "GET",
+    "run_started_local": "20261228T231025",
+    "runs_verified": 2,
+    "task_json_sha256": "55fa037f2a4a81ec256b9f58fc7c447c610b9bfd068173e3ed6f6376d6e5c513",
+    "url": "https://graphics.stanford.edu/pub/3Dscanrep/bunny.tar.gz"
+  },
+  "web3d_x3d_4_0_xml_schema_xsd": {
+    "method": "GET",
+    "run_started_local": "20261228T231028",
+    "runs_verified": 2,
+    "task_json_sha256": "de739ee980ac54c23ee335201fb67e8903b65a8d59cb2ab711f2d51860836b35",
+    "url": "https://www.web3d.org/specifications/x3d-4.0.xsd"
+  }
+}

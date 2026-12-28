@@ -1,0 +1,8 @@
+{
+  "instruction": "In the current Khronos Group glTF Sample Assets repository on GitHub, download the raw single-file binary GLB variant of the Iridescent Dish With Olives PBR extension showcase model. Uncompressed multi-file glTF, KTX/BasisU variants, raw binary buffers, the archived glTF Sample Models repository, neighboring models, and HTML GitHub pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://raw\\.githubusercontent\\.com/KhronosGroup/glTF-Sample-Assets/main/Models/IridescentDishWithOlives/glTF-Binary/IridescentDishWithOlives\\.glb$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
