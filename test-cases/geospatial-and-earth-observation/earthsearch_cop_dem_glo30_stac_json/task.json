@@ -1,0 +1,8 @@
+{
+  "instruction": "On Element 84 Earth Search STAC API (v1), open the Copernicus DEM GLO-30 (30-meter global digital elevation model) collection metadata JSON endpoint. The coarser 90-meter Copernicus DEM collection (cop-dem-glo-90), Sentinel-2 or Landsat collections, the top-level collections list, and collection items queries do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://earth-search\\.aws\\.element84\\.com/v1/collections/cop-dem-glo-30/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

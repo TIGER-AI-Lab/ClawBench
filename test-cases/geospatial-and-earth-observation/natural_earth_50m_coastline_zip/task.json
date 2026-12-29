@@ -1,0 +1,8 @@
+{
+  "instruction": "On Natural Earth, download the 1:50m medium-scale Physical vector Coastline dataset archive (ne_50m_coastline.zip). Large-scale 1:10m or small-scale 1:110m coastlines, Land or Ocean polygon archives, Cultural boundary datasets, and HTML catalog pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:naciscdn\\.org/naturalearth|www\\.naturalearthdata\\.com/http//www\\.naturalearthdata\\.com/download)/50m/physical/ne_50m_coastline\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

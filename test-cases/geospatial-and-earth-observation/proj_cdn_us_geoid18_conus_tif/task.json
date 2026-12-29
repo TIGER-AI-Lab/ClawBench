@@ -1,0 +1,8 @@
+{
+  "instruction": "On the PROJ Geodetic Grid CDN, download the NOAA US GEOID18 geoid undulation model for the conterminous United States in Cloud-Optimized GeoTIFF format (us_noaa_g2018u0.tif). The Puerto Rico/USVI GEOID18 grid (us_noaa_g2018p0.tif), legacy GEOID12B or GEOID09 models, sidecar metadata files, and the root files.geojson index do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://cdn\\.proj\\.org/us_noaa_g2018u0\\.tif$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

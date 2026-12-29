@@ -1,0 +1,8 @@
+{
+  "instruction": "On the USGS LandsatLook STAC server, open the Collection 2 Level-2 Surface Reflectance collection metadata JSON (landsat-c2l2-sr). Level-1 data (landsat-c2l1), Level-2 Surface Temperature (landsat-c2l2-st), Albers-projected surface reflectance (landsat-c2l2alb-sr), Level-3 science products, the root collections listing, and item searches do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://landsatlook\\.usgs\\.gov/stac-server/collections/landsat-c2l2-sr/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

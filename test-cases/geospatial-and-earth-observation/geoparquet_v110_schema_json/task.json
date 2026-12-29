@@ -1,0 +1,8 @@
+{
+  "instruction": "On the GeoParquet specification portal, download the official JSON Schema for the v1.1.0 release (schema.json). Earlier releases such as v1.0.0 or beta schemas, example metadata files, and the HTML release notes page do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?geoparquet\\.org/releases/v1\\.1\\.0/schema\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

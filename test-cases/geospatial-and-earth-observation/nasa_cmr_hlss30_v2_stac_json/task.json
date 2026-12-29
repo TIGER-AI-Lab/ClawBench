@@ -1,0 +1,8 @@
+{
+  "instruction": "On NASA Earthdata CMR-STAC under the LPCLOUD provider catalog, open the collection metadata JSON for the Harmonized Landsat Sentinel-2 Sentinel-2 MSI Surface Reflectance 30 m v2.0 product (HLSS30_2.0). The Landsat OLI counterpart (HLSL30_2.0), ASTER GDEM or MODIS collections, the LPCLOUD collections root, and item-search endpoints do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://cmr\\.earthdata\\.nasa\\.gov/stac/LPCLOUD/collections/HLSS30_2\\.0/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

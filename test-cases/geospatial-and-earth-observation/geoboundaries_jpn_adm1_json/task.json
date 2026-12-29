@@ -1,0 +1,8 @@
+{
+  "instruction": "On the geoBoundaries public API, retrieve the current gbOpen administrative boundary metadata JSON for Japan at ADM1 (prefecture) level. Country-level ADM0, municipal ADM2, gbHumanitarian or gbAuthoritative releases, neighboring countries, and all-country aggregate endpoints do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?geoboundaries\\.org/api/current/gbOpen/JPN/ADM1/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
