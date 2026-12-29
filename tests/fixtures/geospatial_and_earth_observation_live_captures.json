@@ -1,0 +1,72 @@
+{
+  "earthsearch_cop_dem_glo30_stac_json": {
+    "method": "GET",
+    "run_started_local": "20261229T174340",
+    "runs_verified": 2,
+    "task_json_sha256": "3b27f48a120618b4d5a17544644483ba6432e9c7cb9f9a0632e54ae3f4692f1b",
+    "url": "https://earth-search.aws.element84.com/v1/collections/cop-dem-glo-30"
+  },
+  "geoboundaries_jpn_adm1_json": {
+    "method": "GET",
+    "run_started_local": "20261229T174340",
+    "runs_verified": 2,
+    "task_json_sha256": "8dc14e42c55cc9a7e9ced4949a1358be5f4cb704ff3c3ab65bab3e0149bd39e4",
+    "url": "https://www.geoboundaries.org/api/current/gbOpen/JPN/ADM1/"
+  },
+  "geofabrik_monaco_osm_pbf": {
+    "method": "GET",
+    "run_started_local": "20261229T174340",
+    "runs_verified": 2,
+    "task_json_sha256": "044380ec435e27a3b2f89d67be1749dfb9921121a4003a56d81353efb965a0ab",
+    "url": "https://download.geofabrik.de/europe/monaco-latest.osm.pbf"
+  },
+  "geoparquet_v110_schema_json": {
+    "method": "GET",
+    "run_started_local": "20261229T174340",
+    "runs_verified": 2,
+    "task_json_sha256": "1510da9d4c62c178e26aebfbd639bd63c75a2af5ea5fbd79f2bc9d727316393e",
+    "url": "https://geoparquet.org/releases/v1.1.0/schema.json"
+  },
+  "nasa_cmr_hlss30_v2_stac_json": {
+    "method": "GET",
+    "run_started_local": "20261229T174340",
+    "runs_verified": 2,
+    "task_json_sha256": "6243326b0ebd07d132fbb807cf2d2820b07d17223209b6b06c8ea9067acb4566",
+    "url": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/collections/HLSS30_2.0"
+  },
+  "natural_earth_50m_coastline_zip": {
+    "method": "GET",
+    "run_started_local": "20261229T174340",
+    "runs_verified": 2,
+    "task_json_sha256": "07a5d2e8cf7422e071fb5babbe231bc19263c69cef7a69295e76ba427a40a759",
+    "url": "https://naciscdn.org/naturalearth/50m/physical/ne_50m_coastline.zip"
+  },
+  "proj_cdn_us_geoid18_conus_tif": {
+    "method": "GET",
+    "run_started_local": "20261229T174340",
+    "runs_verified": 2,
+    "task_json_sha256": "9703a08265d3d4e0432d1d1ff7452552a66b49ae591c58533534744c41844f7d",
+    "url": "https://cdn.proj.org/us_noaa_g2018u0.tif"
+  },
+  "spatialref_epsg32610_prettywkt_txt": {
+    "method": "GET",
+    "run_started_local": "20261229T174340",
+    "runs_verified": 2,
+    "task_json_sha256": "a701e3b1dede4312336132ffa2af7f8f4fd74dae02666d4baf1b1c9de85d1700",
+    "url": "https://spatialreference.org/ref/epsg/32610/prettywkt.txt"
+  },
+  "stac_v100_item_schema_json": {
+    "method": "GET",
+    "run_started_local": "20261229T174340",
+    "runs_verified": 2,
+    "task_json_sha256": "20d6e7d530ea1bc2acb02644cbec8938a5ab48b047246316e0cbc5dcfa0361f5",
+    "url": "https://schemas.stacspec.org/v1.0.0/item-spec/json-schema/item.json"
+  },
+  "usgs_landsat_c2l2_sr_stac_json": {
+    "method": "GET",
+    "run_started_local": "20261229T174340",
+    "runs_verified": 2,
+    "task_json_sha256": "591b89a0fb5e8433d183eee2a1c228638f3c537932788384d6f107f9f18e57a0",
+    "url": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr"
+  }
+}

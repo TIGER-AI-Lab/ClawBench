@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Geofabrik OpenStreetMap Download Server, navigate to Europe -> Monaco and download the latest OpenStreetMap Protocolbuffer Binary extract (monaco-latest.osm.pbf). Bzip2 XML dumps, free Shapefile archives, polygon filter files, checksum sidecars, other European microstates, and the full Europe extract do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://download\\.geofabrik\\.de/europe/monaco-latest\\.osm\\.pbf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

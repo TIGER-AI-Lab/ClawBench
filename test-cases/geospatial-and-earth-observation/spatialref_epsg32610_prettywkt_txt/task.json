@@ -1,0 +1,8 @@
+{
+  "instruction": "On SpatialReference.org, open EPSG:32610 (WGS 84 / UTM zone 10N) and download its plain-text Pretty WKT definition (prettywkt.txt). PROJ.4 strings, ESRI WKT, PROJJSON, HTML summary views, southern-hemisphere UTM zone 10S (EPSG:32710), and adjacent zones such as UTM zone 11N (EPSG:32611) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?spatialreference\\.org/ref/epsg/32610/prettywkt\\.txt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On the SpatioTemporal Asset Catalog (STAC) schema registry, download the v1.0.0 STAC Item JSON Schema (item.json). Collection or Catalog schemas, shared basics.json, newer v1.1.0 or legacy v0.9.0 schema versions, and specification Markdown or HTML pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://schemas\\.stacspec\\.org/v1\\.0\\.0/item-spec/json-schema/item\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
