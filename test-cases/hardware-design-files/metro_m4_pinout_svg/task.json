@@ -1,0 +1,8 @@
+{
+  "instruction": "I want to relabel the pins on the Adafruit Metro M4 Express board diagram in a vector editor. In the board guide’s Downloads section open the SVG of the pinout diagram so I can add my own labels on a separate layer. Start from the page below. Initiating the request is enough.\n\nhttps://learn.adafruit.com/adafruit-metro-m4-express-featuring-atsamd51/downloads",
+  "eval_schema": {
+    "url_pattern": "^https://cdn\\-learn\\.adafruit\\.com/assets/assets/000/111/184/original/Adafruit_Metro_M4_Express_Pinout\\.svg\\?1651092549$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

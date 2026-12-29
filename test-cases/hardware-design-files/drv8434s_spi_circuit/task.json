@@ -1,0 +1,8 @@
+{
+  "instruction": "I need to trace the wiring around the chip on Pololu item 3766. From its Resources tab open the PDF circuit schematic for the DRV8434S SPI carrier board. The TI chip datasheet alone cannot show the carrier connections. Start from the page below. Initiating the request is enough.\n\nhttps://www.pololu.com/product/3766/resources",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.pololu\\.com/file/0J1913/drv8434s\\-spi\\-stepper\\-motor\\-driver\\-carrier\\-schematic\\-diagram\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

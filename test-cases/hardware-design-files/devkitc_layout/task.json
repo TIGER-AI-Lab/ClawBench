@@ -1,0 +1,8 @@
+{
+  "instruction": "Before placing a fixture over the ESP32-S3-DevKitC-1 v1.1, I need the board layout. In Espressif’s user guide, find Related Documents and open the PCB layout PDF. A drawing with just the board dimensions will not show the routing. Start from the page below. Initiating the request is enough.\n\nhttps://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+  "eval_schema": {
+    "url_pattern": "^https://dl\\.espressif\\.com/dl/schematics/PCB_ESP32\\-S3\\-DevKitC\\-1_V1\\.1_20220429\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "I have an OLIMEX iCE40HX1K-EVB and a Windows lab machine. From the board’s official product page, open the Windows getting-started tutorial PDF in its GitHub file view. Stop there without installing a programmer or downloading software. Start from the page below. Initiating the request is enough.\n\nhttps://www.olimex.com/Products/FPGA/iCE40/iCE40HX1K-EVB/open-source-hardware",
+  "eval_schema": {
+    "url_pattern": "^https://github\\.com/OLIMEX/iCE40HX1K\\-EVB/blob/master/windows/icecube2/HowTo%20iCE40%20under%20Windows\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

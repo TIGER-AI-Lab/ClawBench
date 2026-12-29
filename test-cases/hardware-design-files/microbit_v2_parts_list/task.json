@@ -1,0 +1,8 @@
+{
+  "instruction": "Purchasing needs the original BBC micro:bit V2.0 parts list for an older classroom set. On the micro:bit hardware site, use Schematics & BOM to open the CSV file view on GitHub for that revision. The later V2.2 list has different parts. Start from the page below. Initiating the request is enough.\n\nhttps://tech.microbit.org/hardware/schematic/",
+  "eval_schema": {
+    "url_pattern": "^https://github\\.com/microbit\\-foundation/microbit\\-v2\\-hardware/blob/main/V2\\.00/Bill\\.of\\.Materials\\-BBC\\-microbit_V2\\.0\\.0\\.csv$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

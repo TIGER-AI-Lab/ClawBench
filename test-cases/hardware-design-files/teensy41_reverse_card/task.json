@@ -1,0 +1,8 @@
+{
+  "instruction": "I already printed the front of the Teensy 4.1 pin reference. Use PJRC’s pinout page to open the matching back-side PDF so I can print the reverse. Keep the board version at 4.1. Start from the page below. Initiating the request is enough.\n\nhttps://www.pjrc.com/teensy/pinout.html",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.pjrc\\.com/teensy/card11b_rev4_web\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

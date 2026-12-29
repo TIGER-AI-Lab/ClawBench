@@ -1,0 +1,120 @@
+{
+  "au_dimensioned_brief": {
+    "start": "https://alchitry.com/boards/au/",
+    "method": "GET",
+    "url": "https://cdn.alchitry.com/docs/Alchitry%20Au%20Product%20Brief.pdf",
+    "near_misses": [
+      "https://cdn.alchitry.com/docs/alchitry_au_sch.pdf",
+      "https://cdn.alchitry.com/docs/Alchitry%20Au.iges"
+    ]
+  },
+  "bno055_dated_datasheet": {
+    "start": "https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/downloads",
+    "method": "GET",
+    "url": "https://cdn-learn.adafruit.com/assets/assets/000/125/776/original/bst-bno055-ds000.pdf?1698865246",
+    "near_misses": [
+      "https://cdn-learn.adafruit.com/assets/assets/000/036/832/original/BST_BNO055_DS000_14.pdf",
+      "https://cdn-learn.adafruit.com/downloads/pdf/adafruit-bno055-absolute-orientation-sensor.pdf"
+    ]
+  },
+  "devkitc_layout": {
+    "start": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+    "method": "GET",
+    "url": "https://dl.espressif.com/dl/schematics/PCB_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
+    "near_misses": [
+      "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf",
+      "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
+      "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.dxf"
+    ]
+  },
+  "drv8434s_spi_circuit": {
+    "start": "https://www.pololu.com/product/3766/resources",
+    "method": "GET",
+    "url": "https://www.pololu.com/file/0J1913/drv8434s-spi-stepper-motor-driver-carrier-schematic-diagram.pdf",
+    "near_misses": [
+      "https://www.pololu.com/file/0J1906/drv8434x-stepper-motor-driver-carrier-dimensions.pdf",
+      "https://www.ti.com/lit/ds/symlink/drv8434s.pdf",
+      "https://www.pololu.com/file/0J1907/drv8434x-stepper-motor-driver-carrier-models.zip"
+    ]
+  },
+  "drv8825_drill_template": {
+    "start": "https://www.pololu.com/product/2133/resources",
+    "method": "GET",
+    "url": "https://www.pololu.com/file/0J898/md20b-drill.dxf",
+    "near_misses": [
+      "https://www.pololu.com/file/0J1075/drv8825-stepper-motor-driver-carrier-high-current-dimension-diagram.pdf",
+      "https://www.pololu.com/file/0J1226/drv8825-stepper-motor-driver-carrier-high-current.step",
+      "https://www.pololu.com/file/0J603/drv8824-drv8825-stepper-motor-driver-carrier-schematic-diagram.pdf"
+    ]
+  },
+  "gatemate_rev_c_circuit": {
+    "start": "https://www.olimex.com/Products/FPGA/GateMate/GateMateA1-EVB/open-source-hardware",
+    "method": "GET",
+    "url": "https://github.com/OLIMEX/GateMateA1-EVB/blob/main/HARDWARE/GateMateA1-EVB-Rev.C/GateMateA1-EVB_Rev_C.pdf",
+    "near_misses": [
+      "https://github.com/OLIMEX/GateMateA1-EVB/blob/main/DOCUMENTS/GateMateA1-EVB-user-manual.pdf",
+      "https://github.com/OLIMEX/GateMateA1-EVB/blob/main/HARDWARE/GateMateA1-EVB-Rev.A/IMPORTANT-NOTE.txt",
+      "https://github.com/OLIMEX/GateMateA1-EVB"
+    ]
+  },
+  "ice40_windows_guide": {
+    "start": "https://www.olimex.com/Products/FPGA/iCE40/iCE40HX1K-EVB/open-source-hardware",
+    "method": "GET",
+    "url": "https://github.com/OLIMEX/iCE40HX1K-EVB/blob/master/windows/icecube2/HowTo%20iCE40%20under%20Windows.pdf",
+    "near_misses": [
+      "https://www.olimex.com/wiki/ICE40HX1K-EVB#Get_started_under_Linux",
+      "https://github.com/OLIMEX/iCE40HX1K-EVB/blob/master/iCE40HX1K-EVB_Rev_B.pdf",
+      "https://github.com/imodularsynth/WinICEProg"
+    ]
+  },
+  "metro_m4_pinout_svg": {
+    "start": "https://learn.adafruit.com/adafruit-metro-m4-express-featuring-atsamd51/downloads",
+    "method": "GET",
+    "url": "https://cdn-learn.adafruit.com/assets/assets/000/111/184/original/Adafruit_Metro_M4_Express_Pinout.svg?1651092549",
+    "near_misses": [
+      "https://github.com/adafruit/Adafruit-Metro-M4-Express-PCB/blob/master/Adafruit%20Metro%20M4%20Express%20Pinout.pdf",
+      "https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3382%20Metro%20M4",
+      "https://cdn-learn.adafruit.com/downloads/pdf/adafruit-metro-m4-express-featuring-atsamd51.pdf"
+    ]
+  },
+  "microbit_v2_parts_list": {
+    "start": "https://tech.microbit.org/hardware/schematic/",
+    "method": "GET",
+    "url": "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.00/Bill.of.Materials-BBC-microbit_V2.0.0.csv",
+    "near_misses": [
+      "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.00/MicroBit_V2.0.0_S_schematic.PDF",
+      "https://github.com/microbit-foundation/microbit-v2-hardware/blob/main/V2.21/Bill%20of%20Materials%20MicroBit_V2.2.1.csv",
+      "https://github.com/bbcmicrobit/hardware/blob/master/V1.5/Bill%20of%20Materials-BBC-microbit_v1.5.csv"
+    ]
+  },
+  "teensy41_reverse_card": {
+    "start": "https://www.pjrc.com/teensy/pinout.html",
+    "method": "GET",
+    "url": "https://www.pjrc.com/teensy/card11b_rev4_web.pdf",
+    "near_misses": [
+      "https://www.pjrc.com/teensy/card11a_rev4_web.pdf",
+      "https://www.pjrc.com/teensy/card10b_rev2_web.pdf"
+    ]
+  },
+  "xiao_c3_bottom_pads": {
+    "start": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+    "method": "GET",
+    "url": "https://files.seeedstudio.com/wiki/Seeed-Studio-XIAO-ESP32/XIAO_ESP32C3_v1.2_Dimensioning.zip",
+    "near_misses": [
+      "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_SCH_260116.pdf",
+      "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO-ESP32C3-DXF.zip",
+      "https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_KiCad_260116.zip"
+    ]
+  },
+  "xiao_rp2040_kicad": {
+    "start": "https://wiki.seeedstudio.com/XIAO-RP2040/",
+    "method": "GET",
+    "url": "https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO_RP2040_v1.3_SCH&PCB_20260304.zip",
+    "near_misses": [
+      "https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO_RP2040_v1.22_SCH&PCB.zip",
+      "https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO_RP2040-Plus_V1.0_SCH&PCB.zip",
+      "https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip",
+      "https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "A mechanical reviewer needs a printable outline of the original Alchitry Au FPGA board. From the board’s Documents section, open the manufacturer’s PDF that includes the dimensional drawing. The reviewer has no CAD viewer. Start from the page below. Initiating the request is enough.\n\nhttps://alchitry.com/boards/au/",
+  "eval_schema": {
+    "url_pattern": "^https://cdn\\.alchitry\\.com/docs/Alchitry%20Au%20Product%20Brief\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "The shop needs a 2D drill template for Pololu item 2133, the DRV8825 carrier. On its Resources tab request the DXF drill guide that also covers the DRV8824. The STEP model is for a separate operation. Start from the page below. Initiating the request is enough.\n\nhttps://www.pololu.com/product/2133/resources",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.pololu\\.com/file/0J898/md20b\\-drill\\.dxf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "Our GateMateA1-EVB is marked Rev C. From the OLIMEX product page, open the board schematic PDF in its GitHub file view and make sure the file is for revision C. The earlier revision note and the user manual serve different purposes. Start from the page below. Initiating the request is enough.\n\nhttps://www.olimex.com/Products/FPGA/GateMate/GateMateA1-EVB/open-source-hardware",
+  "eval_schema": {
+    "url_pattern": "^https://github\\.com/OLIMEX/GateMateA1\\-EVB/blob/main/HARDWARE/GateMateA1\\-EVB\\-Rev\\.C/GateMateA1\\-EVB_Rev_C\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

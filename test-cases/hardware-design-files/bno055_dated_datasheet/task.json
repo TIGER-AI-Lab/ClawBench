@@ -1,0 +1,8 @@
+{
+  "instruction": "I am checking an older BNO055 design against the datasheet edition that Adafruit labels 10/2021. Go to Downloads in the Adafruit BNO055 sensor guide and open the linked manufacturer datasheet for that date. The same section also lists the 2016 edition. Start from the page below. Initiating the request is enough.\n\nhttps://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor/downloads",
+  "eval_schema": {
+    "url_pattern": "^https://cdn\\-learn\\.adafruit\\.com/assets/assets/000/125/776/original/bst\\-bno055\\-ds000\\.pdf\\?1698865246$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

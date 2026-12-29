@@ -1,0 +1,8 @@
+{
+  "instruction": "I need the underside contact geometry to design a carrier for the Seeed Studio XIAO ESP32-C3. Use its getting-started wiki to request the dedicated bottom-pad data archive. The general DXF outline and the entire board project are too broad for this handoff. Start from the page below. Initiating the request is enough.\n\nhttps://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+  "eval_schema": {
+    "url_pattern": "^https://files\\.seeedstudio\\.com/wiki/Seeed\\-Studio\\-XIAO\\-ESP32/XIAO_ESP32C3_v1\\.2_Dimensioning\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

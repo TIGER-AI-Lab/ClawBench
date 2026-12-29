@@ -1,0 +1,8 @@
+{
+  "instruction": "I need to edit both the schematic and layout of a standard Seeed Studio XIAO RP2040 in KiCad. On the Seeed wiki, start downloading the complete KiCad project for the base board. Watch for the Plus variant and the separate symbol and footprint libraries. Start from the page below. Initiating the request is enough.\n\nhttps://wiki.seeedstudio.com/XIAO-RP2040/",
+  "eval_schema": {
+    "url_pattern": "^https://files\\.seeedstudio\\.com/wiki/XIAO\\-RP2040/res/XIAO_RP2040_v1\\.3_SCH\\&PCB_20260304\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
