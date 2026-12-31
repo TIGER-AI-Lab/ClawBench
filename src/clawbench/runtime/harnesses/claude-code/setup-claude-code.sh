@@ -114,9 +114,8 @@ os.chmod(env_path, 0o600)
 mcp_config = {
     "mcpServers": {
         "playwright": {
-            "command": "npx",
+            "command": "/usr/local/bin/playwright-mcp",
             "args": [
-                "@playwright/mcp",
                 "--cdp-endpoint",
                 os.environ["CLAWBENCH_BROWSER_CDP_URL"],
             ],

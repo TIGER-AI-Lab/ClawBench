@@ -142,8 +142,8 @@ wire_api = "responses"
 
 # Codex manages the Playwright MCP itself
 [mcp_servers.playwright]
-command = "npx"
-args = ["@playwright/mcp", "--cdp-endpoint", "{browser_cdp_url}"]
+command = "/usr/local/bin/playwright-mcp"
+args = ["--cdp-endpoint", "{browser_cdp_url}"]
 '''
 config_path = Path(os.path.expanduser("~/.codex/config.toml"))
 config_path.write_text(toml)

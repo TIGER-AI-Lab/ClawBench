@@ -140,7 +140,7 @@ kill $AGENT_PID 2>/dev/null || true
 kill $USAGE_PID 2>/dev/null || true
 kill $PROXY_PID 2>/dev/null || true
 pkill -f "@anthropic-ai/claude-code" 2>/dev/null || true
-pkill -f "@playwright/mcp" 2>/dev/null || true
+pkill -f "@playwright/mcp|/usr/local/bin/playwright-mcp" 2>/dev/null || true
 pkill -f "litellm" 2>/dev/null || true
 sleep 2
 python3 /usage-emitter.py --harness claude-code --input /data/agent-messages.jsonl --output /data/usage.jsonl || true

@@ -141,7 +141,7 @@ echo "$STOP_REASON" > /data/.stop-reason
 kill $AGENT_PID 2>/dev/null || true
 kill $PROXY_PID 2>/dev/null || true
 pkill -f "/usr/local/bin/claw" 2>/dev/null || true
-pkill -f "@playwright/mcp" 2>/dev/null || true
+pkill -f "@playwright/mcp|/usr/local/bin/playwright-mcp" 2>/dev/null || true
 pkill -f "litellm" 2>/dev/null || true
 sleep 2
 
