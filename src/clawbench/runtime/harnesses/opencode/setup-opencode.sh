@@ -148,7 +148,7 @@ config = {
         "playwright": {
             "type": "local",
             "command": [
-                "npx", "@playwright/mcp",
+                "/usr/local/bin/playwright-mcp",
                 "--cdp-endpoint", os.environ["CLAWBENCH_BROWSER_CDP_URL"],
             ],
             "enabled": True,

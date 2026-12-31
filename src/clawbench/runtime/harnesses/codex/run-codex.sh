@@ -135,7 +135,7 @@ kill $AGENT_PID 2>/dev/null || true
 kill $USAGE_PID 2>/dev/null || true
 kill $PROXY_PID 2>/dev/null || true
 pkill -f "@openai/codex"      2>/dev/null || true
-pkill -f "@playwright/mcp"    2>/dev/null || true
+pkill -f "@playwright/mcp|/usr/local/bin/playwright-mcp"    2>/dev/null || true
 pkill -f "litellm"            2>/dev/null || true
 sleep 2
 
