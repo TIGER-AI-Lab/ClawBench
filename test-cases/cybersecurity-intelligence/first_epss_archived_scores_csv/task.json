@@ -1,0 +1,8 @@
+{
+  "instruction": "From FIRST's Exploit Prediction Scoring System (EPSS) data archive, download the gzipped CSV score snapshot for 2025-01-15 (`epss_scores-2025-01-15.csv.gz`). The rolling current file and snapshots from any other date do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://epss\\.(?:empiricalsecurity|cyentia)\\.com/epss_scores-2025-01-15\\.csv\\.gz$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

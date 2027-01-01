@@ -1,0 +1,8 @@
+{
+  "instruction": "On abuse.ch Feodo Tracker, download the recommended botnet C2 IP blocklist in JSON format (`ipblocklist_recommended.json`). Plain-text or CSV blocklists, the full non-recommended blocklist (`ipblocklist.json`), and the HTML blocklist page do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://feodotracker\\.abuse\\.ch/downloads/ipblocklist_recommended\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

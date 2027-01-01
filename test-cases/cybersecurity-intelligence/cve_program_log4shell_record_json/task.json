@@ -1,0 +1,8 @@
+{
+  "instruction": "From the official CVE Program CVE Services API (`cveawg.mitre.org`), retrieve the CVE JSON 5.x record for `CVE-2021-44228`. Adjacent Log4j CVEs (`CVE-2021-45046`, `CVE-2021-45105`, `CVE-2021-44832`) and the HTML CVERecord page on cve.org do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://cveawg\\.mitre\\.org/api/cve/CVE-2021-44228/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

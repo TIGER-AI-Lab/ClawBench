@@ -1,0 +1,8 @@
+{
+  "instruction": "On MITRE CAPEC, download the Mechanisms of Attack (View-1000) catalog as a zipped CSV archive (`1000.csv.zip`). Domains of Attack (View-3000), XML archives, and HTML view pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://capec\\.mitre\\.org/data/csv/1000\\.csv\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

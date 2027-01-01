@@ -1,0 +1,8 @@
+{
+  "instruction": "On CISA's Known Exploited Vulnerabilities (KEV) Catalog portal, download the machine-readable KEV catalog feed in JSON format (`known_exploited_vulnerabilities.json`). The CSV export, the JSON schema file, and the HTML catalog page do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?cisa\\.gov/sites/default/files/feeds/known_exploited_vulnerabilities\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

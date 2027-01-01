@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Debian Security Tracker, download the full machine-readable vulnerability tracker dataset in JSON format (`/tracker/data/json`). Individual CVE HTML pages, source-package views, release status pages, and PTS feeds do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://security-tracker\\.debian\\.org/tracker/data/json/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

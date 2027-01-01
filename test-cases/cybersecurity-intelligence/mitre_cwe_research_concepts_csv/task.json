@@ -1,0 +1,8 @@
+{
+  "instruction": "On MITRE CWE, download the CWE Research Concepts (View-1000) list as a zipped CSV archive (`1000.csv.zip`). Software Development (View-699), Hardware Design (View-1194), full XML archives, and HTML view pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://cwe\\.mitre\\.org/data/csv/1000\\.csv\\.zip$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On OSV.dev, retrieve the structured JSON vulnerability record for Log4Shell (`GHSA-jfh8-c2jp-5v3q`) from the OSV v1 vulnerability endpoint. Follow-up Log4j advisories (`GHSA-7rjr-3q55-vv33`, `GHSA-p6xc-xr62-6r2g`) and the HTML web page do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://api\\.osv\\.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q/?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
