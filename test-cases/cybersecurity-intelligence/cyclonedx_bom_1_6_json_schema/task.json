@@ -1,0 +1,8 @@
+{
+  "instruction": "On OWASP CycloneDX, download the CycloneDX v1.6 Bill of Materials JSON Schema (`bom-1.6.schema.json`). Older versions (`bom-1.5.schema.json`, `bom-1.4.schema.json`), the XML XSD schema (`bom-1.6.xsd`), and auxiliary schemas (`spdx.schema.json`, `jsf-0.82.schema.json`) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?cyclonedx\\.org/schema/bom-1\\.6\\.schema\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

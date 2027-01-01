@@ -1,0 +1,8 @@
+{
+  "instruction": "From the MITRE ATT&CK STIX 2.1 data repository, download the latest Enterprise ATT&CK STIX bundle (`enterprise-attack.json`). Mobile ATT&CK, ICS ATT&CK, archived versioned bundles, index metadata, and HTML repository viewer pages do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://raw\\.githubusercontent\\.com/mitre-attack/attack-stix-data/(?:master|main)/enterprise-attack/enterprise-attack\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Red Hat Security Data API, download the JSON CVE record for `CVE-2021-44228` (`CVE-2021-44228.json`). XML exports, adjacent Log4j CVEs (`CVE-2021-45046.json`), CVRF advisory files, and the HTML CVE page do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://access\\.redhat\\.com/hydra/rest/securitydata/cve/CVE-2021-44228\\.json$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

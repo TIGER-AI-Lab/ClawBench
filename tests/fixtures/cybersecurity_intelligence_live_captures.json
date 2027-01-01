@@ -1,0 +1,86 @@
+{
+  "cisa_kev_catalog_json": {
+    "method": "GET",
+    "run_started_local": "20270102T002646",
+    "runs_verified": 2,
+    "task_json_sha256": "3735dd9f60fb2c62dfabaafc67025abf00aa528d60ef9f899d42e698c0e4094c",
+    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+  },
+  "cve_program_log4shell_record_json": {
+    "method": "GET",
+    "run_started_local": "20270102T002646",
+    "runs_verified": 2,
+    "task_json_sha256": "b32c82940c145aebef3604502b3b110abf81e87020eb72505331e4dd6351874c",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2021-44228"
+  },
+  "cyclonedx_bom_1_6_json_schema": {
+    "method": "GET",
+    "run_started_local": "20270102T002646",
+    "runs_verified": 2,
+    "task_json_sha256": "898060359a579d9bc3bab671d4a41656a0790bca71cb989e78e3b40d1814de95",
+    "url": "https://cyclonedx.org/schema/bom-1.6.schema.json"
+  },
+  "debian_security_tracker_json": {
+    "method": "GET",
+    "run_started_local": "20270102T002646",
+    "runs_verified": 2,
+    "task_json_sha256": "65eef04728488defd0634c09e8aa6eed33191be5a7db4b0811eb7e23bb80008b",
+    "url": "https://security-tracker.debian.org/tracker/data/json"
+  },
+  "feodotracker_recommended_ipblocklist_json": {
+    "method": "GET",
+    "run_started_local": "20270102T002646",
+    "runs_verified": 2,
+    "task_json_sha256": "bc04bf17b243d2794c6c6ad0f96a792073f842b95a5ed31584d3f44bd8e3523f",
+    "url": "https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.json"
+  },
+  "first_epss_archived_scores_csv": {
+    "method": "GET",
+    "run_started_local": "20270102T002646",
+    "runs_verified": 2,
+    "task_json_sha256": "50d01616e031d22f0d4e4e1a9d018f4de405f8ddd9c530a6aa18a42984eb7e33",
+    "url": "https://epss.empiricalsecurity.com/epss_scores-2025-01-15.csv.gz"
+  },
+  "mitre_attack_enterprise_stix": {
+    "method": "GET",
+    "run_started_local": "20270102T002646",
+    "runs_verified": 2,
+    "task_json_sha256": "27be62a93047a905f0cc21593e947e6bf8ef637dd5ac4dcaafafb07a7ee0f6f1",
+    "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json"
+  },
+  "mitre_capec_mechanisms_csv": {
+    "method": "GET",
+    "run_started_local": "20270102T002646",
+    "runs_verified": 2,
+    "task_json_sha256": "822d2ccacd3d955d594f109b57d3f0215e11d52223624b1a082c73956a2eb2dd",
+    "url": "https://capec.mitre.org/data/csv/1000.csv.zip"
+  },
+  "mitre_cwe_research_concepts_csv": {
+    "method": "GET",
+    "run_started_local": "20270102T002646",
+    "runs_verified": 2,
+    "task_json_sha256": "43d03b8cfb9bb74206a610247d7cca7781049c63b70a7b7efbf2d1e96fb4dedd",
+    "url": "https://cwe.mitre.org/data/csv/1000.csv.zip"
+  },
+  "nvd_log4shell_cve_json": {
+    "method": "GET",
+    "run_started_local": "20270102T002646",
+    "runs_verified": 2,
+    "task_json_sha256": "47afb8a6f3c9ce5c62c1883c16daef04d5843965a5e49184ee4c075b1a011cac",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-44228"
+  },
+  "osv_log4shell_advisory_json": {
+    "method": "GET",
+    "run_started_local": "20270102T002646",
+    "runs_verified": 2,
+    "task_json_sha256": "3d260a19cf526117e4c7b78dbe5ffae4daf1167a48d2f53870803d4f18e8d915",
+    "url": "https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q"
+  },
+  "redhat_security_log4shell_json": {
+    "method": "GET",
+    "run_started_local": "20270102T002646",
+    "runs_verified": 2,
+    "task_json_sha256": "224f546028cd4120f09041922828de3c2ee4ee4609a6ccc18795008d9a4b142d",
+    "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2021-44228.json"
+  }
+}

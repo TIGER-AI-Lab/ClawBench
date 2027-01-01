@@ -1,0 +1,8 @@
+{
+  "instruction": "On NIST NVD, request the CVE API 2.0 JSON record for Log4Shell (`CVE-2021-44228`). Follow-up Log4j CVEs (`CVE-2021-45046`, `CVE-2021-45105`), CPE endpoints, and the HTML vulnerability detail page do not qualify. A saved file is not required; the outcome is initiation of the correct request.",
+  "eval_schema": {
+    "url_pattern": "^https://services\\.nvd\\.nist\\.gov/rest/json/cves/2\\.0\\?cveId=CVE-2021-44228$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
