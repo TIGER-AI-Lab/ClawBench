@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Scottish Qualifications Authority (SQA) Past Papers portal (https://www.sqa.org.uk/pastpapers/findpastpaper.htm?subject=Mathematics&level=NH), download the 2024 Higher Mathematics Paper 1 (Non-Calculator) question paper PDF. The Paper 1 answer booklet, Paper 2, Paper 2 answer booklet, marking instructions, National 5 papers, and other exam years do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?sqa\\.org\\.uk/pastpapers/papers/papers/2024/NH_Mathematics_Paper1-Non-calculator_2024\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

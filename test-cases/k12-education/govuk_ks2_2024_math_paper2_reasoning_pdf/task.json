@@ -1,0 +1,8 @@
+{
+  "instruction": "On GOV.UK's 2024 Key Stage 2 mathematics test materials page (https://www.gov.uk/government/publications/key-stage-2-tests-2024-mathematics-test-materials), download the 2024 Key Stage 2 Mathematics Paper 2: Reasoning test paper PDF. Paper 1: Arithmetic, Paper 3: Reasoning, test administration guides, and mark schemes do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://assets\\.publishing\\.service\\.gov\\.uk/media/664dc7b6f34f9b5a56adcc33/STA248818e_2024_ks2_mathematics_Paper2_reasoning\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

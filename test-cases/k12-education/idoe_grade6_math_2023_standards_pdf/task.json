@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Indiana Department of Education Mathematics Academic Standards page (https://www.in.gov/doe/students/indiana-academic-standards/mathematics/), download the 2023 Indiana Academic Standards PDF for Grade 6 Mathematics. The 2026 standards, 2026-2023 IAS correlation guides, 2023 IAS-CCSS correlation guides, and other grade levels do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://media\\.doe\\.in\\.gov/standards/indiana-academic-standards-grade-6-mathematics\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

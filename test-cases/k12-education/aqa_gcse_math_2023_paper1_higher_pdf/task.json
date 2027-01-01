@@ -1,0 +1,8 @@
+{
+  "instruction": "On AQA's GCSE Mathematics (8300) assessment resources page (https://www.aqa.org.uk/subjects/mathematics/gcse/mathematics-8300/assessment-resources), download the June 2023 Higher tier Paper 1 (Non-calculator) Question paper PDF. Foundation tier papers, Mark schemes, Paper 2 (Calculator) materials, and other exam sessions (June 2022, June 2025, November) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?aqa\\.org\\.uk/files/sample-papers-and-mark-schemes\\.2023\\.june\\.AQA-83001H-QP-JUN23_PDF/fc9ef8262b581fcc2228663a1afda68985a45db0\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

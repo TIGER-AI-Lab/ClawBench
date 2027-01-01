@@ -1,0 +1,86 @@
+{
+  "acara_naplan_2016_year7_numeracy_noncalc_pdf": {
+    "method": "GET",
+    "run_started_local": "20270101T043124",
+    "runs_verified": 2,
+    "task_json_sha256": "2278b420dc128e3024ddf79cb7a86f0229904142b21c8040311d215a1e19c74f",
+    "url": "https://acaraweb.blob.core.windows.net/acaraweb/docs/default-source/assessment-and-reporting-publications/e6-naplan-2016-final-test-numeracy-year-7-(non-calc).pdf?sfvrsn=2"
+  },
+  "alberta_diploma_math30_1_formula_sheet_pdf": {
+    "method": "GET",
+    "run_started_local": "20270101T043124",
+    "runs_verified": 2,
+    "task_json_sha256": "fbd3ba1993f4640257c2c68a28e565924540ac4664f18950e89562956b744bfe",
+    "url": "https://www.alberta.ca/system/files/edc-diploma-math-30-1-formula-sheet.pdf"
+  },
+  "ap_calculus_bc_2025_frq_pdf": {
+    "method": "GET",
+    "run_started_local": "20270101T043124",
+    "runs_verified": 2,
+    "task_json_sha256": "dd28e35570f6c8980b59dd67b0184afb307cb69bda78a525973f48009aa01db8",
+    "url": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-calculus-bc.pdf"
+  },
+  "aqa_gcse_math_2023_paper1_higher_pdf": {
+    "method": "GET",
+    "run_started_local": "20270101T043124",
+    "runs_verified": 2,
+    "task_json_sha256": "e78be5ea25448c556010cdd707f0dad8c5bd5b6bf44253a7d462a9cc259c3b35",
+    "url": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-83001H-QP-JUN23_PDF/fc9ef8262b581fcc2228663a1afda68985a45db0.pdf"
+  },
+  "cambridge_igcse_0580_june2024_paper21_pdf": {
+    "method": "GET",
+    "run_started_local": "20270101T043131",
+    "runs_verified": 2,
+    "task_json_sha256": "53c82f9081c149218414e87e59f537116248c95a9a88d425441d2081d96d6ea9",
+    "url": "https://www.cambridgeinternational.org/Images/569924-june-2024-question-paper-21.pdf"
+  },
+  "cemc_bcc_2025_grades7_8_contest_pdf": {
+    "method": "GET",
+    "run_started_local": "20270101T043132",
+    "runs_verified": 2,
+    "task_json_sha256": "f6af02b43eb8482b79a27461c6a580ef019ea5d7cbf61145d14d85435add6b27",
+    "url": "https://cemc.uwaterloo.ca/sites/default/files/documents/2025/2025BCCContest7_8.pdf"
+  },
+  "govuk_ks2_2024_math_paper2_reasoning_pdf": {
+    "method": "GET",
+    "run_started_local": "20270101T043132",
+    "runs_verified": 2,
+    "task_json_sha256": "b6ef7e38c3c6df5c804e5b60cbf4d9051e73bc144748f4f9c86ec3603d66773b",
+    "url": "https://assets.publishing.service.gov.uk/media/664dc7b6f34f9b5a56adcc33/STA248818e_2024_ks2_mathematics_Paper2_reasoning.pdf"
+  },
+  "idoe_grade6_math_2023_standards_pdf": {
+    "method": "GET",
+    "run_started_local": "20270101T043132",
+    "runs_verified": 2,
+    "task_json_sha256": "2bbe5acd57207a65de2278ebeb1ddb947b2f8a5d481115e464c84c51787c9b2f",
+    "url": "https://media.doe.in.gov/standards/indiana-academic-standards-grade-6-mathematics.pdf"
+  },
+  "mit_ocw_hs_calculus_derivatives_pdf": {
+    "method": "GET",
+    "run_started_local": "20270101T043137",
+    "runs_verified": 2,
+    "task_json_sha256": "ec4e28b700467e4633bedd8fcac603639867766c6c06cd486ae35aa6e7f662a1",
+    "url": "https://ocw.mit.edu/courses/res-18-005-highlights-of-calculus-spring-2010/49176758ccc55fb87ef097fda2bca7ed_MITRES18_05S10_Big_Picture_Derivatives.pdf"
+  },
+  "phet_circuit_dc_offline_html": {
+    "method": "GET",
+    "run_started_local": "20270101T043137",
+    "runs_verified": 2,
+    "task_json_sha256": "cef515ec37304477dc93a53aa9554134bcdbbedfa1d14097e9b3cbea040f701a",
+    "url": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html?download"
+  },
+  "sqa_higher_math_2024_paper1_noncalc_pdf": {
+    "method": "GET",
+    "run_started_local": "20270101T043138",
+    "runs_verified": 2,
+    "task_json_sha256": "bc0feaa6a5bdc6ebe12f376bdfc9ffca3dd05b6d93cdaeb1d5524b835c60b733",
+    "url": "https://sqa.org.uk/pastpapers/papers/papers/2024/NH_Mathematics_Paper1-Non-calculator_2024.pdf"
+  },
+  "tea_staar_2025_grade8_science_rationale_pdf": {
+    "method": "GET",
+    "run_started_local": "20270101T043138",
+    "runs_verified": 2,
+    "task_json_sha256": "dec18eadaa88ecf153b94d2043d3658e6eda6d0695a513b8b02db180302f3899",
+    "url": "https://tea.texas.gov/data-reports/staar/released-test-questions/2025-staar-science-8-rationale.pdf"
+  }
+}

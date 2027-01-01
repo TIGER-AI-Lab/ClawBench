@@ -1,0 +1,8 @@
+{
+  "instruction": "On MIT OpenCourseWare's Highlights of Calculus (RES.18-005) course download page (https://ocw.mit.edu/courses/res-18-005-highlights-of-calculus-spring-2010/download/), download the Big Picture of Derivatives practice questions PDF. The full course ZIP archive, Big Picture Calculus, Big Picture of Integrals, Chain Rule, and other lecture-topic PDFs do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://ocw\\.mit\\.edu/courses/res-18-005-highlights-of-calculus-spring-2010/49176758ccc55fb87ef097fda2bca7ed_MITRES18_05S10_Big_Picture_Derivatives\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

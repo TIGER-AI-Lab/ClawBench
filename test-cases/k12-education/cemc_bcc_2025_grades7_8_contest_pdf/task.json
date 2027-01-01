@@ -1,0 +1,8 @@
+{
+  "instruction": "On the University of Waterloo CEMC past contests page (https://cemc.uwaterloo.ca/resources/past-contests), download the 2025 Beaver Computing Challenge (BCC) Grades 7/8 contest questions PDF. The HTML preview, solution files, contest results, Grades 5/6 or Grades 9/10 papers, and other contest years do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?cemc\\.uwaterloo\\.ca/sites/default/files/documents/2025/2025BCCContest7_8\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

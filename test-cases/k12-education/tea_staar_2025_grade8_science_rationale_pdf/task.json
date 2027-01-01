@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Texas Education Agency STAAR Released Test Questions page (https://tea.texas.gov/data-reports/staar/staar-released-test-questions), download the 2025 Grade 8 Science Item Rationale PDF. The Grade 8 Science answer key, Student Expectations Excel workbook, other subjects, other grade levels, Spanish editions, and other test years do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?tea\\.texas\\.gov/data-reports/staar/released-test-questions/2025-staar-science-8-rationale\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
