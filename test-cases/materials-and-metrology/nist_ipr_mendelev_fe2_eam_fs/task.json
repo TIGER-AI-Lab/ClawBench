@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NIST Interatomic Potentials Repository, open the 2003 Mendelev et al. Fe-2 iron potential entry (2003--Mendelev-M-I-Han-S-Srolovitz-D-J-et-al--Fe-2) and download the current active (non-superseded, non-retracted) LAMMPS Finnis-Sinclair potential file Fe_2.eam.fs (version 3). The superseded version 1 file, the retracted plain Fe_2.eam file (version 2), OpenKIM model pages, and other Mendelev Fe parameterizations (Fe-4, Fe-5) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.ctcms\\.nist\\.gov/potentials/Download/2003--Mendelev-M-I-Han-S-Srolovitz-D-J-et-al--Fe-2/3/Fe_2\\.eam\\.fs$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Quantum ESPRESSO PSlibrary pseudopotential table for Silicon (Si), download the scalar-relativistic PBE projector augmented-wave (kjpaw) PSlibrary 1.0.0 pseudopotential with standard nonlinear core correction (Si.pbe-n-kjpaw_psl.1.0.0.UPF). Ultrasoft (rrkjus) variants, the nl variant (Si.pbe-nl-kjpaw_psl.1.0.0.UPF), PBEsol functionals, full-relativistic (rel-pbe) files, and legacy PSlibrary 0.1 files do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://pseudopotentials\\.quantum-espresso\\.org/upf_files/Si\\.pbe-n-kjpaw_psl\\.1\\.0\\.0\\.UPF$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

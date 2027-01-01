@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NASA JPL Molecular Spectroscopy Catalog directory, download the spectral line catalog file for Carbon Monoxide CO (species tag 28001, file c028001.cat). The PDF or TeX documentation files (d028001.pdf, d028001.cat), isotopologues such as 13CO (c029001.cat) or C18O (c030001.cat), and other mass-28 species (HC-13-N c028002.cat, HCN-15 c028003.cat) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://spec\\.jpl\\.nasa\\.gov/ftp/pub/catalog/c028001\\.cat$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

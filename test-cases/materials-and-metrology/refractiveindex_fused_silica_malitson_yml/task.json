@@ -1,0 +1,8 @@
+{
+  "instruction": "On RefractiveIndex.INFO, open the main-shelf Silicon Dioxide (SiO2) fused silica optical constants page by Malitson (1965) and download the raw full database record in YAML format (Malitson.yml). Tabulated CSV exports (data_csv.php), plain-text exports (data_txt.php), dispersion formula views (data_expressions.php), transmittance PDFs, and other SiO2 datasets (Gao, Lemarchand, Rodriguez-de Marcos) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?refractiveindex\\.info/database/data/main/SiO2/nk/Malitson\\.yml$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

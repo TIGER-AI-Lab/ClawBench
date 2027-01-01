@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NIST-JANAF Thermochemical Tables, open the entry for crystalline Aluminum Oxide, Alpha (Al2O3(cr), corundum, CAS 1344-28-1, table Al-096) and download its tab-delimited text table (Al-096.txt). The HTML table view (Al-096.html), other crystalline alumina polymorphs (Delta Al-097, Gamma Al-098, Kappa Al-099), liquid Al2O3 (Al-100), and gas-phase aluminum oxide species (Al-095) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://janaf\\.nist\\.gov/tables/Al-096\\.txt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

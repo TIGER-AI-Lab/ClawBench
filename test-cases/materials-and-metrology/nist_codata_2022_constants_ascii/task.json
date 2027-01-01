@@ -1,0 +1,8 @@
+{
+  "instruction": "On the NIST Reference on Constants, Units, and Uncertainty (CODATA), retrieve the complete 2022 CODATA Fundamental Physical Constants listing in plain ASCII table format (allascii.txt). Archived earlier adjustments (2018, 2014, 2010), PDF wall charts or wallet cards, HTML category listings, and correlation coefficient files do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://physics\\.nist\\.gov/cuu/Constants/Table/allascii\\.txt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
