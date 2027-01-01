@@ -1,0 +1,8 @@
+{
+  "instruction": "On PhET Interactive Simulations (https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc), download the English offline HTML5 file for Circuit Construction Kit: DC. Launching the online simulator in the browser, downloading the Virtual Lab or AC variant, choosing another language, opening the teacher guide PDF, or fetching the legacy Java JAR do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://phet\\.colorado\\.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en\\.html\\?download(?:=1|=true)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

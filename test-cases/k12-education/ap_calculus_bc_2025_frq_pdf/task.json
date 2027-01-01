@@ -1,0 +1,8 @@
+{
+  "instruction": "On College Board AP Central (https://apcentral.collegeboard.org/courses/ap-calculus-bc/exam/past-exam-questions), download the 2025 AP Calculus BC Free-Response Questions PDF. Scoring guidelines, the Chief Reader Report, scoring statistics, score distributions, individual sample responses, other exam years, and AP Calculus AB materials do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://apcentral\\.collegeboard\\.org/media/pdf/ap25-frq-calculus-bc\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

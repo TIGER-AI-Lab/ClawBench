@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Australian Curriculum, Assessment and Reporting Authority (ACARA) NAPLAN 2012-2016 test papers page (https://www.acara.edu.au/assessment/naplan/naplan-2012-2016-test-papers), download the 2016 NAPLAN Year 7 Numeracy (non-calculator) final test PDF. The calculator-allowed numeracy paper, paper test answers, reading magazine, reading, writing, language conventions, and other years or grade levels do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://acaraweb\\.blob\\.core\\.windows\\.net/acaraweb/docs/default-source/assessment-and-reporting-publications/e6-naplan-2016-final-test-numeracy-year-7-(?:\\(|%28)non-calc(?:\\)|%29)\\.pdf(?:\\?sfvrsn=[^&#]+)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

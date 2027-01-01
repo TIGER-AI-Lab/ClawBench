@@ -1,0 +1,8 @@
+{
+  "instruction": "On Cambridge Assessment International Education's Cambridge IGCSE Mathematics (0580) past papers page (https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/past-papers/), download the June 2024 Question Paper 21 (Extended) PDF. Mark schemes, the Examiner Report, Core papers (Paper 11 and Paper 31), Paper 41, and 2025 specimen papers do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?cambridgeinternational\\.org/Images/569924-june-2024-question-paper-21\\.pdf$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

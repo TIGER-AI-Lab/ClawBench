@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 ### Added
+- Add an isolated `k12-education` proposal: 12 public-portal K-12 resource retrieval workflows across ACARA NAPLAN, Alberta Education, College Board AP Central, AQA GCSE, Cambridge IGCSE, University of Waterloo CEMC, UK GOV.UK KS2, Indiana DOE, MIT OpenCourseWare Highlights of Calculus, PhET Interactive Simulations, SQA, and Texas TEA STAAR, with offline schema/near-miss tests and verified target URL fixtures.
 - Add an isolated `scientific-databases` proposal: 12 public-portal request-initiation workflows across RCSB PDB, NIST Chemistry WebBook, Rfam, JASPAR, KEGG Pathway, Reactome, EMBL-EBI ENA, ChEBI, OBO Foundry, PhysioNet, LIPID MAPS and UCSC Genome Browser Downloads, with offline schema/near-miss tests and live CDP interception captures.
 - Update the README sister project to [WebsiteBench](https://github.com/TIGER-AI-Lab/WebsiteBench) and add a News entry announcing it.
 - Add a code-audited CUA evaluation and post-training assessment with corpus overlap counts, reward and rollout integration gaps, and a staged validation plan; clarify training-data and ProRL validation claims.
