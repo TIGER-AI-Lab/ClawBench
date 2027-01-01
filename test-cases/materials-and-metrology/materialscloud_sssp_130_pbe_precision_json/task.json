@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Materials Cloud Archive record for the Standard Solid State Pseudopotentials (SSSP) library (record rcyfm-68h65, DOI 10.24435/materialscloud:f3-ym), download the SSSP v1.3.0 PBE Precision metadata and cutoffs file (SSSP_1.3.0_PBE_precision.json). The Efficiency protocol JSON, PBEsol files, full pseudopotential tar.gz archives, older SSSP releases (1.2.1, 1.1.2, 1.0), and the inline preview route do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://archive\\.materialscloud\\.org/(?:records/rcyfm-68h65/files/SSSP_1\\.3\\.0_PBE_precision\\.json\\?download=1|api/records/rcyfm-68h65/files/SSSP_1\\.3\\.0_PBE_precision\\.json/content)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

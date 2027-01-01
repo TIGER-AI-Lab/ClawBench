@@ -1,0 +1,8 @@
+{
+  "instruction": "On IAEA Nuclear Data Services LiveChart of Nuclides, initiate the CSV data download for Cobalt-60 (60Co) ground-state nuclear properties (fields=ground_states, nuclides=60co). Decay radiation tables, excited level schemes, gamma transitions, stable Cobalt-59, Nickel-60 daughter data, and full-chart exports do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^(?![^#]*(?:\\?|&)fields=[^#]*&fields=)(?![^#]*(?:\\?|&)nuclides=[^#]*&nuclides=)https://www-nds\\.iaea\\.org/relnsd/v1/data(?=[^#]*(?:\\?|&)fields=ground_states(?:&|$))(?=[^#]*(?:\\?|&)nuclides=60[Cc][Oo](?:&|$))\\?(?:fields|nuclides)=[^&#]+(?:&(?:fields|nuclides)=[^&#]+)*$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

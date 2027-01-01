@@ -1,0 +1,8 @@
+{
+  "instruction": "On HITRANonline, open the Isotopologues metadata documentation page and download the Total Internal Partition Sums (TIPS) text table for the principal carbon dioxide isotopologue 12C16O2 (local ID 1, AFGL code 626, global ID 7, file q7.txt). The global molparam.txt summary file, H2O partition sums (q1.txt), and minor CO2 isotopologues (13C16O2 q8.txt, 16O12C18O q9.txt, 16O12C17O q10.txt) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?hitran\\.org/data/Q/q7\\.txt$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

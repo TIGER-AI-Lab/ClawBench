@@ -1,0 +1,8 @@
+{
+  "instruction": "On the BIPM SI Brochure publication page, download the complete 9th edition English PDF of the International System of Units (SI) Brochure (SI-Brochure-9-EN.pdf). The French edition, the bilingual edition, the concise summary, Appendix 3, SI FAQs, and the 8th or earlier editions do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://www\\.bipm\\.org/documents/20126/41483022/SI-Brochure-9-EN\\.pdf(?:/[0-9a-f-]+)?(?:\\?[^#]*)?$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

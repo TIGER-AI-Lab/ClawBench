@@ -1,0 +1,8 @@
+{
+  "instruction": "On the PseudoDojo periodic table portal, select NC SR (ONCVPSP v0.4) scalar-relativistic norm-conserving pseudopotentials with the PBE exchange-correlation functional, standard accuracy, and ABINIT psp8 format, then download the Copper (Cu) pseudopotential file (Cu.psp8.gz). Stringent accuracy, PBEsol or LDA (pw) functionals, full-relativistic (nc-fr-04) tables, UPF/PSML/HTML formats, full-table .tgz bundles, and neighboring elements (Ni, Zn, Ag, Au) do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?pseudo-dojo\\.org/pseudos/nc-sr-04_pbe_standard/Cu\\.psp8\\.gz$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

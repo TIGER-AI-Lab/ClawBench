@@ -1,0 +1,8 @@
+{
+  "instruction": "On the Crystallography Open Database (COD), open information card 9008566 for diamond-cubic Silicon (Si, Wyckoff) and download the current crystallographic structure file (9008566.cif) from the Coordinates link. Archived Subversion revision downloads (9008566.cif@...), the embedded JSmol preview path, other Silicon COD entries, and external AMCSD links do not qualify. A saved file is not required; the outcome is initiation of the correct download.",
+  "eval_schema": {
+    "url_pattern": "^https://(?:www\\.)?crystallography\\.net/cod/9008566\\.cif$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
