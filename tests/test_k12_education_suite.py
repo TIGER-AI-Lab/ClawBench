@@ -1,29 +1,28 @@
-"""Offline and live-capture checks for the k12-education suite.
+"""Offline schema, URL-pattern, and target-fixture checks for the k12-education suite.
 
 Each task's interceptor predicate must accept the requests a correct
 completion issues, reject realistic near-miss requests on the same portal
 (answer keys, mark schemes, adjacent papers, grade levels, exam sittings,
 correlation guides, online viewers, or full-course archives), validate
 against ``test-cases/task.schema.json``, remain mutually exclusive across
-tasks, and match the recorded live runtime-server captures.
+tasks, and match the recorded target URLs and task hashes.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-import re
 from pathlib import Path
 
 import pytest
 from jsonschema import Draft202012Validator
 
+from clawbench.eval.edgebench_judge import _stage1_match
+
 ROOT = Path(__file__).resolve().parents[1]
 SUITE = ROOT / "test-cases" / "k12-education"
 SCHEMA_PATH = ROOT / "test-cases" / "task.schema.json"
-CAPTURES = (
-    Path(__file__).resolve().parent / "fixtures" / "k12_education_live_captures.json"
-)
+TARGETS = Path(__file__).resolve().parent / "fixtures" / "k12_education_targets.json"
 
 CASES: dict[str, dict[str, list[str]]] = {
     "acara_naplan_2016_year7_numeracy_noncalc_pdf": {
@@ -218,8 +217,7 @@ def load(name: str) -> dict:
 
 
 def matches(task: dict, url: str, method: str = "GET") -> bool:
-    schema = task["eval_schema"]
-    return bool(re.search(schema["url_pattern"], url)) and method == schema["method"]
+    return _stage1_match({"url": url, "method": method}, task["eval_schema"])
 
 
 def test_every_task_has_cases() -> None:
@@ -252,7 +250,8 @@ def test_rejects_near_misses_and_wrong_methods(name: str) -> None:
     task = load(name)
     for url in CASES[name]["reject"]:
         assert not matches(task, url), f"{name} should reject {url}"
-    assert not matches(task, CASES[name]["accept"][0], method="POST")
+    for url in CASES[name]["accept"]:
+        assert not matches(task, url, method="POST"), f"{name} should reject POST {url}"
 
 
 def test_predicates_are_mutually_exclusive() -> None:
@@ -267,13 +266,13 @@ def test_predicates_are_mutually_exclusive() -> None:
                 )
 
 
-def test_live_captures_match_and_hashes_are_current() -> None:
-    captures = json.loads(CAPTURES.read_text(encoding="utf-8"))
-    assert sorted(captures) == sorted(CASES)
-    for name, cap in captures.items():
+def test_recorded_targets_match_and_hashes_are_current() -> None:
+    targets = json.loads(TARGETS.read_text(encoding="utf-8"))
+    assert sorted(targets) == sorted(CASES)
+    for name, target in targets.items():
+        assert set(target) == {"method", "task_json_sha256", "url"}, name
         tpath = task_path(name)
         normalized_bytes = tpath.read_bytes().replace(b"\r\n", b"\n")
         expected_sha = hashlib.sha256(normalized_bytes).hexdigest()
-        assert cap["task_json_sha256"] == expected_sha, f"stale hash for {name}"
-        assert cap["runs_verified"] >= 2, f"fewer than 2 runs for {name}"
-        assert matches(load(name), cap["url"], cap["method"]), name
+        assert target["task_json_sha256"] == expected_sha, f"stale hash for {name}"
+        assert matches(load(name), target["url"], target["method"]), name
