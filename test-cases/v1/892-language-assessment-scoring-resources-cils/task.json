@@ -1,0 +1,24 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 892,
+    "metaclass": "language-assessment",
+    "class": "scoring-resources",
+    "description": "CILS DUE B2 solutions",
+    "sites_involved": [
+      "cils.unistrasi.it"
+    ],
+    "platform": "cils",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "At the University for Foreigners of Siena, find the CILS example materials for level DUE (B2). Open the SOLUZIONI PDF so I can mark a completed practice paper. A blank answer sheet or candidate booklet won't help. Starting the correct PDF request is sufficient. No saved file is required.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://cils\\.unistrasi\\.it/public/articoli/198/chiavi%20Due-B2\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

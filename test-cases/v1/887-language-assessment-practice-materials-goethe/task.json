@@ -1,0 +1,24 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 887,
+    "metaclass": "language-assessment",
+    "class": "practice-materials",
+    "description": "Goethe-Zertifikat B2 youth model exercises",
+    "sites_involved": [
+      "www.goethe.de"
+    ],
+    "platform": "goethe",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "I teach teenagers preparing for Goethe-Zertifikat B2. From the Goethe-Institut New Zealand practice materials, open the model exercise set PDF for young people. The adult set and the separate audio recordings won't work for this class. Starting the correct PDF request is sufficient. No saved file is required.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://www\\.goethe\\.de/pro/relaunch/prf/materialien/B2/b2_modellsatz_jugendliche\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

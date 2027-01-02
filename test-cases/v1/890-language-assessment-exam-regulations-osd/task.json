@@ -1,0 +1,25 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 890,
+    "metaclass": "language-assessment",
+    "class": "exam-regulations",
+    "description": "ÖSD B2 October 2023 exam procedures",
+    "sites_involved": [
+      "osd.at",
+      "www.osd.at"
+    ],
+    "platform": "osd",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "From the ÖSD downloads page, open the October 2023 Durchführungsbestimmungen PDF for the standard ÖSD Zertifikat B2. I need the exam procedures, not a model test or the medical German variant. Starting the correct PDF request is sufficient. No saved file is required.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://www\\.osd\\.at/wp-content/uploads/2023/09/ZB2-Durchfuhrungsbestimmungen_10_2023\\.pdf|https://osd\\.at/wp-content/uploads/2023/09/ZB2-Durchfuhrungsbestimmungen_10_2023\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

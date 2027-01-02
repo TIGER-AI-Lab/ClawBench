@@ -1,0 +1,24 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 895,
+    "metaclass": "language-assessment",
+    "class": "transcripts",
+    "description": "Paper-based TestDaF model test 2 listening transcription",
+    "sites_involved": [
+      "www.testdaf.de"
+    ],
+    "platform": "testdaf",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "For the paper-based TestDaF, I need to follow the audio for Modelltest 2 word for word. Open the Hörverstehen transcription PDF from the official model tests. The listening solutions and reading solutions are different files. Starting the correct PDF request is sufficient. No saved file is required.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://www\\.testdaf\\.de/fileadmin/testdaf/downloads/Modelltests_papierbasierter_TestDaF/Modelltest_2/Hoeren/Modelltest_02_HV_Transkription\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

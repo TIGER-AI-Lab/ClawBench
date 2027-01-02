@@ -1,0 +1,24 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 896,
+    "metaclass": "language-assessment",
+    "class": "practice-materials",
+    "description": "TEF Canada reading sample exercises",
+    "sites_involved": [
+      "www.lefrancaisdesaffaires.fr"
+    ],
+    "platform": "tef",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "I want to practise reading for TEF Canada. On Le français des affaires, find the preparation resources and open the PDF of sample questions for compréhension écrite. Skip the writing examples and online tutorial. Starting the correct PDF request is sufficient. No saved file is required.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://www\\.lefrancaisdesaffaires\\.fr/wp-content/uploads/2024/10/tef-exemples-epreuves-ce\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

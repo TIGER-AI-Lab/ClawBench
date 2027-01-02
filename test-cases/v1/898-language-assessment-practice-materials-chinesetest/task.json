@@ -1,0 +1,25 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 898,
+    "metaclass": "language-assessment",
+    "class": "practice-materials",
+    "description": "HSK level 3 past paper set 1 with answers",
+    "sites_involved": [
+      "admin.chinesetest.cn",
+      "www.chinesetest.cn"
+    ],
+    "platform": "chinesetest",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "Use the official Chinese Test Service download centre to open the first set of HSK Level 3 past questions with answers (第一套) as a PDF. I need the written HSK paper, not the syllabus or the intermediate HSKK speaking test. Starting the correct PDF request is sufficient. No saved file is required.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://admin\\.chinesetest\\.cn/userfiles/file/HSK/level3/H31001\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}

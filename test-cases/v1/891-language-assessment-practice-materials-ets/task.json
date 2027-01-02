@@ -1,0 +1,24 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 891,
+    "metaclass": "language-assessment",
+    "class": "practice-materials",
+    "description": "TOEIC Speaking and Writing sample questions",
+    "sites_involved": [
+      "www.ets.org"
+    ],
+    "platform": "ets",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "On the ETS TOEIC preparation site, open the combined sample tests PDF for Speaking and Writing. I need practice questions for both productive skills in the standard TOEIC series, not the examinee handbook or TOEIC Bridge. Starting the correct PDF request is sufficient. No saved file is required.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://www\\.ets\\.org/content/dam/ets-org/pdfs/toeic/toeic-speaking-writing-sample-tests\\.pdf|https://www\\.ets\\.org/pdfs/toeic/toeic-speaking-writing-sample-tests\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
