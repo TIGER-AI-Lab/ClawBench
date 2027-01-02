@@ -1,0 +1,24 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 889,
+    "metaclass": "language-assessment",
+    "class": "scoring-resources",
+    "description": "Cambridge B2 First Reading and Use of English answer key",
+    "sites_involved": [
+      "www.cambridgeenglish.org"
+    ],
+    "platform": "cambridgeenglish",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "I have finished the standard B2 First Reading and Use of English sample test. Find the answer key PDF on Cambridge English so I can mark it. My paper is the regular qualification, not First for Schools. Starting the correct PDF request is sufficient. No saved file is required.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://www\\.cambridgeenglish\\.org/Images/697493-b2-first-reading-use-of-english-test-answer-key\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
