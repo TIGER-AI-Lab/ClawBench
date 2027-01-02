@@ -1,0 +1,24 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 893,
+    "metaclass": "language-assessment",
+    "class": "scoring-resources",
+    "description": "2025 AP Japanese Chief Reader Report",
+    "sites_involved": [
+      "apcentral.collegeboard.org"
+    ],
+    "platform": "collegeboard",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "I'm preparing a teacher workshop on recurring mistakes in the 2025 AP Japanese Language and Culture exam. Open that year's Chief Reader Report PDF from AP Central, rather than the scoring guidelines or score statistics. Starting the correct PDF request is sufficient. No saved file is required.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://apcentral\\.collegeboard\\.org/media/pdf/ap25-cr-report-japanese-language\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
