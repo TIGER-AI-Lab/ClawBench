@@ -1,0 +1,24 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 897,
+    "metaclass": "language-assessment",
+    "class": "scoring-resources",
+    "description": "IGCSE Spanish 2021 specimen paper 2 mark scheme",
+    "sites_involved": [
+      "www.cambridgeinternational.org"
+    ],
+    "platform": "cambridgeinternational",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "On Cambridge International, open the 2021 specimen mark scheme PDF for Paper 2 of Cambridge IGCSE Spanish – Foreign Language (0530). I have the question paper already. Use the specimen for that syllabus year, not a later revision or a live exam. Starting the correct PDF request is sufficient. No saved file is required.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://www\\.cambridgeinternational\\.org/Images/503462-2021-specimen-paper-2-mark-scheme\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
