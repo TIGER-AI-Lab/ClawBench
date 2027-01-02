@@ -1,0 +1,25 @@
+{
+  "$schema": "../../task.schema.json",
+  "metadata": {
+    "task_id": 888,
+    "metaclass": "language-assessment",
+    "class": "transcripts",
+    "description": "IELTS Academic map-labelling recording transcript",
+    "sites_involved": [
+      "ielts.org",
+      "www.ielts.org"
+    ],
+    "platform": "ielts",
+    "common_info": {
+      "email_credentials": "credentials to use the assigned disposable email account",
+      "user_info": "alex_green_personal_info.json; the dummy user's personal information",
+      "user_resume": "PDF resume with disposable email account injected"
+    }
+  },
+  "instruction": "On the IELTS Academic sample questions site, find the computer-delivered Listening exercise on Plan/Map/Diagram Labelling. Open the PDF showing what the speakers say, not the answer key or the multiple-choice transcript. Starting the correct PDF request is sufficient. No saved file is required.",
+  "eval_schema": {
+    "url_pattern": "^(?:https://ielts\\.org/cdn/computer-delivered-sample-tests-listening/ielts-listening-computer-delivered-plan-map-diagram-labelling-transcript\\.pdf)$",
+    "method": "GET"
+  },
+  "time_limit": 10
+}
