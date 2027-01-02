@@ -90,6 +90,49 @@ def test_parse_verdict_is_tri_state(raw: str, expected: bool | None) -> None:
 @pytest.mark.parametrize(
     ("raw", "expected"),
     [
+        # Python-style dict: not JSON, and "true" appears in the reason
+        (
+            "{'match': False, 'reason': 'Wrong size; only the color is true to the"
+            " request'}",
+            False,
+        ),
+        # unescaped quotes inside the reason
+        (
+            '{"match": false, "reason": "the request adds the "True Wireless"'
+            ' earbuds, not the wired ones"}',
+            False,
+        ),
+        ('{"match": false, "reason": "the "in stock" claim is untrue"}', False),
+        # cut off by max_tokens, no closing brace
+        ('{"match": false, "reason": "adds 3 items, the user asked for', False),
+        ('{"match": true, "reason": "right item "as listed"}', True),
+        ("{'match': True, 'reason': 'ok'}", True),
+        # braces in the prose before the verdict
+        ('The body has {qty: 2}.\n{"match": false, "reason": "qty 1"}', False),
+        # "match:" inside the reason does not override the quoted key
+        ("{'match': True, 'reason': 'URLs match: no difference found'}", True),
+        ("{'match': True, 'reason': 'Seat class match: economy as requested'}", True),
+        (
+            "{'match': False, 'reason': 'Item match: true, but size match: false'}",
+            False,
+        ),
+        # bare or markdown keys
+        ("**Match:** true\n**Reason:** ok", True),
+        ("- match: **false**\n- reason: wrong", False),
+        # prose with no match key
+        ("This is not true to the instruction, false.", None),
+        ("I cannot tell {", None),
+    ],
+)
+def test_parse_verdict_reads_invalid_json_from_the_match_key(
+    raw: str, expected: bool | None
+) -> None:
+    assert judge._parse_verdict(raw)[0] is expected
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
         ('{"match": "false", "reason": "wrong item"}', False),
         ('{"match": false}', False),
         ('{"match": true}', True),
