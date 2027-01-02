@@ -15,6 +15,7 @@ the same way run.py does, supports api_type in
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.request
 import urllib.error
@@ -191,6 +192,14 @@ def _coerce_match(value: object) -> bool | None:
     return None
 
 
+# `match` as a key followed by `:` or `=` and its value: first as a quoted key
+# ("match" or 'match'), then bare or in markdown (match:, **Match:**).
+_MATCH_KEY_PATTERNS = (
+    re.compile(r"""(["'])match\1\s*[:=]\s*["']?([A-Za-z]+)""", re.IGNORECASE),
+    re.compile(r"""\bmatch\b[*_`]*\s*[:=][\s*_`"']*([A-Za-z]+)""", re.IGNORECASE),
+)
+
+
 def _parse_verdict(text: str) -> tuple[bool | None, str]:
     """Best-effort parse of the judge's reply into (match, reason)."""
     text = (text or "").strip()
@@ -205,16 +214,20 @@ def _parse_verdict(text: str) -> tuple[bool | None, str]:
         obj = json.loads(text[start:end])
         return _coerce_match(obj.get("match")), str(obj.get("reason", ""))
     except (ValueError, json.JSONDecodeError):
-        # Heuristic fallback
-        low = text.lower()
-        if (
-            "match" in low
-            and "true" in low
-            and "false" not in low.split("true")[-1][:30]
-        ):
-            return True, text[:200]
-        if "match" in low and "false" in low:
-            return False, text[:200]
+        # Not valid JSON: a Python-style dict, unescaped quotes in the reason,
+        # or a reply cut off mid-string. Read the verdict only from the value
+        # written after a `match` key: a quoted key wins over a bare one, so
+        # "URLs match: no difference" inside the reason is not the verdict,
+        # and among keys of one kind the last verdict counts. A "true"
+        # elsewhere in the reply ("untrue", "true to size") is not a verdict.
+        # No such value means inconclusive.
+        for pattern in _MATCH_KEY_PATTERNS:
+            verdicts = [
+                _coerce_match(m.group(m.lastindex)) for m in pattern.finditer(text)
+            ]
+            verdicts = [v for v in verdicts if v is not None]
+            if verdicts:
+                return verdicts[-1], text[:200]
         return None, text[:200] or "unparseable"
 
 

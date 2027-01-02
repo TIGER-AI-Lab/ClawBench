@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 - `clawbench-rescore` retries malformed judge caches, writes replacement verdicts atomically, and reports incomplete rescoring as an error.
+- The Stage-2 judge no longer scores a mismatch as a pass when its reply is not valid JSON. The fallback used to return a pass for any reply that contained "match" and "true", unless "false" came within 30 characters after the last "true", so `{'match': False, 'reason': '... true to size'}` or a reason with unescaped quotes and the word "untrue" passed. It now reads only the value after a `match` key, with a quoted key taking precedence over a bare or markdown one, and a reply with no such value is inconclusive.
 
 ## [v0.11.0]
 ### Added
